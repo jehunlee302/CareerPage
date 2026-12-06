@@ -6,7 +6,7 @@
 | Vanilla HTML5 · CSS3 · ES2020+ JavaScript | 서비스 기준 배포 형태 "공개 웹 정적 사이트, 로그인 없음" · 판단표 화면 "웹, 정적 콘텐츠(로그인 없음)". 두 언어지만 판단표 "두 언어 이상 → next-intl" 대신 언어별 JSON(`portfolio.json` · `portfolio.ko.json`)을 `main.js`가 바꿔 읽는다 — 프레임워크 금지([site-02](site.md#site-02)) | 화면 전부 · `index.html` · `assets/js/main.js` · `assets/css/style.css` | 로그인 · 개인화가 생기면 판단표 화면 다음 행 Next.js App Router · React 19 · Tailwind v4(+ next-intl) · 위 세 파일 전부와 `deploy.yml` 조립 단계 |
 | YAML (`data/career/*.yaml`) | 서비스 기준 데이터 양 목표 "YAML 1 MB 이하" · 판단표 DB 해당 없음 — 데이터가 작고 고치는 사람이 하나라 DB 없이 파일 정본 하나로 빌드 때 JSON · LaTeX를 만든다 | 데이터 입력 | JSON 직접 편집 · `scripts/yaml-to-json.js` · `scripts/yaml-to-latex.js` |
 | Node.js 20 + `js-yaml` 4 (유일한 npm 의존성) | 서비스 기준 백그라운드 작업 "없음, 푸시 때 빌드" — YAML을 JSON · LaTeX로 바꾸는 빌드 스크립트. 판단표 공통 "패키지는 pnpm"과 달리 npm(`package-lock.json` · CI `npm ci`) — 의존성 하나라 바꿀 이득이 적다 (추정) | 개발 PC와 CI 빌드 · `scripts/*.js` | 다른 YAML 변환기 · `scripts/yaml-to-*.js` · `package.json` |
-| XeLaTeX (`xu-cheng/latex-action@v3`) | 서비스 기준 데이터 양 "이력서 PDF 4개" · 판단표 층 없음 — `latex/fonts/` 글꼴로 영·한 이력서 PDF를 만든다 | CI 빌드 · `latex/` · `scripts/build-resume.bat` | 다른 PDF 생성기 · `latex/` 전부 · `scripts/yaml-to-latex.js` |
+| XeLaTeX (`xu-cheng/latex-action@v3`) | 서비스 기준 데이터 양 "이력서 PDF 4개" · 판단표 층 없음 — `latex/fonts/` 글꼴로 영·한 이력서 PDF를 만든다 | CI 빌드 · `latex/` | 다른 PDF 생성기 · `latex/` 전부 · `scripts/yaml-to-latex.js` |
 | GitHub Pages + GitHub Actions | 서비스 기준 배포 형태 "공개 웹 정적 사이트" · 한계 "월 전송량 100 GB" · 판단표 배포 "정적 · ISR 위주 → Cloudflare Pages"와 다르다 — 저장소 · 빌드(Actions) · 호스팅이 한곳이라 `main` 푸시 하나로 배포된다 (추정). 판단표 백그라운드 작업 "필요 없음" | 배포 · `.github/workflows/deploy.yml` | 한계(월 전송량)를 넘으면 판단표 기본 Cloudflare Pages, 서버 기능이 늘 필요하면 Vercel · `deploy.yml` · `CNAME` · DNS 레코드 |
 | GoDaddy DNS | 서비스 기준 배포 형태 "공개 웹, https://jehun-lee.work" · 판단표 층 없음 — 도메인을 산 곳에서 관리한다 (추정) | 주소 · `CNAME` | Cloudflare DNS(방문 분석 [ops-01](ops.md#ops-01)이 앞에 둔다) · DNS 레코드 |
 | Pretendard 글꼴(jsdelivr CDN) | 서비스 기준 사용 환경 "영·한 두 언어 브라우저" · 판단표 화면 정적 행 안의 글꼴. [site-02](site.md#site-02)는 외부 의존을 Google Fonts로 적지만 실제는 jsdelivr의 Pretendard — 한글 글꼴이 필요해서 (추정) | `index.html` `<link>` | 다른 웹 글꼴 · `index.html` · `assets/css/style.css` |
@@ -19,7 +19,7 @@
 
 ## 외부 연동
 - GitHub Pages · GoDaddy DNS: [deploy.md](../deploy.md).
-- 외부 서비스마다 부르는 파일은 하나: Worker `cp-analytics` → `assets/js/analytics.js` · Pretendard CDN → `index.html` · Google Sheets(레거시, [ops-02](ops.md#ops-02)) → `scripts/sync-sheets.js`. Web Analytics는 Cloudflare 프록시가 넣어 코드가 없다.
+- 외부 서비스마다 부르는 파일은 하나: Worker `cp-analytics` → `assets/js/analytics.js` · Pretendard CDN → `index.html`. Web Analytics는 Cloudflare 프록시가 넣어 코드가 없다.
 - Cloudflare Worker `cp-analytics` · Analytics Engine `careerpage_dwell`: [common/analytics.md](../common/analytics.md), 설정 `workers/analytics-collector/wrangler.toml`.
 
 ## 권한·보안

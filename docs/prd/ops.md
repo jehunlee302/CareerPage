@@ -18,8 +18,9 @@
 ## ops-02 · 레거시 스크립트 정리
 이유 (2026-04-24): `sync-sheets.js`, `json-to-yaml.js`, `split-yaml.js`, `fill-ko.js`가 git에 추적된다.
 - 단계: repo에서 제거하거나 legacy 브랜치로 보관.
-- `fix/scripts-cleanup` (01E4Rw, 레거시 변환 스크립트 4개 삭제): 2026-10-04 git이 병합 거부 — 다른 세션 미커밋 파일 `data/portfolio.json`·`docs/pipeline.md`·`index.html`과 겹침. 그 변경 정리 후 병합하고, 이 행을 done으로.
-- QA: `scripts/`에 네 파일이 없고 `deploy.bat`·`build-resume.bat`가 그대로 동작.
+- 2026-12-06: 네 파일과 고장 난 `scripts/build-resume.bat`(없는 `latex.tex`를 컴파일)을 삭제. `fix/scripts-cleanup`(PR #4)은 `feat/ops-02-drop-old-scripts`로 대체.
+- QA: `scripts/`에 네 파일과 `build-resume.bat`이 없고, 파일 이름 검색 결과가 `docs/_old` 밖에서 0(`deploy.bat`·`deploy.yml` 포함)이며, `npm test`가 통과한다.
+- Status: done
 
 <a id="ops-03"></a>
 ## ops-03 · 미머지 브랜치 정리

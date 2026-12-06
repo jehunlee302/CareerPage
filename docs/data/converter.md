@@ -60,4 +60,4 @@ node scripts/yaml-to-latex.js --lang ko  # Korean
 ```
 
 Uses the same bilingual extraction as yaml-to-json.js.
-Output is compiled by `xelatex` via `scripts/build-resume.bat`.
+Each run writes one language; compile it with `cd latex && xelatex resume.tex` before generating the other (CI: `.github/workflows/deploy.yml` builds both).
