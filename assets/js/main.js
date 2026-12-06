@@ -111,7 +111,7 @@ async function init() {
   } catch (err) {
     console.error('Portfolio load error:', err);
     const main = document.querySelector('main');
-    if (main) main.innerHTML = '<p style="padding:4rem 2rem;text-align:center;color:var(--text-muted)">Failed to load portfolio data. Please refresh the page.</p>';
+    if (main) main.innerHTML = '<p style="padding:4rem 2rem;text-align:center;color:var(--text-muted)">Failed to load portfolio data. Please refresh the page.</p>'; // sec-ok: constant markup
   }
 }
 
@@ -199,7 +199,8 @@ function renderHero(data) {
   if (sumEl) {
     const lines = (data.basic?.summary || '').split('\n').filter(Boolean);
     sumEl.innerHTML = lines.map((line, i) => {
-      const body = esc(line).replace(/(\d+\+?)(?![a-zA-Z])/g, '<strong>$1</strong>');
+      /* Bold numbers on the raw text, then escape each piece (escaping first would bold the 39 in &#39;) */
+      const body = line.split(/(\d+\+?)(?![a-zA-Z\d])/).map((s, k) => k % 2 ? `<strong>${esc(s)}</strong>` : esc(s)).join('');
       return `<span class="hero-summary-line" style="--i:${i}"><span class="hero-summary-bullet">●</span>${body}</span>`;
     }).join('');
   }
@@ -229,8 +230,8 @@ function setupTitleTypewriter(titles) {
 function renderImpactStrip(data) {
   const el = document.getElementById('impactStrip'); if (!el) return;
   const c = data.counts || {};
-  el.innerHTML = [{v:c.projects,l:t('impact.projects'),h:'projects'},{v:c.pm,l:t('impact.pm'),h:'projects'},{v:c.journals,l:t('impact.journals'),h:'publications'},{v:c.intl_conf,l:t('impact.intlConf'),h:'publications'},{v:c.patents,l:t('impact.patent'),h:'patents'}]
-    .filter(it => it.v != null).map(it => `<a class="impact-item" href="#${it.h}"><span class="impact-num">${esc(String(it.v))}</span><span class="impact-label">${esc(it.l)}</span></a>`).join('');
+  el.innerHTML = [{v:c.projects,l:t('impact.projects'),h:'projects'},{v:c.pm,l:t('impact.pm'),h:'projects'},{v:c.journals,l:t('impact.journals'),h:'publications'},{v:c.intl_conf,l:t('impact.intlConf'),h:'publications'},{v:c.patents,l:t('impact.patent'),h:'patents'}] // sec-ok: values via esc()
+    .filter(it => it.v != null).map(it => `<a class="impact-item" href="#${it.h}"><span class="impact-num">${esc(it.v)}</span><span class="impact-label">${esc(it.l)}</span></a>`).join('');
 }
 
 /* ─── Philosophy ─── */
@@ -251,14 +252,14 @@ function renderPhilosophy(p) {
 function renderResearchFocus() {
   const el = document.getElementById('researchGrid'); if (!el) return;
   const items = RESEARCH_INTERESTS[LANG] || RESEARCH_INTERESTS.en;
-  el.innerHTML = items.map(r => `<div class="research-card reveal"><div class="rc-title">${esc(r.title)}</div><div class="rc-desc">${esc(r.desc)}</div></div>`).join('');
+  el.innerHTML = items.map(r => `<div class="research-card reveal"><div class="rc-title">${esc(r.title)}</div><div class="rc-desc">${esc(r.desc)}</div></div>`).join(''); // sec-ok: constant list via esc()
 }
 
 /* ─── Education ─── */
 function renderEducation(items) {
   const el = document.getElementById('educationTimeline'); if (!el || !items) return;
   const bodies = [];
-  el.innerHTML = items.filter(item => item.degree !== 'High School').map(item => {
+  el.innerHTML = items.filter(item => item.degree !== 'High School').map(item => { // sec-ok: fields via esc()/safeUrl(), tested
     const th = item.thesis || {};
     const thesisTitle = th.title || THESIS_FALLBACK[item.degree] || '';
     const title = `${esc(locDegree(item.degree))} — ${esc(item.major)}`;
@@ -308,7 +309,7 @@ function renderExperience(items) {
     else groups.push([it]);
   });
   const bodies = [];
-  el.innerHTML = groups.map(parts => {
+  el.innerHTML = groups.map(parts => { // sec-ok: fields via esc(), tested
     const item = parts[0], merged = parts.length > 1;
     const period = merged ? spanOf(parts.map(p => p.period)) : item.period;
     const alt = spanOf(parts.map(p => p.alt_service).filter(Boolean));
@@ -345,7 +346,7 @@ function renderExperience(items) {
 function renderFeaturedProjects(projects) {
   const el = document.getElementById('featuredGrid'); if (!el || !projects) return;
   const featured = FEATURED_PROJECT_INDICES.map(i => projects.find(p => p.index === i)).filter(Boolean);
-  el.innerHTML = featured.map(p => projectCard(p)).join('');
+  el.innerHTML = featured.map(p => projectCard(p)).join(''); // sec-ok: projectCard escapes fields, tested
 
   const sub = document.getElementById('projectSubtitle');
   if (sub) sub.textContent = LANG === 'ko' ? `${projects.length}개 프로젝트 · PM ${projects.filter(p => p.isPM).length}건` : `${projects.length} projects · ${projects.filter(p => p.isPM).length} PM roles`;
@@ -375,9 +376,9 @@ function projectCard(p) {
     p.teamSize && `<span class="tag">${esc(teamLabel(p.teamSize))}</span>`,
   ].filter(Boolean).join('');
   return `
-    <div class="project-card reveal" data-paged data-proj-index="${p.index}" data-proj-pm="${p.isPM?'1':'0'}" data-proj-pl="${p.isPL?'1':'0'}" data-proj-gov="${gov?'1':'0'}" data-proj-methods="${esc(tags.methods.join(','))}" data-proj-domains="${esc(tags.domains.join(','))}">
+    <div class="project-card reveal" data-paged data-proj-index="${esc(p.index)}" data-proj-pm="${p.isPM?'1':'0'}" data-proj-pl="${p.isPL?'1':'0'}" data-proj-gov="${gov?'1':'0'}" data-proj-methods="${esc(tags.methods.join(','))}" data-proj-domains="${esc(tags.domains.join(','))}">
       <div class="project-meta">
-        <span class="project-period"><span class="project-num">[${p.index}]</span>${esc(when)}</span>
+        <span class="project-period"><span class="project-num">[${esc(p.index)}]</span>${esc(when)}</span>
         ${detailHint(p.title)}
       </div>
       <div class="project-title">${esc(p.title)}</div>
@@ -411,7 +412,7 @@ function renderProjects(items) {
     ...[...domainSet].sort().map(d => `<button class="filter-btn" data-proj-filter="domain:${esc(d)}">${esc(d)}</button>`)
   ].join('');
 
-  el.innerHTML = sorted.map(p => projectCard(p)).join('');
+  el.innerHTML = sorted.map(p => projectCard(p)).join(''); // sec-ok: projectCard escapes fields, tested
 
   _projPager = createCarousel(el, 'projectsPager', 3, 2);
   setupProjectModal();
@@ -453,7 +454,7 @@ function renderPublications(items) {
     const href = safeUrl(pub.link), link = href?`<a href="${href}" target="_blank" rel="noopener noreferrer" class="pub-link detail-hint">${t('ui.viewPaper')}</a>`:'';
     return `<div class="pub-item reveal" data-paged data-type="${dt}">
       ${link}
-      <span class="pub-num">[${pub.index}]</span>
+      <span class="pub-num">[${esc(pub.index)}]</span>
       <div class="pub-body">
         <div class="pub-main">
           <div class="pub-authors">${esc(pub.authors)}</div>
@@ -507,7 +508,7 @@ function createCarousel(gridEl, navId, cols, rows, oneColBelow = 600) {
   top.className = 'paged-nav-inline';
   bottom.className = 'paged-nav-inline paged-nav-bottom';
   const navs = [top, bottom];
-  navs.forEach(n => n.innerHTML = `<button class="paged-btn paged-prev" aria-label="${t('ui.prev')}">←</button><span class="paged-info"></span><button class="paged-btn paged-next" aria-label="${t('ui.next')}">→</button>`);
+  navs.forEach(n => n.innerHTML = `<button class="paged-btn paged-prev" aria-label="${t('ui.prev')}">←</button><span class="paged-info"></span><button class="paged-btn paged-next" aria-label="${t('ui.next')}">→</button>`); // sec-ok: i18n constants only
   const cards = [...gridEl.querySelectorAll('[data-paged]')];
   const hidden = document.createElement('div');
   hidden.className = 'carousel-hidden';
@@ -568,13 +569,13 @@ function renderSkills(skills) {
   const el = document.getElementById('skillsGrid'); if (!el || !skills) return;
   const card = s => `<div class="skill-card reveal"><div class="skill-category">${esc(s.label)}</div><div class="skill-tags">${s.items.map(x=>`<span class="skill-tag">${esc(x)}</span>`).join('')}</div></div>`;
   const cols = [...new Set(skills.map(s => +s.column))].sort((a, b) => a - b);
-  el.innerHTML = cols.map(c => `<div class="skill-col">${skills.filter(s => +s.column === c).map(card).join('')}</div>`).join('');
+  el.innerHTML = cols.map(c => `<div class="skill-col">${skills.filter(s => +s.column === c).map(card).join('')}</div>`).join(''); // sec-ok: card() escapes fields, tested
 }
 
 /* ─── Patents ─── */
 function renderPatents(items) {
   const el = document.getElementById('patentsList'); if (!el || !items) return;
-  el.innerHTML = items.map(p => `<div class="patent-card reveal"><div class="patent-title">${esc(p.title)}</div><div class="patent-desc">${esc(p.description)}</div><div class="patent-meta">${p.status === 'granted' ? `<span><strong>${t('ui.patStatus')}</strong> ${t('ui.granted')}</span>` : ''}<span><strong>${t('ui.patNo')}</strong> ${esc(p.applicationNumber)}</span><span><strong>${t('ui.patFiled')}</strong> ${esc(p.applicationDate)}</span><span><strong>${t('ui.patApplicant')}</strong> ${esc(p.applicant)}</span>${p.inventors ? `<span><strong>${t('ui.patInventors')}</strong> ${esc(String(p.inventors))}</span>` : ''}<span><strong>${t('ui.patAuthority')}</strong> ${esc(p.authority)}</span></div></div>`).join('');
+  el.innerHTML = items.map(p => `<div class="patent-card reveal"><div class="patent-title">${esc(p.title)}</div><div class="patent-desc">${esc(p.description)}</div><div class="patent-meta">${p.status === 'granted' ? `<span><strong>${t('ui.patStatus')}</strong> ${t('ui.granted')}</span>` : ''}<span><strong>${t('ui.patNo')}</strong> ${esc(p.applicationNumber)}</span><span><strong>${t('ui.patFiled')}</strong> ${esc(p.applicationDate)}</span><span><strong>${t('ui.patApplicant')}</strong> ${esc(p.applicant)}</span>${p.inventors ? `<span><strong>${t('ui.patInventors')}</strong> ${esc(p.inventors)}</span>` : ''}<span><strong>${t('ui.patAuthority')}</strong> ${esc(p.authority)}</span></div></div>`).join(''); // sec-ok: fields via esc(), tested
 }
 
 /* ─── Activities ─── */
@@ -612,7 +613,7 @@ function renderContact(basic) {
   el.innerHTML = cs.map(c => {
     const inn = `<div class="contact-icon">${c.i}</div><div class="contact-info"><span class="contact-label">${esc(c.l)}</span><span class="contact-value">${esc(c.v)}</span></div>`;
     const href = safeUrl(c.h);
-    return href ? `<a href="${href}" target="${c.h.startsWith('mailto')?'_self':'_blank'}" rel="noopener noreferrer" class="contact-card">${inn}</a>` : `<div class="contact-card">${inn}</div>`;
+    return href ? `<a href="${href}" target="${/^mailto:/i.test(href)?'_self':'_blank'}" rel="noopener noreferrer" class="contact-card">${inn}</a>` : `<div class="contact-card">${inn}</div>`;
   }).join('');
 }
 
@@ -660,7 +661,7 @@ function openProjectModal(p) {
   ].filter(Boolean);
 
   openModal(`
-    <div class="modal-badge">${p.isPM ? '👑 PM · ' : ''}${p.isPL ? 'PL · ' : ''}${LANG === 'ko' ? `프로젝트 #${p.index}` : `Project #${p.index}`}${isGov(p.client) ? ` · ${t('ui.govt')}` : ''}</div>
+    <div class="modal-badge">${p.isPM ? '👑 PM · ' : ''}${p.isPL ? 'PL · ' : ''}${LANG === 'ko' ? `프로젝트 #${esc(p.index)}` : `Project #${esc(p.index)}`}${isGov(p.client) ? ` · ${t('ui.govt')}` : ''}</div>
     <div class="modal-title" id="modalTitle">${esc(p.title)}</div>
     ${(tags.methods.length||tags.domains.length) ? `<div style="display:flex;gap:.3rem;margin-bottom:.8rem;flex-wrap:wrap">${tags.methods.map(m => `<span class="tag method">${esc(m)}</span>`).join('')}${tags.domains.map(dm => `<span class="tag domain">${esc(dm)}</span>`).join('')}</div>` : ''}
     ${fields.map(([l, v]) => `<div class="modal-field"><span class="modal-field-label">${esc(l)}</span><span class="modal-field-value">${esc(v)}</span></div>`).join('')}
@@ -688,7 +689,7 @@ function openModal(html) {
       if (e.key === 'Tab') { e.preventDefault(); document.getElementById('modalClose')?.focus(); }
     });
   }
-  body.innerHTML = html;
+  body.innerHTML = html; // sec-ok: callers build html from esc()/safeUrl(), tested
   _modalReturnFocus = document.activeElement;
   modal.classList.add('open'); document.body.style.overflow = 'hidden';
   document.getElementById('modalClose')?.focus();
@@ -737,8 +738,14 @@ function setupScrollReveal() {
 
 /* ─── Helpers ─── */
 function setText(id, val) { const e = document.getElementById(id); if (e) e.textContent = val || ''; }
-// Escaped URL for href attributes; anything but http(s) or mailto becomes empty.
-function safeUrl(u) { return /^(https?:|mailto:)/i.test(u || '') ? esc(u) : ''; }
-function esc(s) { if (!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* The one HTML escape for innerHTML interpolation */
+function esc(s) { if (s == null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+/* Escaped URL for href/src: http(s), mailto or same-site relative; any other scheme or a protocol-relative //host becomes ''.
+   Browsers drop tabs/newlines/controls inside a scheme ("java\tscript:"), so they are stripped before the check. */
+function safeUrl(u) {
+  const s = String(u ?? '').trim(), probe = s.replace(/[\x00-\x20]/g, '');
+  if (!probe || /^[\\/]{2}/.test(probe) || (/^[a-z][a-z0-9+.-]*:/i.test(probe) && !/^(?:https?|mailto):/i.test(probe))) return '';
+  return esc(s);
+}
 
 document.addEventListener('DOMContentLoaded', init);
