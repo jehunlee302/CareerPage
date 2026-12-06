@@ -1,4 +1,4 @@
-↑ [문서 인덱스](../index.md)
+↑ [문서 인덱스](../INDEX.md)
 
 # code-structure.md — CareerPage 파일 위치맵
 
@@ -57,8 +57,7 @@
 | `init()` | 부트스트랩: fetch → render → setup 체인. fetch 실패 시 `<main>`에 에러 메시지 표시 |
 | `render(data)` | 전 섹션 렌더 디스패처 |
 | `t(key)` | i18n 조회 (`I18N[LANG]` 경로 탐색) |
-| `esc(s)` | XSS 방지 HTML 이스케이프 (모든 사용자 문자열 필수 경유, null/undefined만 빈 문자열) |
-| `safeHref(u)` | href 허용목록(http·https·mailto) — 그 외 `''`. 반환값은 esc 완료 |
+| `esc(s)` | XSS 방지 HTML 이스케이프 (모든 사용자 문자열 필수 경유) |
 | `setText(id, val)` | getElementById + textContent 단축 |
 | `applyTheme(theme)` / `setupThemeToggle()` | 다크/라이트 토글 |
 | `applyLangUI()` / `setupLangToggle()` | EN/KO 언어 전환 |
@@ -71,7 +70,7 @@
 | `formatMethodology(text)` | 논문 방법론 ol/p 포매터 |
 | `parseAdvisor(r)` | 지도교수 링크 파서 |
 | `renderExperience(items)` | 경력 타임라인 + 상세 확장/축소 |
-| `renderFeaturedProjects(projects)` | 주요 프로젝트 카드 (인덱스 고정: 25·23·21) |
+| `renderFeaturedProjects(projects)` | 주요 프로젝트 카드 (인덱스 고정: 27·26·23) |
 | `renderProjects(items)` | 전체 프로젝트 그리드 + 필터 + 페이저 |
 | `getProjectTags(p)` | 프로젝트 분류 태그 추출 (methodology·domain) |
 | `isGov(client)` | 정부과제 여부 판별 |
@@ -87,7 +86,8 @@
 | `setupProjectModal()` / `openProjectModal(p)` / `closeModal()` | 프로젝트 상세 모달 |
 | `setupNav()` / `highlightNav()` | 네비바 스크롤·활성 링크 |
 | `setupScrollReveal()` / `reReveal(container)` | IntersectionObserver 스크롤 리빌 |
-| `createPager(gridEl, perPage, navId)` | 범용 페이저 (상하 네비 포함) |
+| `createCarousel(gridEl, navId, cols, rows)` | 카드를 cols×rows 페이지로 나눠 가로 넘기기 · 위(navId)와 목록 아래에 같은 넘기기(← n / N →) (화면 폭에 따라 열 수 1·2·cols) |
+| `projectCard(p, result)` | 주요·전체 프로젝트 공통 카드 |
 | `setupPhotoFallback()` | 프로필 이미지 에러 폴백 |
 
 ---
@@ -140,11 +140,7 @@
 
 | 경로 | 역할 | 상태 |
 |------|------|------|
-| `scripts/yaml-to-json.js` | YAML → portfolio.json (EN 또는 KO, `--out`으로 다른 경로) | 활성 (매 배포) |
-| `scripts/verify.js` | 검증 단일 진입점(`npm run verify`) — check-invariants + 렌더 XSS 테스트 + 임시 경로 빌드 | 활성 (커밋 전·CI) |
-| `scripts/check-invariants.js` | main.js 금지 패턴 grep(esc 없는 보간·safeHref 아닌 href·`innerHTML +=`), 셀프체크 내장 | 활성 (verify) |
-| `tests/main-render.test.js` | main.js를 vm+DOM 스텁으로 악성 데이터 렌더 → 이스케이프·href 허용목록 확인 | 활성 (verify) |
-| `scripts/ci/test_guard.py` | PR에서 테스트 기대값 변경·skip 추가 감지(agent-ops 사본, 수정 금지) | 활성 (CI verify.yml) |
+| `scripts/yaml-to-json.js` | YAML → portfolio.json (EN 또는 KO) | 활성 (매 배포) |
 | `scripts/yaml-to-latex.js` | YAML → latex/resume.tex + sections/*.tex | 활성 (이력서 재빌드) |
 | `scripts/build-resume.bat` | LaTeX → en/ko PDF 생성 | 활성 (이력서 재빌드) |
 | `scripts/sync-sheets.js` | Google Sheets → portfolio.json | 레거시 (YAML 파이프라인으로 대체) |

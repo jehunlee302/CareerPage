@@ -1,34 +1,23 @@
-/**
- * yaml-to-json.js
- * Pipeline: data/career/*.yaml → data/portfolio.json
- *
- * Reads all YAML career files, extracts the specified language (default: en),
- * and assembles the portfolio.json the website consumes.
- *
- * Usage:
- *   node scripts/yaml-to-json.js          # English (default)
- *   node scripts/yaml-to-json.js --lang ko # Korean
- *   node scripts/yaml-to-json.js --out <file> # write elsewhere (verify: data/ untouched)
- */
+// Builds data/portfolio.json from data/career/*.yaml in one language (--lang en|ko, default en).
 
 const yaml = require('js-yaml');
 const fs   = require('fs');
 const path = require('path');
+const { countCareer, fillCounts } = require('./counts');
 
 const CAREER  = path.join(__dirname, '..', 'data', 'career');
-const OUT     = process.argv.includes('--out') ? path.resolve(process.argv[process.argv.indexOf('--out') + 1]) : path.join(__dirname, '..', 'data', 'portfolio.json');
+const OUT     = path.join(__dirname, '..', 'data', 'portfolio.json');
 const LANG    = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : 'en';
 
 // ── Helpers ───────────────────────────────────────────────
 
-/** Load and parse a YAML file */
 function load(filename) {
   const fp = path.join(CAREER, filename);
   if (!fs.existsSync(fp)) { console.warn(`  ⚠ ${filename} not found, skipping`); return null; }
   return yaml.load(fs.readFileSync(fp, 'utf8'));
 }
 
-/** Load all files matching a prefix, merge arrays, sort by index desc */
+/** Concatenates every <prefix>*.yaml array, sorted by sortKey descending. */
 function loadMerged(prefix, sortKey = 'index') {
   const files = fs.readdirSync(CAREER)
     .filter(f => f.startsWith(prefix) && f.endsWith('.yaml'))
@@ -42,26 +31,19 @@ function loadMerged(prefix, sortKey = 'index') {
   return all;
 }
 
-/**
- * Extract a single language from bilingual fields.
- * { en: "hello", ko: "안녕" } → "hello" (if lang=en)
- * Plain strings pass through as-is.
- */
+/** Replaces every { en, ko } field with its LANG value (falling back to en), recursively. */
 function extractLang(obj) {
   if (obj === null || obj === undefined) return '';
   if (typeof obj === 'string' || typeof obj === 'number' || typeof obj === 'boolean') return obj;
 
-  // Bilingual object: { en: ..., ko: ... }
   if (typeof obj === 'object' && !Array.isArray(obj) && ('en' in obj || 'ko' in obj)) {
     return obj[LANG] || obj['en'] || '';
   }
 
-  // Array
   if (Array.isArray(obj)) {
     return obj.map(item => extractLang(item));
   }
 
-  // Regular object: recurse
   const result = {};
   for (const [key, val] of Object.entries(obj)) {
     result[key] = extractLang(val);
@@ -71,7 +53,7 @@ function extractLang(obj) {
 
 // ── Section Builders ──────────────────────────────────────
 
-function buildBasic(raw) {
+function buildBasic(raw, counts) {
   if (!raw) return {};
   const b = extractLang(raw);
   return {
@@ -83,7 +65,7 @@ function buildBasic(raw) {
     location:   typeof raw.location === 'object' ? (raw.location[LANG] || raw.location.en) : (raw.location || ''),
     googleSite: raw.google_site || '',
     resume:     typeof raw.resume === 'object' ? (raw.resume[LANG] || raw.resume.en || '') : (raw.resume || ''),
-    summary:    extractLang(raw.summary),
+    summary:    fillCounts(extractLang(raw.summary), counts),
   };
 }
 
@@ -99,14 +81,6 @@ function buildPhilosophy(raw) {
       desc:  extractLang(p.desc),
     })),
   };
-}
-
-function buildStats(raw) {
-  if (!raw || !raw.stats) return [];
-  return raw.stats.map(s => ({
-    value: s.value,
-    label: extractLang(s.label),
-  }));
 }
 
 function buildEducation(raw) {
@@ -172,10 +146,13 @@ function buildProjects(raw) {
       period:               p.period || '',
       duration:             p.duration || '',
       title:                extractLang(p.title),
-      client:               p.client || '',
+      client:               extractLang(p.client),
       partnerInstitution:   p.partner_institution || '',
       affiliatedInstitution: p.affiliated_institution || '',
       isPM:                 !!p.is_pm,
+      isPL:                 !!p.is_pl,
+      isPlanning:           !!p.is_planning,
+      teamSize:             p.team_size ? String(p.team_size) : '',
       remarks:              extractLang(p.remarks),
     };
     if (p.partners) item.partners = p.partners;
@@ -219,13 +196,12 @@ function buildPublications(raw) {
 }
 
 function buildSkills(raw) {
-  if (!raw) return {};
-  const result = {};
-  for (const [key, val] of Object.entries(raw)) {
-    const label = typeof val.label === 'object' ? (val.label[LANG] || val.label.en || key) : key;
-    result[label] = val.items || [];
-  }
-  return result;
+  if (!raw) return [];
+  return Object.entries(raw).map(([key, val]) => ({
+    label:  typeof val.label === 'object' ? (val.label[LANG] || val.label.en || key) : key,
+    items:  val.items || [],
+    column: val.column || 1,
+  }));
 }
 
 function buildHonors(raw) {
@@ -247,7 +223,9 @@ function buildPatents(raw) {
     description:       extractLang(p.description),
     applicationDate:   p.application_date || '',
     applicationNumber: p.application_number || '',
+    status:            p.status || '',
     applicant:         p.applicant || '',
+    inventors:         p.inventors || '',
     authority:         extractLang(p.authority) || '',
   }));
 }
@@ -277,12 +255,13 @@ function main() {
   const honors     = load('honors.yaml');
   const patents    = load('patents.yaml');
   const activities = load('activities.yaml');
+  const counts     = countCareer({ projects, pubs, patents: patents || [] });
 
   const portfolio = {
     lastUpdated:    new Date().toISOString().slice(0, 10),
-    basic:          buildBasic(basic),
+    counts,
+    basic:          buildBasic(basic, counts),
     philosophy:     buildPhilosophy(philosophy),
-    stats:          buildStats(philosophy),
     education:      buildEducation(education),
     workExperience: buildWork(work),
     projects:       buildProjects(projects),
@@ -295,7 +274,6 @@ function main() {
 
   fs.writeFileSync(OUT, JSON.stringify(portfolio, null, 2), 'utf8');
 
-  // Summary
   console.log('  Section             Items');
   console.log('  ──────────────────  ─────');
   console.log(`  education           ${portfolio.education.length}`);
@@ -305,7 +283,7 @@ function main() {
   console.log(`  honors              ${portfolio.honors.length}`);
   console.log(`  patents             ${portfolio.patents.length}`);
   console.log(`  activities          ${portfolio.activities.length}`);
-  console.log(`\n✅ ${path.relative(process.cwd(), OUT)} written (${(fs.statSync(OUT).size / 1024).toFixed(1)} KB)\n`);
+  console.log(`\n✅ data/portfolio.json written (${(fs.statSync(OUT).size / 1024).toFixed(1)} KB)\n`);
 }
 
 main();

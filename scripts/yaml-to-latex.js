@@ -1,14 +1,4 @@
-/**
- * yaml-to-latex.js
- * Pipeline: data/career/*.yaml → latex/resume.tex + latex/sections/*.tex
- *
- * Reads all YAML career files, extracts the specified language,
- * and generates LaTeX files that xelatex can compile into a PDF.
- *
- * Usage:
- *   node scripts/yaml-to-latex.js          # English (default)
- *   node scripts/yaml-to-latex.js --lang ko # Korean
- */
+// Builds latex/resume.tex and latex/sections/*.tex from data/career/*.yaml (--lang en|ko; --brief omits the Career Narrative).
 
 const yaml = require('js-yaml');
 const fs   = require('fs');
@@ -54,9 +44,8 @@ const NV_LABELS = {
   ko: { background: '배경', objective: '목표', role: '역할', activities: '수행 내용', outcomes: '성과', notes: '비고', series: '연속 과제', phase: '단계' },
 };
 
-// Canonical affiliation periods — used in Career Narrative group headers.
-// Mirrors work.yaml timeline. Update here if affiliation changes.
-// {{PRESENT}} is replaced with locale-appropriate "Present" / "현재".
+// Affiliation periods for Career Narrative group headers; must match work.yaml.
+// {{PRESENT}} becomes the localized "Present".
 const INST_PERIODS = {
   'SKKU':                '2016.04 - 2021.02',
   'KAIST':               '2021.03 - 2025.02',
@@ -68,11 +57,6 @@ const INST_PERIODS = {
 const INST_ALT_SERVICE = {
   'KAIST':               '2023.03 - 2025.02',
   'VMS Solutions Inc.':  '2025.02 - 2026.02',
-};
-
-const ALT_SERVICE_LABEL = {
-  en: { label: 'Alternative Military Service - Technical Research Personnel', mod: 'concurrent affiliation with Ministry of National Defense' },
-  ko: { label: '병역 대체 복무 - 전문연구요원', mod: '국방부 동시 소속' },
 };
 
 const DEGREE_KO = { 'Ph.D.': '공학박사 (Ph.D.)', 'M.S.': '석사', 'B.S.': '학사', 'High School': '고등학교' };
@@ -134,7 +118,6 @@ function tex(s) {
     .replace(/\^/g, '\\textasciicircum{}');
 }
 
-/** Write file and log */
 function writeFile(fp, content) {
   fs.writeFileSync(fp, content, 'utf8');
   const rel = path.relative(path.join(__dirname, '..'), fp);
@@ -160,7 +143,7 @@ function generateMain(basic) {
   const nameKo = typeof raw.name === 'object' ? (raw.name.ko || '') : '';
   const titles = (raw.titles || []).map(t => typeof t === 'object' ? (t[LANG] || t.en || '') : t);
   const location = typeof raw.location === 'object' ? (raw.location[LANG] || raw.location.en) : (raw.location || '');
-  const emails = (raw.email || []).filter(e => e !== 'jehun.lee@vms-solutions.com').join(', ');
+  const emails = (raw.email || []).join(', ');
 
   let nameCmd, footerName, footerLabel;
   if (LANG === 'ko') {
@@ -191,7 +174,6 @@ function generateMain(basic) {
     const labelBase    = LANG === 'ko' ? '기본급' : 'Base';
     const labelBonus   = LANG === 'ko' ? '성과급' : 'Bonus';
 
-    // Format current — supports {base, bonus, total} split or plain string
     let currentRendered = '';
     const cur = comp.current;
     if (cur && typeof cur === 'object' && (cur.base || cur.bonus || cur.total)) {
@@ -230,7 +212,7 @@ function generateMain(basic) {
 ${nameCmd}
 \\position{${position}}
 \\address{${tex(location)}}
-\\mobile{(+82) 10-8244-5376}
+${raw.phone ? `\\mobile{${tex(raw.phone)}}` : ''}
 \\homepage{https://jehun-lee.work}
 \\email{${emails}}
 \\linkedin{https://www.linkedin.com/in/jehun-lee/}
@@ -315,9 +297,8 @@ function generateExperience(work) {
     const div = extractLang(w.division);
     let inst = div ? `${tex(org)} | ${tex(div)}` : tex(org);
     if (w.alt_service) {
-      const mnd = LANG === 'ko' ? '국방부' : 'Ministry of National Defense';
-      const role = LANG === 'ko' ? '전문연구요원' : 'Tech. Research Personnel';
-      inst += ` \\\\[0.4mm] \\textit{\\small ${tex(mnd)} | ${tex(role)} [${tex(w.alt_service)}]}`;
+      const role = LANG === 'ko' ? '전문연구요원 (병역 대체 복무)' : 'Alternative military service (technical research personnel)';
+      inst += ` \\\\[0.4mm] \\textit{\\small ${tex(role)} [${tex(w.alt_service)}]}`;
     }
     const roles = tex(extractLang(w.roles));
 
@@ -332,7 +313,6 @@ function generateExperience(work) {
       return tex(text);
     });
 
-    // Cap responsibilities, then append highlights
     const cappedResps = resps.slice(0, MAX_RESP_LINES);
     const BULLET = '\\textendash{}~';
     const extra = [...cappedResps, ...highlights].map(s => BULLET + s).join('\n    \\\\ ');
@@ -359,7 +339,6 @@ ${entries}
 function generateProjects(projects) {
   if (!Array.isArray(projects) || !projects.length) return '';
 
-  // Filter out projects with empty titles
   const valid = projects.filter(p => {
     const title = typeof p.title === 'object' ? (p.title[LANG] || p.title.en || '') : (p.title || '');
     return title.trim().length > 0;
@@ -370,7 +349,7 @@ function generateProjects(projects) {
     const title = extractLang(p.title);
     const period = p.period || '';
     const duration = p.duration || '';
-    const client = p.client || '';
+    const client = extractLang(p.client);
     const partners = p.partners || [];
     const affiliated = p.affiliated_institution || '';
 
@@ -386,38 +365,10 @@ function generateProjects(projects) {
     }
     const instLine = instParts.join('');
 
-    // Build task lines: details.tasks > details.purpose > remarks
-    let tasks = [];
-    if (p.details && p.details.tasks && p.details.tasks.length) {
-      tasks = p.details.tasks.map(t => {
-        const text = typeof t === 'object' ? (t[LANG] || t.en || '') : t;
-        return tex(text);
-      }).filter(Boolean);
-    } else if (p.details && p.details.purpose) {
-      const purpose = typeof p.details.purpose === 'object'
-        ? (p.details.purpose[LANG] || p.details.purpose.en || '')
-        : (p.details.purpose || '');
-      if (purpose) tasks.push(tex(purpose));
-    }
-    // Fallback to remarks if no tasks
-    if (!tasks.length) {
-      const rem = typeof p.remarks === 'object' ? (p.remarks[LANG] || p.remarks.en || '') : (p.remarks || '');
-      if (rem) tasks.push(tex(rem));
-    }
-
-    // Achievements line
-    if (p.details && p.details.achievements) {
-      const ach = typeof p.details.achievements === 'object'
-        ? (p.details.achievements[LANG] || p.details.achievements.en || '')
-        : (p.details.achievements || '');
-      if (ach) tasks.push(tex(ach));
-    }
-
     // Projects in resume: compact list — only show institution info (affiliated + partners + client).
     // Full task details live in the Narrative section (full version) or are omitted (brief).
     const taskStr = '';
 
-    // Year comment
     const year = period.slice(0, 4);
     let yearComment = '';
     if (year !== currentYear) {
@@ -450,7 +401,6 @@ function generatePublications(pubs) {
     const year = String(p.year || '');
     const title = tex(p.title || '');
     const venue = tex(p.venue || '');
-    // Normalize role: "1st Author" stays, everything else → "Co-Author"
     const rawRole = p.role || '';
     const role = /1st/i.test(rawRole) ? '1st Author' : (rawRole ? 'Co-Author' : '');
     const link = p.link || '';
@@ -509,6 +459,8 @@ ${entries}
 function generatePatents(patents) {
   if (!Array.isArray(patents) || !patents.length) return '';
   const applicantLabel = LANG === 'ko' ? '출원인' : 'Applicants';
+  const inventorsText = n => LANG === 'ko' ? `발명자 ${n}명` : `${n} inventors`;
+  const grantedLabel = LANG === 'ko' ? '등록' : 'Granted';
   const entries = patents.map(p => {
     const title = tex(extractLang(p.title));
     const desc = tex(extractLang(p.description));
@@ -517,8 +469,10 @@ function generatePatents(patents) {
     const applicant = tex(p.applicant || '');
     const date = p.application_date || '';
     // desc + applicant on the middle column; authority + No. on right column
-    const descLine = [desc, applicant ? `{\\footnotesize\\itshape ${tex(applicantLabel)}: ${applicant}}` : ''].filter(Boolean).join(' \\\\[0.2mm] ');
-    const orgLine = [authority, num].filter(Boolean).join(' \\\\[0.2mm] ');
+    const people = [applicant ? `${tex(applicantLabel)}: ${applicant}` : '', p.inventors ? tex(inventorsText(p.inventors)) : ''].filter(Boolean).join(' · ');
+    const descLine = [desc, people ? `{\\footnotesize\\itshape ${people}}` : ''].filter(Boolean).join(' \\\\[0.2mm] ');
+    const status = p.status === 'granted' ? tex(grantedLabel) : '';
+    const orgLine = [[authority, status].filter(Boolean).join(' · '), num].filter(Boolean).join(' \\\\[0.2mm] ');
     return `  \\cvpatent
     {${title}}
     {${descLine}}
@@ -605,7 +559,6 @@ function generateNarrative(projects) {
   const withDetails = projects.filter(p => p.details && (p.details.situation || p.details.purpose || (p.details.tasks && p.details.tasks.length) || p.details.achievements));
   if (!withDetails.length) return '';
 
-  // Group by affiliated_institution
   const byInst = new Map();
   for (const p of withDetails) {
     const key = p.affiliated_institution || (LANG === 'ko' ? '기타' : 'Other');
@@ -613,7 +566,6 @@ function generateNarrative(projects) {
     byInst.get(key).push(p);
   }
 
-  // Build group meta — period range, projects sorted newest-first within group
   const groups = [...byInst.entries()].map(([inst, projs]) => {
     const starts = projs.map(p => nvParseStart(p.period)).filter(Boolean);
     const ends = projs.map(p => nvParseEnd(p.period)).filter(Boolean);
@@ -624,7 +576,6 @@ function generateNarrative(projects) {
     return { inst, projects: projs, start: minStart, end: open ? null : maxEnd, open };
   });
 
-  // Most recent affiliation first
   groups.sort((a, b) => (b.start?.getTime() || 0) - (a.start?.getTime() || 0));
 
   function renderProject(p) {
@@ -632,13 +583,15 @@ function generateNarrative(projects) {
     const title = tex(extractLang(p.title));
     const period = locPeriod(p.period || '');
     const duration = p.duration || '';
-    const client = tex(p.client || '');
+    const client = tex(extractLang(p.client));
     const partners = (p.partners || []).map(s => tex(s)).join(' · ');
-    const pmTag = p.is_pm ? `~{\\footnotesize\\textbf{\\color{awesome}\\faStar~PM}}` : '';
+    const pmTag = [p.is_pm && 'PM', p.is_pl && 'PL'].filter(Boolean)
+      .map(r => `~{\\footnotesize\\textbf{\\color{awesome}\\faStar~${r}}}`).join('');
 
     const metaParts = [];
     if (period) metaParts.push(tex(period) + (duration ? `~(${tex(duration)})` : ''));
     if (client) metaParts.push(client);
+    if (p.team_size) metaParts.push(tex(LANG === 'ko' ? `${p.team_size}명` : `${p.team_size} people`));
     if (partners) metaParts.push(`{\\footnotesize with ${partners}}`);
     const metaLine = metaParts.join(' \\enspace|\\enspace ');
 
@@ -700,10 +653,8 @@ ${sections}
 function main() {
   console.log(`\n📄 Generating LaTeX resume (lang=${LANG}${BRIEF ? ', brief' : ''}) from data/career/*.yaml\n`);
 
-  // Ensure output directories exist
   if (!fs.existsSync(SECTIONS)) fs.mkdirSync(SECTIONS, { recursive: true });
 
-  // Load data
   const basic      = load('basic.yaml');
   const philosophy  = load('philosophy.yaml');
   const education  = load('education.yaml');
@@ -715,7 +666,6 @@ function main() {
   const patents    = load('patents.yaml');
   const activities = load('activities.yaml');
 
-  // Generate and write files
   writeFile(path.join(RESUME_DIR, 'resume.tex'), generateMain(basic));
   writeFile(path.join(SECTIONS, 'summary.tex'), generateSummary(philosophy));
   writeFile(path.join(SECTIONS, 'education.tex'), generateEducation(education));
