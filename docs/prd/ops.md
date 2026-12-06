@@ -11,6 +11,7 @@
   2. 자체 체류 비콘 `assets/js/analytics.js` (같은 출처 로컬 스크립트 = 규칙 준수, 체류시간·스크롤깊이 → `sendBeacon` → CF Worker `workers/analytics-collector/` → Analytics Engine).
 - 쿠키·PII 없음 → 동의 불필요. OFF 안전 (`WORKER_URL` 미설정 = no-op; 현재 비어 있음).
 - 상세 [common/analytics.md](../common/analytics.md). 배포(도메인 CF 프론팅·Web Analytics 활성화·Worker deploy·`WORKER_URL` 기입)는 사람 → [user-actions.md](../user-actions.md).
+- **열린 질문 (2026-12-06, 사용자 결정 대기)**: 체류 수집기를 Rust로 바꿔 유지할지(남용 제한 추가, 사람이 Worker 배포), 체류 수집을 통째로 빼고 CF Web Analytics만 쓸지. 결정 전에는 이 행을 고치지 않는다.
 - QA: 배포 후 CF 대시보드에 방문이 보이고, Analytics Engine `careerpage_dwell`에 데이터포인트가 쌓인다.
 
 <a id="ops-02"></a>
@@ -58,6 +59,7 @@
 - `docs/index.md` → `docs/INDEX.md`; `prod.md`·`backlog.md`·`backlog/` 내용 → PRD.md + `prd/*.md` (원문은 `docs/_old/`); `dev-history/` → `docs/_old/dev-history/`; `inbox/user-actions.md` → `docs/user-actions.md`.
 - CLAUDE.md는 영어, PRD.md·INDEX.md를 가리킨다.
 - QA: 이동 파일마다 `check-split.py` missing=0; `gen-status.py --check` exit 0.
+- Status: done (PR #6, 2026-10-29 병합)
 
 <a id="ops-08"></a>
 ## ops-08 · 코드 위생 (설정·경로·비밀·주석)

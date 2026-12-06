@@ -6,8 +6,7 @@
 
 ## 지금 진행 중
 
-- ops-06 — `feat/do-05-ko-prd`: 문서를 do-01/do-05 구조(PRD.md·prd/·INDEX.md, 한글)로 이전. 원본은 `docs/_old/`.
-- ops-01 — 브랜치 없음: 방문 분석 코드는 완료, 배포(Cloudflare 프론팅·Worker 배포·`WORKER_URL` 기입)는 사람 몫.
+- ops-01 — **열린 질문**: Rust 수집기로 바꿔 유지할지, 체류 수집을 통째로 뺄지 사용자 결정 대기. 결정 전에는 손대지 않는다.
 - ux-01 — 브랜치 없음: 에셋 예산 일부 남음 (`portfolio.json` ~74 KB, `style.css` ~51 KB).
 - ops-03 — 브랜치 없음: 미머지 브랜치 6개 살릴지·폐기할지 결정 대기.
 
@@ -23,12 +22,9 @@
 | 묶음 (L4) | 상태 | 단계 (L5) | ID |
 |---|---|---|---|
 | YAML 파이프라인 v2 | done | `data/career/*.yaml` SSOT · 연도별 분할 · `yaml-to-json.js --lang en/ko` · `deploy.bat` 연결 | [data-01](prd/data.md#data-01) |
-| YAML 한국어 번역 | todo | 비어 있는 `ko: ""` 채우기 · 프로젝트 제목 · 경력 직위 · 수상 | [data-02](prd/data.md#data-02) |
-| 연구 관심사·Hero 태그 → YAML | todo | `RESEARCH_INTERESTS`·`HERO_TAGS`를 YAML로 · main.js 하드코딩 제거 | [data-03](prd/data.md#data-03) |
-| 대표 프로젝트 번호 → YAML | todo | `FEATURED_PROJECT_INDICES` 설정화 · basic.yaml 또는 config.yaml | [data-04](prd/data.md#data-04) |
-| YAML 스키마 검증 | todo | 필수 필드 검사 · 명확한 오류 메시지 · 조용한 실패 제거 | [data-05](prd/data.md#data-05) |
-| 한국어 홈페이지 토글 | todo | ko 필드 채움 확인 · `portfolio.ko.json` 확인 · 한국어 방문자 기본값 | [data-06](prd/data.md#data-06) |
-| 수치 한 곳에서 계산 | dev | `scripts/counts.js` 집계 · 요약문 `{이름}` 자리 채움 · 화면·이력서·메타가 같은 수치 · `npm test` 검사 | [data-07](prd/data.md#data-07) |
+| 한국어 번역·한국어 기본 화면 | todo | 비어 있는 `ko: ""` 채우기 · 프로젝트 제목 · 경력 직위 · 수상 · 한국어 방문자는 한국어 화면이 기본 | [data-02](prd/data.md#data-02) |
+| 화면 설정값 → YAML | todo | `RESEARCH_INTERESTS`·`FEATURED_PROJECT_INDICES`를 `basic.yaml`로 · main.js 하드코딩 제거 | [data-03](prd/data.md#data-03) |
+| 수치 한 곳에서 계산·필수 필드 검사 | dev | `scripts/counts.js` 집계 · 요약문 `{이름}` 자리 채움 · 화면·이력서·메타가 같은 수치 · 필수 필드가 빠지면 필드 이름으로 실패 · `npm test` 검사 | [data-07](prd/data.md#data-07) |
 | 노출 위험 정리 | dev | 연락처 이메일 1개 · 병역 문구 · 국내 학회 국제 표시 해제 · 특허 등록 표시 | [data-08](prd/data.md#data-08) |
 
 ## 화면·사용성 (ux)
@@ -36,19 +32,19 @@
 | 묶음 (L4) | 상태 | 단계 (L5) | ID |
 |---|---|---|---|
 | 에셋 예산 | dev | 사진 압축 (완료) · `portfolio.json` ≤ 60 KB · `style.css` ≤ 40 KB · minify/분할 검토 | [ux-01](prd/ux.md#ux-01) |
-| 검색 기능 | todo | `portfolio.json` 대상 클라이언트 검색 · 프로젝트·논문 키워드 | [ux-02](prd/ux.md#ux-02) |
-| 페이지 번호 직접 이동 | todo | 3페이지 이상에 번호 버튼 · 이전/다음 유지 | [ux-03](prd/ux.md#ux-03) |
+| 이력 검색 | todo | 검색창 하나로 모든 이력 섹션 거르기 · 한국어·영어 · 모든 낱말 일치(AND) · 한국어 띄어쓰기 무시 · 결과 수 · 결과 없음 안내 · `?q=` 링크 공유 | [ux-02](prd/ux.md#ux-02) |
 | 핵심 인터랙션 회귀 기록 | todo | 언어 전환 · 논문 필터 · 모달 · user-scenarios 경량 기록 | [ux-04](prd/ux.md#ux-04) |
 | 요소별 화면 개선 | dev | 섹션 순서 유지 · 접기는 `<details>` · 카드 형식 통일 · 페이지 단위 가로 넘기기(번호·점) · 높이 축소 | [ux-05](prd/ux.md#ux-05) |
+| 글자 크기 조절·자연스러운 줄바꿈 | todo | 위·아래 글자 크기 버튼 · Ctrl+휠·Ctrl+키 확대 막지 않음 · 긴 글 자연스러운 줄바꿈 · 가장 큰 단계에서 가로 넘침 없음 | [ux-07](prd/ux.md#ux-07) |
 
 ## 운영·분석 (ops)
 
 | 묶음 (L4) | 상태 | 단계 (L5) | ID |
 |---|---|---|---|
-| 방문 분석 | dev | CF Web Analytics · 체류 비콘 `analytics.js` · Worker `analytics-collector` · 배포·`WORKER_URL` (사람) | [ops-01](prd/ops.md#ops-01) |
+| 방문 분석 (열린 질문: 유지·삭제) | dev | CF Web Analytics · 체류 비콘 `analytics.js` · Worker `analytics-collector` · 배포·`WORKER_URL` (사람) | [ops-01](prd/ops.md#ops-01) |
 | 레거시 스크립트 정리 | todo | `sync-sheets.js` · `json-to-yaml.js` · `split-yaml.js` · `fill-ko.js` 제거 또는 legacy 브랜치 · `fix/scripts-cleanup` 병합 | [ops-02](prd/ops.md#ops-02) |
 | 미머지 브랜치 정리 | todo | 브랜치 6개 분류 · 살릴지·폐기 결정 · 14일 넘은 미커밋 변경 2개 결정 | [ops-03](prd/ops.md#ops-03) |
 | dev-history 카테고리 재편 | done | flat → `{ui}/` · 월별 summary 루트 유지 | [ops-04](prd/ops.md#ops-04) |
 | dev-loop 1회전 | done | 페르소나 리뷰 · 시나리오 자동 검증 · 갭 → 백로그 · verdict PASS | [ops-05](prd/ops.md#ops-05) |
-| 문서 구조 이전 (do-03/do-05) | dev | index.md → INDEX.md · prod·backlog → PRD + 상세 · 이력·보고서 → `_old/` · `gen-status --check` | [ops-06](prd/ops.md#ops-06) |
+| 문서 구조 이전 (do-03/do-05) | done | index.md → INDEX.md · prod·backlog → PRD + 상세 · 이력·보고서 → `_old/` · `gen-status --check` | [ops-06](prd/ops.md#ops-06) |
 | 코드 위생 (설정·경로·비밀·주석) | dev | 설정 값 한 곳 · 절대 경로 없음 · 비밀은 env 파일만 · `.env.*` 무시 · 주석·함수 규칙 · 문서에 이력 없음 | [ops-08](prd/ops.md#ops-08) |

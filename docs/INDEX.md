@@ -8,8 +8,9 @@ CareerPage 프로젝트의 파일 지도. 먼저 [CLAUDE.md](../CLAUDE.md)와 [P
 |------|------|------|
 | [PRD.md](PRD.md) | 목표, 지금 진행 중, 영역별 묶음 표 (site · data · ux · ops) | 전체 |
 | [prd/site.md](prd/site.md) | 사이트 섹션 구성, 비기능 요구 (예전 prod.md) | 전체 |
-| [prd/data.md](prd/data.md) | YAML 파이프라인, 번역, 하드코딩 → YAML, 스키마 검증 | Engine |
-| [prd/ux.md](prd/ux.md) | 에셋 예산, 검색, 페이지 이동, 회귀 기록 | Frontend |
+| [prd/data.md](prd/data.md) | YAML 파이프라인, 번역, 하드코딩 → YAML, 수치·필수 필드 검사 | Engine |
+| [prd/ux.md](prd/ux.md) | 에셋 예산, 이력 검색, 회귀 기록, 글자 크기 조절 | Frontend |
+| [ideas.md](ideas.md) | 정하지 않은 아이디어 (왜 · 목적 · 열린 질문). PRD 행 아님 | 전체 |
 | [prd/ops.md](prd/ops.md) | 방문 분석, 스크립트·브랜치 정리, dev-loop, 문서 이전 | 전체 |
 | [prd/product.md](prd/product.md) | 제품 배경 · 사용자 · 규모 · 도메인 규칙 · 품질 조건 · 읽을 때: 제품 방향이나 대상 사용자를 판단할 때 | 전체 |
 | [prd/tech.md](prd/tech.md) | 기술 스택 표(고른 이유 · 대안) · 연동 · 보안 · 설정 · 배포 링크 · 읽을 때: 스택을 바꾸거나 새 의존성을 검토할 때 | 전체 |
