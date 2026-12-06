@@ -6,6 +6,7 @@
 
 ## 지금 진행 중
 
+- ops-06 — `feat/do-05-ko-prd`: 문서를 do-01/do-05 구조(PRD.md·prd/·INDEX.md, 한글)로 이전. 원본은 `docs/_old/`.
 - ops-01 — **열린 질문**: Rust 수집기로 바꿔 유지할지, 체류 수집을 통째로 뺄지 사용자 결정 대기. 결정 전에는 손대지 않는다.
 - ux-01 — 브랜치 없음: 에셋 예산 일부 남음 (`portfolio.json` ~74 KB, `style.css` ~51 KB).
 - ops-03 — 브랜치 없음: 미머지 브랜치 6개 살릴지·폐기할지 결정 대기.
@@ -46,5 +47,5 @@
 | 미머지 브랜치 정리 | todo | 브랜치 6개 분류 · 살릴지·폐기 결정 · 14일 넘은 미커밋 변경 2개 결정 | [ops-03](prd/ops.md#ops-03) |
 | dev-history 카테고리 재편 | done | flat → `{ui}/` · 월별 summary 루트 유지 | [ops-04](prd/ops.md#ops-04) |
 | dev-loop 1회전 | done | 페르소나 리뷰 · 시나리오 자동 검증 · 갭 → 백로그 · verdict PASS | [ops-05](prd/ops.md#ops-05) |
-| 문서 구조 이전 (do-03/do-05) | done | index.md → INDEX.md · prod·backlog → PRD + 상세 · 이력·보고서 → `_old/` · `gen-status --check` | [ops-06](prd/ops.md#ops-06) |
+| 문서 구조 이전 (do-03/do-05) | dev | index.md → INDEX.md · prod·backlog → PRD + 상세 · 이력·보고서 → `_old/` · `gen-status --check` | [ops-06](prd/ops.md#ops-06) |
 | 코드 위생 (설정·경로·비밀·주석) | dev | 설정 값 한 곳 · 절대 경로 없음 · 비밀은 env 파일만 · `.env.*` 무시 · 주석·함수 규칙 · 문서에 이력 없음 | [ops-08](prd/ops.md#ops-08) |

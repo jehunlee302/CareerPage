@@ -32,7 +32,7 @@
 - `basic.yaml` 요약문은 `{projects}` 같은 자리 표시를 쓰고, `yaml-to-json.js`가 채운다. 모르는 이름이면 빌드 실패.
 - 화면 Impact Strip은 `portfolio.json`의 `counts`를 쓴다. `philosophy.yaml`의 `stats`는 삭제.
 - `index.html` 메타 설명의 수치는 손으로 쓰되 `npm test`(`scripts/check-data.js`)가 집계와 비교한다. CI 배포 전에 실행.
-- 필수 필드 검사 (예전 data-05 "YAML 스키마 검증"을 2026-12-06 합침): `scripts/check-data.js`가 파일별 필수 필드를 확인하고, 빠지면 필드 이름이 담긴 오류로 실패한다.
+- 필수 필드 검사 (예전 data-05 "YAML 스키마 검증"을 2026-12-06 합침, 아직 없음): `npm test`가 파일별 필수 필드를 확인하고, 빠지면 필드 이름이 담긴 오류로 실패해야 한다. 지금 `scripts/check-data.js`는 수치·플래그만 검사한다.
 - QA: `npm test` 통과. 메타 숫자를 바꾸면 실패한다. 필수 필드를 뺀 YAML이면 그 필드 이름으로 실패한다.
 
 ## data-08 · 노출 위험 정리

@@ -59,7 +59,6 @@
 - `docs/index.md` → `docs/INDEX.md`; `prod.md`·`backlog.md`·`backlog/` 내용 → PRD.md + `prd/*.md` (원문은 `docs/_old/`); `dev-history/` → `docs/_old/dev-history/`; `inbox/user-actions.md` → `docs/user-actions.md`.
 - CLAUDE.md는 영어, PRD.md·INDEX.md를 가리킨다.
 - QA: 이동 파일마다 `check-split.py` missing=0; `gen-status.py --check` exit 0.
-- Status: done (PR #6, 2026-10-29 병합)
 
 <a id="ops-08"></a>
 ## ops-08 · 코드 위생 (설정·경로·비밀·주석)
