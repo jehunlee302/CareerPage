@@ -46,7 +46,7 @@
 | 묶음 (L4) | 상태 | 단계 (L5) | ID |
 |---|---|---|---|
 | 방문 분석 | dev | CF Web Analytics · 체류 비콘 `analytics.js` · Worker `analytics-collector` · 배포·`WORKER_URL` (사람) | [ops-01](prd/ops.md#ops-01) |
-| 레거시 스크립트 정리 | todo | `sync-sheets.js` · `json-to-yaml.js` · `split-yaml.js` · `fill-ko.js` 제거 또는 legacy 브랜치 · `fix/scripts-cleanup` 병합 | [ops-02](prd/ops.md#ops-02) |
+| 레거시 스크립트 정리 | done | `sync-sheets.js` · `json-to-yaml.js` · `split-yaml.js` · `fill-ko.js` 제거 또는 legacy 브랜치 · `fix/scripts-cleanup` 병합 | [ops-02](prd/ops.md#ops-02) |
 | 미머지 브랜치 정리 | todo | 브랜치 6개 분류 · 살릴지·폐기 결정 · 14일 넘은 미커밋 변경 2개 결정 | [ops-03](prd/ops.md#ops-03) |
 | dev-history 카테고리 재편 | done | flat → `{ui}/` · 월별 summary 루트 유지 | [ops-04](prd/ops.md#ops-04) |
 | dev-loop 1회전 | done | 페르소나 리뷰 · 시나리오 자동 검증 · 갭 → 백로그 · verdict PASS | [ops-05](prd/ops.md#ops-05) |

@@ -10,15 +10,13 @@
 | 작업 | 여는 파일 |
 |------|-----------|
 | 경력·학력·수상 등 콘텐츠 수정 | `data/career/*.yaml` 편집 → `node scripts/yaml-to-json.js` |
-| 이력서 PDF 재생성 | `scripts/yaml-to-latex.js` → `scripts/build-resume.bat` |
+| 이력서 PDF 재생성 | 언어마다 `node scripts/yaml-to-latex.js --lang en|ko` → `cd latex && xelatex resume.tex` (CI는 `.github/workflows/deploy.yml`) |
 | 웹 렌더링·인터랙션 로직 수정 | `assets/js/main.js` |
 | 스타일/디자인 토큰 수정 | `assets/css/style.css` |
 | 전체 배포(빌드+커밋+푸시) | `deploy.bat` |
 | 방문자 체류·스크롤 계측(클라이언트) | `assets/js/analytics.js` |
 | 체류 계측 수집 서버(Cloudflare Worker) | `workers/analytics-collector/src/index.js` |
 | 수집 Worker 배포 설정 | `workers/analytics-collector/wrangler.toml` |
-| Google Sheets 동기화(레거시) | `scripts/sync-sheets.js` |
-| portfolio.json → YAML 역변환(일회성, 재실행 금지) | `scripts/json-to-yaml.js` |
 | YAML 스키마 확인 | `docs/data/schema.md` |
 | GitHub Pages 자동배포 워크플로 수정 | `.github/workflows/deploy.yml` |
 | 프로필·히어로 이미지 교체 | `assets/img/jehun.jpg` / `assets/img/background.jpg` |
@@ -142,11 +140,6 @@
 |------|------|------|
 | `scripts/yaml-to-json.js` | YAML → portfolio.json (EN 또는 KO) | 활성 (매 배포) |
 | `scripts/yaml-to-latex.js` | YAML → latex/resume.tex + sections/*.tex | 활성 (이력서 재빌드) |
-| `scripts/build-resume.bat` | LaTeX → en/ko PDF 생성 | 활성 (이력서 재빌드) |
-| `scripts/sync-sheets.js` | Google Sheets → portfolio.json | 레거시 (YAML 파이프라인으로 대체) |
-| `scripts/json-to-yaml.js` | portfolio.json → data/career/*.yaml | **일회성·재실행 시 번역 소실 위험**(1회성 마이그레이션 완료 — 재실행 금지, 삭제·sync-sheets.js 변경은 별도 결정) |
-| `scripts/split-yaml.js` | projects/publications YAML 연도별 분할 | 레거시 (1회성 완료) |
-| `scripts/fill-ko.js` | YAML KO 번역 자동완성 | 레거시 (1회성 완료) |
 
 ---
 
