@@ -187,6 +187,7 @@ function render(data) {
   renderPublications(data.publications); renderAwards(data.honors);
   renderPatents(data.patents); renderActivities(data.activities); renderSkills(data.skills);
   renderContact(data.basic); renderFooter(data);
+  globalThis.applySearch?.(data);
 }
 
 /* ─── Hero ─── */
@@ -271,7 +272,7 @@ function renderEducation(items) {
       ${section(t('ui.priorLimitations'), para(th.priorLimitations))}
       ${section(t('ui.methodology'), th.methodology ? `<div class="edu-methodology">${formatMethodology(th.methodology)}</div>` : '')}
       ${section(t('ui.performance'), para(th.performance))}`) - 1 : -1;
-    return `<div class="timeline-item reveal"${di >= 0 ? ` data-detail="${di}"` : ''}>
+    return `<div class="timeline-item reveal" data-sk="education:${items.indexOf(item)}"${di >= 0 ? ` data-detail="${di}"` : ''}>
       <div class="tl-header"><span class="tl-title">${title}</span><div class="tl-header-right"><span class="tl-period">${esc(locPeriod(item.period))}</span></div></div>
       ${di >= 0 ? detailHint(`${locDegree(item.degree)} — ${item.major}`) : ''}
       <div class="tl-org"><span class="org-name">${esc(item.institution)}</span></div>
@@ -324,7 +325,7 @@ function renderExperience(items) {
       <div class="modal-field"><span class="modal-field-label">${esc(item.organization)}${!merged && item.division ? ` · ${esc(item.division)}` : ''}</span><span class="modal-field-value">${esc(locPeriod(period))}</span></div>
       ${content}`) - 1 : -1;
     return `
-    <div class="timeline-item reveal"${di >= 0 ? ` data-detail="${di}"` : ''}>
+    <div class="timeline-item reveal" data-sk="workExperience:${parts.map(p => items.indexOf(p)).join(',')}"${di >= 0 ? ` data-detail="${di}"` : ''}>
       <div class="tl-header">
         <div class="tl-header-left">
           <span class="tl-title">${esc(item.position)}</span>
@@ -346,7 +347,7 @@ function renderExperience(items) {
 function renderFeaturedProjects(projects) {
   const el = document.getElementById('featuredGrid'); if (!el || !projects) return;
   const featured = FEATURED_PROJECT_INDICES.map(i => projects.find(p => p.index === i)).filter(Boolean);
-  el.innerHTML = featured.map(p => projectCard(p)).join(''); // sec-ok: projectCard escapes fields, tested
+  el.innerHTML = featured.map(p => projectCard(p, projects.indexOf(p))).join(''); // sec-ok: projectCard escapes fields, tested
 
   const sub = document.getElementById('projectSubtitle');
   if (sub) sub.textContent = LANG === 'ko' ? `${projects.length}개 프로젝트 · PM ${projects.filter(p => p.isPM).length}건` : `${projects.length} projects · ${projects.filter(p => p.isPM).length} PM roles`;
@@ -355,7 +356,8 @@ function renderFeaturedProjects(projects) {
 }
 
 /* ─── Project card (Featured + All Projects) ─── */
-function projectCard(p) {
+/* i = position in data.projects (search key) */
+function projectCard(p, i) {
   const tags = getProjectTags(p);
   const gov = isGov(p.client);
   const orgs = [
@@ -376,7 +378,7 @@ function projectCard(p) {
     p.teamSize && `<span class="tag">${esc(teamLabel(p.teamSize))}</span>`,
   ].filter(Boolean).join('');
   return `
-    <div class="project-card reveal" data-paged data-proj-index="${esc(p.index)}" data-proj-pm="${p.isPM?'1':'0'}" data-proj-pl="${p.isPL?'1':'0'}" data-proj-gov="${gov?'1':'0'}" data-proj-methods="${esc(tags.methods.join(','))}" data-proj-domains="${esc(tags.domains.join(','))}">
+    <div class="project-card reveal" data-paged data-sk="projects:${i}" data-proj-index="${esc(p.index)}" data-proj-pm="${p.isPM?'1':'0'}" data-proj-pl="${p.isPL?'1':'0'}" data-proj-gov="${gov?'1':'0'}" data-proj-methods="${esc(tags.methods.join(','))}" data-proj-domains="${esc(tags.domains.join(','))}">
       <div class="project-meta">
         <span class="project-period"><span class="project-num">[${esc(p.index)}]</span>${esc(when)}</span>
         ${detailHint(p.title)}
@@ -412,7 +414,7 @@ function renderProjects(items) {
     ...[...domainSet].sort().map(d => `<button class="filter-btn" data-proj-filter="domain:${esc(d)}">${esc(d)}</button>`)
   ].join('');
 
-  el.innerHTML = sorted.map(p => projectCard(p)).join(''); // sec-ok: projectCard escapes fields, tested
+  el.innerHTML = sorted.map(p => projectCard(p, items.indexOf(p))).join(''); // sec-ok: projectCard escapes fields, tested
 
   _projPager = createCarousel(el, 'projectsPager', 3, 2);
   setupProjectModal();
@@ -452,7 +454,7 @@ function renderPublications(items) {
     const fb = pub.role==='1st Author'?`<span class="badge badge-1st">${t('ui.firstAuthor')}</span>`:'';
     const venue = [pub.venue,pub.year,pub.remarks].filter(Boolean).join(' · ');
     const href = safeUrl(pub.link), link = href?`<a href="${href}" target="_blank" rel="noopener noreferrer" class="pub-link detail-hint">${t('ui.viewPaper')}</a>`:'';
-    return `<div class="pub-item reveal" data-paged data-type="${dt}">
+    return `<div class="pub-item reveal" data-paged data-sk="publications:${items.indexOf(pub)}" data-type="${dt}">
       ${link}
       <span class="pub-num">[${esc(pub.index)}]</span>
       <div class="pub-body">
@@ -482,12 +484,12 @@ function renderPublications(items) {
 /* ─── Awards (paged) ─── */
 function renderAwards(items) {
   const el = document.getElementById('awardsList'); if (!el || !items) return;
-  el.innerHTML = items.map(a => {
+  el.innerHTML = items.map((a, i) => { // sec-ok: fields via esc(), tested
     const isRange = a.date && a.date.includes(' - ');
     const dateCls = !a.date ? 'award-date award-date-unknown' : isRange ? 'award-date-range' : 'award-date';
     const dateText = a.date ? esc(a.date) : '—';
     return `
-    <div class="award-card reveal" data-paged>
+    <div class="award-card reveal" data-paged data-sk="honors:${i}">
       <div class="${dateCls}">${dateText}</div>
       <div class="award-title">${esc(a.title)}</div>
       <div class="award-desc">${esc(a.description || '')}</div>
@@ -529,8 +531,10 @@ function createCarousel(gridEl, navId, cols, rows, oneColBelow = 600) {
   function layout() {
     shownCols = colsNow();
     const per = shownCols * rows;
-    const vis = cards.filter(c => !c.dataset.filtered);
-    hidden.replaceChildren(...cards.filter(c => c.dataset.filtered));
+    /* Hidden by a filter button or by the search box */
+    const off = c => c.dataset.filtered || c.dataset.unmatched;
+    const vis = cards.filter(c => !off(c));
+    hidden.replaceChildren(...cards.filter(off));
     const pageEls = [];
     for (let i = 0; i < vis.length; i += per) {
       const pg = document.createElement('div');
@@ -552,6 +556,7 @@ function createCarousel(gridEl, navId, cols, rows, oneColBelow = 600) {
   removeEventListener('resize', gridEl._onResize);
   gridEl._onResize = () => { if (colsNow() !== shownCols) layout(); };
   addEventListener('resize', gridEl._onResize);
+  gridEl._layout = layout;
   layout();
   return { reset: layout };
 }
@@ -567,7 +572,7 @@ function reReveal(container) {
 /* ─── Skills ─── */
 function renderSkills(skills) {
   const el = document.getElementById('skillsGrid'); if (!el || !skills) return;
-  const card = s => `<div class="skill-card reveal"><div class="skill-category">${esc(s.label)}</div><div class="skill-tags">${s.items.map(x=>`<span class="skill-tag">${esc(x)}</span>`).join('')}</div></div>`;
+  const card = s => `<div class="skill-card reveal" data-sk="skills:${skills.indexOf(s)}"><div class="skill-category">${esc(s.label)}</div><div class="skill-tags">${s.items.map(x=>`<span class="skill-tag">${esc(x)}</span>`).join('')}</div></div>`;
   const cols = [...new Set(skills.map(s => +s.column))].sort((a, b) => a - b);
   el.innerHTML = cols.map(c => `<div class="skill-col">${skills.filter(s => +s.column === c).map(card).join('')}</div>`).join(''); // sec-ok: card() escapes fields, tested
 }
@@ -575,7 +580,7 @@ function renderSkills(skills) {
 /* ─── Patents ─── */
 function renderPatents(items) {
   const el = document.getElementById('patentsList'); if (!el || !items) return;
-  el.innerHTML = items.map(p => `<div class="patent-card reveal"><div class="patent-title">${esc(p.title)}</div><div class="patent-desc">${esc(p.description)}</div><div class="patent-meta">${p.status === 'granted' ? `<span><strong>${t('ui.patStatus')}</strong> ${t('ui.granted')}</span>` : ''}<span><strong>${t('ui.patNo')}</strong> ${esc(p.applicationNumber)}</span><span><strong>${t('ui.patFiled')}</strong> ${esc(p.applicationDate)}</span><span><strong>${t('ui.patApplicant')}</strong> ${esc(p.applicant)}</span>${p.inventors ? `<span><strong>${t('ui.patInventors')}</strong> ${esc(p.inventors)}</span>` : ''}<span><strong>${t('ui.patAuthority')}</strong> ${esc(p.authority)}</span></div></div>`).join(''); // sec-ok: fields via esc(), tested
+  el.innerHTML = items.map((p, i) => `<div class="patent-card reveal" data-sk="patents:${i}"><div class="patent-title">${esc(p.title)}</div><div class="patent-desc">${esc(p.description)}</div><div class="patent-meta">${p.status === 'granted' ? `<span><strong>${t('ui.patStatus')}</strong> ${t('ui.granted')}</span>` : ''}<span><strong>${t('ui.patNo')}</strong> ${esc(p.applicationNumber)}</span><span><strong>${t('ui.patFiled')}</strong> ${esc(p.applicationDate)}</span><span><strong>${t('ui.patApplicant')}</strong> ${esc(p.applicant)}</span>${p.inventors ? `<span><strong>${t('ui.patInventors')}</strong> ${esc(p.inventors)}</span>` : ''}<span><strong>${t('ui.patAuthority')}</strong> ${esc(p.authority)}</span></div></div>`).join(''); // sec-ok: fields via esc(), tested
 }
 
 /* ─── Activities ─── */
@@ -595,8 +600,8 @@ function formatOrg(s) {
 }
 function renderActivities(items) {
   const el = document.getElementById('activitiesGrid'); if (!el || !items) return;
-  el.innerHTML = items.map(a => {
-    return `<div class="activity-card reveal" data-paged><div class="activity-head"><span class="activity-icon" aria-hidden="true">${activityIcon(a.role, a.organization)}</span><span class="activity-role">${esc(a.role)}</span></div><span class="activity-org">${formatOrg(a.organization)}</span><div class="activity-meta"><span class="activity-period">${esc(a.period)}</span><span class="activity-location">${esc(a.location)}</span></div></div>`;
+  el.innerHTML = items.map((a, i) => { // sec-ok: fields via esc(), tested
+    return `<div class="activity-card reveal" data-paged data-sk="activities:${i}"><div class="activity-head"><span class="activity-icon" aria-hidden="true">${activityIcon(a.role, a.organization)}</span><span class="activity-role">${esc(a.role)}</span></div><span class="activity-org">${formatOrg(a.organization)}</span><div class="activity-meta"><span class="activity-period">${esc(a.period)}</span><span class="activity-location">${esc(a.location)}</span></div></div>`;
   }).join('');
   createCarousel(el, 'activitiesPager', 3, 2);
 }
