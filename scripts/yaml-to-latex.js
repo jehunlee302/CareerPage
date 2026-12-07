@@ -60,14 +60,7 @@ const INST_ALT_SERVICE = {
 };
 
 const DEGREE_KO = { 'Ph.D.': '공학박사 (Ph.D.)', 'M.S.': '석사', 'B.S.': '학사', 'High School': '고등학교' };
-const REGION_KO = {
-  'Yongin, South Korea': '경기 용인',
-  'Daejeon, South Korea': '대전',
-  'Suwon, South Korea': '경기 수원',
-  'Seoul, South Korea': '서울',
-};
 function locDegree(d) { return LANG === 'ko' ? (DEGREE_KO[d] || d) : d; }
-function locRegion(r) { return LANG === 'ko' ? (REGION_KO[r] || r) : r; }
 function locPeriod(p) { return (LANG === 'ko' && typeof p === 'string') ? p.replace(/\bPresent\b/i, '현재') : (p || ''); }
 
 /* ─── Helpers ─── */
@@ -245,7 +238,7 @@ ${compensationCmd}
 
 function generateSummary(philosophy) {
   if (!philosophy) return '';
-  const body = extractLang(philosophy.body) || extractLang(philosophy.body) || '';
+  const body = extractLang(philosophy.body) || '';
   if (!body) return `${sectionHeader('summary')}\n\\begin{cvparagraph}\n\\summarystyle{(No content)}\n\\end{cvparagraph}\n`;
 
   const paragraphs = body.split(/\n\n+/).filter(p => p.trim());
@@ -365,10 +358,6 @@ function generateProjects(projects) {
     }
     const instLine = instParts.join('');
 
-    // Projects in resume: compact list — only show institution info (affiliated + partners + client).
-    // Full task details live in the Narrative section (full version) or are omitted (brief).
-    const taskStr = '';
-
     const year = period.slice(0, 4);
     let yearComment = '';
     if (year !== currentYear) {
@@ -380,7 +369,7 @@ function generateProjects(projects) {
     {${period}}
     {${duration}}
     {${tex(title)}}
-    {${taskStr}}
+    {}
     {${instLine}}`;
   }).join('\n\n');
 

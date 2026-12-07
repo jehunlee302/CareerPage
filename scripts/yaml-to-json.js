@@ -55,7 +55,6 @@ function extractLang(obj) {
 
 function buildBasic(raw, counts) {
   if (!raw) return {};
-  const b = extractLang(raw);
   return {
     name:       typeof raw.name === 'object' ? (raw.name[LANG] || raw.name.en) : raw.name,
     nameKr:     typeof raw.name === 'object' ? raw.name.ko : '',
