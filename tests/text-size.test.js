@@ -1,0 +1,51 @@
+// Text-size table for assets/js/text-size.js (ux-07): saved step, clicks, limits, blocked storage.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const SRC = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'text-size.js'), 'utf8');
+
+// Runs the script against a stub page with one 가−/가/가+ group; returns the root style and a click helper.
+function page(saved, { blocked = false } = {}) {
+  const store = new Map(saved === undefined ? [] : [['textSize', saved]]);
+  const vars = {}, rootStyle = { fontSize: '', setProperty: (k, v) => { vars[k] = String(v); } };
+  const buttons = ['-1', '0', '1'].map(textStep => ({ dataset: { textStep }, disabled: false, closest() { return this; } }));
+  let onClick;
+  const localStorage = blocked
+    ? { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } }
+    : { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) };
+  const document = {
+    documentElement: { style: rootStyle },
+    querySelectorAll: () => buttons,
+    addEventListener: (type, fn) => { if (type === 'click') onClick = fn; },
+  };
+  vm.runInNewContext(SRC, { document, localStorage });
+  const [smaller, reset, larger] = buttons;
+  const click = b => { if (!b.disabled) onClick({ target: b }); };
+  return { rootStyle, vars, store, smaller, reset, larger, click };
+}
+
+/* [case, saved value, options, actions(p), expected root font-size, check(p)] */
+const CASES = [
+  ['no saved step = default, reset disabled', undefined, {}, () => {}, '100%', p => p.reset.disabled && !p.smaller.disabled && !p.larger.disabled],
+  ['saved largest step applies before paint', '3', {}, () => {}, '130%', p => p.larger.disabled && !p.reset.disabled && p.vars['--ts'] === '1.3'],
+  ['junk saved value = default', 'x', {}, () => {}, '100%', p => p.vars['--ts'] === '1'],
+  ['out-of-range saved value = default', '9', {}, () => {}, '100%', p => p.vars['--ts'] === '1'],
+  ['larger twice: saved, --ts follows', undefined, {}, p => { p.click(p.larger); p.click(p.larger); }, '130%', p => p.store.get('textSize') === '3' && p.vars['--ts'] === '1.3'],
+  ['cannot go past the largest step', '3', {}, p => p.click(p.larger), '130%', p => p.store.get('textSize') === '3'],
+  ['smallest step disables smaller', undefined, {}, p => p.click(p.smaller), '87.5%', p => p.smaller.disabled && p.vars['--ts'] === '0.875'],
+  ['moving up re-enables smaller', undefined, {}, p => { p.click(p.smaller); p.click(p.larger); }, '100%', p => !p.smaller.disabled && p.reset.disabled],
+  ['reset returns to default and saves it', '3', {}, p => p.click(p.reset), '100%', p => p.store.get('textSize') === '1' && !p.larger.disabled],
+  ['storage blocked: default, clicks still work', undefined, { blocked: true }, p => p.click(p.larger), '115%', p => p.vars['--ts'] === '1.15'],
+];
+
+for (const [name, saved, opts, act, size, check] of CASES) {
+  test(`text size: ${name}`, () => {
+    const p = page(saved, opts);
+    act(p);
+    assert.equal(p.rootStyle.fontSize, size);
+    assert.ok(check(p));
+  });
+}
