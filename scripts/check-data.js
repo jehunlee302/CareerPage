@@ -28,6 +28,16 @@ for (const lang of ['en', 'ko']) {
   assert(!/\{\w+\}/.test(built.basic.summary), `Unfilled placeholder in ${lang} summary`);
 }
 
+/* search.js pairs the two languages by position: same list sections, lengths and per-entry ids
+   (id = the first language-neutral field an entry has) */
+const [en, ko] = ['portfolio.json', 'portfolio.ko.json'].map(f => JSON.parse(read(`data/${f}`)));
+const entryId = x => x?.index ?? x?.period ?? x?.date ?? x?.applicationNumber ?? x?.column;
+for (const s of new Set([...Object.keys(en), ...Object.keys(ko)])) {
+  if (Array.isArray(en[s]) || Array.isArray(ko[s])) {
+    assert.deepStrictEqual(ko[s]?.map(entryId), en[s]?.map(entryId), `${s}: entries differ between portfolio.json and portfolio.ko.json`);
+  }
+}
+
 const meta = read('index.html').match(/(\d+) projects \(PM (\d+)\)/);
 assert(meta, 'index.html meta description lost its "N projects (PM M)" text');
 assert.deepStrictEqual([+meta[1], +meta[2]], [counts.projects, counts.pm], 'index.html meta counts differ from data');

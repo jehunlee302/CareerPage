@@ -7,7 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "node scripts/check-data.js && node --test tests/main-render.test.js"
+    "test": "node scripts/check-data.js && node --test tests/*.test.js"
   },
   "repository": {
     "type": "git",

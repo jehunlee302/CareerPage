@@ -13,7 +13,8 @@ See `CLAUDE.md` for full file map. Key files for frontend development:
 
 - `index.html` — Shell (no inline content)
 - `assets/css/style.css` — All styles (single file)
-- `assets/js/main.js` — All logic (single file)
+- `assets/js/main.js` — Data load, rendering and page logic
+- `assets/js/search.js` — 이력 검색 (빌드된 JSON을 읽음)
 - `data/portfolio.json` — Generated from YAML (do not edit directly)
 
 ## JavaScript
