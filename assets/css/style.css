@@ -120,6 +120,11 @@ img {
    display: block
 }
 
+/* The hidden attribute wins over component display rules */
+[hidden] {
+   display: none !important
+}
+
 /* ── Focus (Accessibility) ── */
 :focus-visible {
    outline: 2px solid var(--blue);
@@ -1371,10 +1376,6 @@ html[data-theme="dark"] .tag.plan,
 }
 
 /* ── Career search ── */
-[hidden] {
-   display: none !important
-}
-
 #search {
    padding: 1.5rem 0
 }
