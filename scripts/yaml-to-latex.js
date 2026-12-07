@@ -44,21 +44,6 @@ const NV_LABELS = {
   ko: { background: '배경', objective: '목표', role: '역할', activities: '수행 내용', outcomes: '성과', notes: '비고', series: '연속 과제', phase: '단계' },
 };
 
-// Affiliation periods for Career Narrative group headers; must match work.yaml.
-// {{PRESENT}} becomes the localized "Present".
-const INST_PERIODS = {
-  'SKKU':                '2016.04 - 2021.02',
-  'KAIST':               '2021.03 - 2025.02',
-  'VMS Solutions Inc.':  '2025.02 - {{PRESENT}}',
-};
-
-// Alternative Military Service (전문연구요원) periods per affiliation.
-// Appended as a small note next to the affiliation period in narrative group headers.
-const INST_ALT_SERVICE = {
-  'KAIST':               '2023.03 - 2025.02',
-  'VMS Solutions Inc.':  '2025.02 - 2026.02',
-};
-
 const DEGREE_KO = { 'Ph.D.': '공학박사 (Ph.D.)', 'M.S.': '석사', 'B.S.': '학사', 'High School': '고등학교' };
 const REGION_KO = {
   'Yongin, South Korea': '경기 용인',
@@ -551,8 +536,21 @@ function nvFmtYM(d) {
   if (!d) return '';
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
-function generateNarrative(projects) {
+// Per organization (English name): [start, end] of all work.yaml stints and of alt_service.
+// String min/max works on 'YYYY.MM' and 'Present' sorts after any year.
+function instSpans(work) {
+  const widen = (a, p) => { const [s, e] = p.split(' - '); return a ? [s < a[0] ? s : a[0], e > a[1] ? e : a[1]] : [s, e]; };
+  const spans = {};
+  for (const w of work || []) {
+    const sp = spans[w.organization.en || w.organization] ||= {};
+    sp.period = widen(sp.period, w.period);
+    if (w.alt_service) sp.alt = widen(sp.alt, w.alt_service);
+  }
+  return spans;
+}
+function generateNarrative(projects, work) {
   if (!Array.isArray(projects) || !projects.length) return '';
+  const spans = instSpans(work);
   const L = NV_LABELS[LANG] || NV_LABELS.en;
   const PRESENT = LANG === 'ko' ? '현재' : 'present';
 
@@ -621,16 +619,17 @@ ${fieldLines.join('\\par\\vspace{0.8mm}\n')}
   }
 
   const sections = groups.map((g, idx) => {
-    // Prefer canonical affiliation period mapping; fall back to data-derived range.
+    // work.yaml span first; an organization not in work.yaml uses its projects' range.
+    const span = spans[g.inst];
     let periodStr;
-    if (INST_PERIODS[g.inst]) {
-      periodStr = INST_PERIODS[g.inst].replace(/\{\{PRESENT\}\}/g, PRESENT);
+    if (span) {
+      periodStr = span.period.join(' - ').replace('Present', PRESENT);
     } else {
       const startStr = nvFmtYM(g.start);
       const endStr = g.open ? PRESENT : nvFmtYM(g.end);
       periodStr = startStr && endStr ? `${startStr} - ${endStr}` : (startStr || endStr || '');
     }
-    const altSvc = INST_ALT_SERVICE[g.inst];
+    const altSvc = span?.alt?.join(' - ');
     const altLabel = LANG === 'ko' ? '전문연구요원' : 'Tech. Research Personnel';
     const altNote = altSvc ? `\\enspace{\\footnotesize\\itshape\\color{gray!140}~~· ${tex(altLabel)} ${tex(altSvc)}}` : '';
     const header = `\\noindent\\textbf{\\Large\\color{awesome}${tex(g.inst)}}~~{\\small\\color{gray!130}(${tex(periodStr)})}${altNote}\\par
@@ -677,7 +676,7 @@ function main() {
   writeFile(path.join(SECTIONS, 'leadership.tex'), generateLeadership(activities));
   writeFile(path.join(SECTIONS, 'skills.tex'), generateSkills(skills));
   if (!BRIEF) {
-    writeFile(path.join(SECTIONS, 'narrative.tex'), generateNarrative(projects));
+    writeFile(path.join(SECTIONS, 'narrative.tex'), generateNarrative(projects, work));
   }
 
   console.log(`\n✅ LaTeX files generated (lang=${LANG}${BRIEF ? ', brief' : ''})`);
