@@ -36,13 +36,13 @@ const I18N = {
   en: {
     nav: { philosophy:'Philosophy', education:'Education', experience:'Experience', projects:'Projects', publications:'Publications', awards:'Awards', contact:'Contact' },
     label: { corePhilosophy:'Core Philosophy', expertise:'Expertise', researchFocus:'Research Focus', academicBg:'Academic Background', education:'Education', career:'Career', workExp:'Work Experience', highlights:'Highlights', featuredProj:'Featured Projects', featuredSub:'Industry-defining programs across semiconductor & smart manufacturing', portfolio:'Portfolio', allProjects:'All Projects', researchOutput:'Research Output', academicWorks:'Academic Works', recognition:'Recognition', honorsAwards:'Honors & Awards', ip:'Intellectual Property', patents:'Patents', leadership:'Leadership & Service', activities:'Activities & Leadership', capabilities:'Capabilities', skills:'Skills', connect:'Let\'s Connect', getInTouch:'Get in Touch', contactIntro:'Open to AI research partnerships, industry consulting engagements, and strategic collaborations in intelligent manufacturing.' },
-    ui: { contactMe:'Contact Me', resumeEn:'Resume (EN)', resumeKo:'Resume (KO)', all:'All', planning:'Planning', teamSize:'Team Size', govt:"Gov't", detailsHint:'Details ↗', viewPaper:'View Paper ↗', thesis:'Thesis:', prev:'Previous', next:'Next', period:'Period', role:'Role', client:'Client', partners:'Partners', partner:'Partner', affiliated:'Affiliated', situation:'Situation', purpose:'Objective', keyTasks:'Actions', achievements:'Results', notes:'Notes', remarks:'Remarks', intlJournal:'Intl. Journal', domJournal:'Dom. Journal', intlConf:'Intl. Conference', domConf:'Dom. Conference', poster:'Poster', allRights:'All rights reserved', updated:'Updated:', topic:'Topic', priorLimitations:'Prior Limitations', methodology:'Methodology', performance:'Performance', patNo:'No.', patFiled:'Filed', patApplicant:'Applicant', patAuthority:'Authority', email:'Email', location:'Location', intlJournalBadge:'Intl. Journal', domJournalBadge:'Dom. Journal', intlConfBadge:'Intl. Conf.', domConfBadge:'Dom. Conf.', firstAuthor:'1st Author', altServiceLabel:'Alternative military service (technical research personnel)', patStatus:'Status', granted:'Granted', patInventors:'Inventors' },
+    ui: { contactMe:'Contact Me', resumeEn:'Resume (EN)', resumeKo:'Resume (KO)', all:'All', planning:'Planning', teamSize:'Team Size', govt:"Gov't", detailsHint:'Details ↗', viewPaper:'View Paper ↗', thesis:'Thesis:', prev:'Previous', next:'Next', period:'Period', role:'Role', client:'Client', partners:'Partners', partner:'Partner', affiliated:'Affiliated', situation:'Situation', purpose:'Objective', keyTasks:'Actions', achievements:'Results', notes:'Notes', remarks:'Remarks', intlJournal:'Intl. Journal', domJournal:'Dom. Journal', intlConf:'Intl. Conference', domConf:'Dom. Conference', poster:'Poster', allRights:'All rights reserved', updated:'Updated:', topic:'Topic', priorLimitations:'Prior Limitations', methodology:'Methodology', performance:'Performance', patNo:'No.', patFiled:'Filed', patApplicant:'Applicant', patAuthority:'Authority', email:'Email', location:'Location', intlJournalBadge:'Intl. Journal', domJournalBadge:'Dom. Journal', intlConfBadge:'Intl. Conf.', domConfBadge:'Dom. Conf.', firstAuthor:'1st Author', altServiceLabel:'Alternative military service (technical research personnel)', patStatus:'Status', granted:'Granted', patInventors:'Inventors', searchLabel:'Search career history', searchPh:'e.g. scheduling, Samsung, RL', searchClear:'Clear' },
     impact: { projects:'Major Projects', pm:'PM Roles', journals:'SCI Journal Papers', intlConf:'Intl. Conf. Papers', patent:'Granted Patent' },
   },
   ko: {
     nav: { philosophy:'철학', education:'교육', experience:'경력', projects:'프로젝트', publications:'논문', awards:'수상', contact:'연락처' },
     label: { corePhilosophy:'핵심 철학', expertise:'전문성', researchFocus:'연구 분야', academicBg:'학력', education:'학력', career:'경력', workExp:'경력 사항', highlights:'하이라이트', featuredProj:'주요 프로젝트', featuredSub:'반도체 & 스마트 제조 분야의 대표 프로그램', portfolio:'포트폴리오', allProjects:'전체 프로젝트', researchOutput:'연구 성과', academicWorks:'학술 논문', recognition:'수상 내역', honorsAwards:'수상 및 성과', ip:'지식재산', patents:'특허', leadership:'리더십 & 봉사', activities:'활동 및 리더십', capabilities:'역량', skills:'기술', connect:'연락하기', getInTouch:'연락처', contactIntro:'AI 연구 파트너십, 산업 컨설팅, 지능형 제조 분야의 전략적 협업에 열려 있습니다.' },
-    ui: { contactMe:'연락하기', resumeEn:'이력서 (EN)', resumeKo:'이력서 (KO)', all:'전체', planning:'기획', teamSize:'규모', govt:'정부과제', detailsHint:'상세 ↗', viewPaper:'논문 보기 ↗', thesis:'논문:', prev:'이전', next:'다음', period:'기간', role:'역할', client:'고객사', partners:'협력사', partner:'협력기관', affiliated:'소속기관', situation:'상황', purpose:'목표', keyTasks:'수행 내용', achievements:'성과', notes:'비고', remarks:'비고', intlJournal:'국제 저널', domJournal:'국내 저널', intlConf:'국제 학회', domConf:'국내 학회', poster:'포스터', allRights:'All rights reserved', updated:'업데이트:', topic:'주제', priorLimitations:'기존 연구 한계', methodology:'방법론', performance:'성능', patNo:'출원번호', patFiled:'출원일', patApplicant:'출원인', patAuthority:'출원국', email:'이메일', location:'위치', intlJournalBadge:'국제 저널', domJournalBadge:'국내 저널', intlConfBadge:'국제 학회', domConfBadge:'국내 학회', firstAuthor:'1저자', altServiceLabel:'전문연구요원 (병역 대체 복무)', patStatus:'상태', granted:'등록', patInventors:'발명자' },
+    ui: { contactMe:'연락하기', resumeEn:'이력서 (EN)', resumeKo:'이력서 (KO)', all:'전체', planning:'기획', teamSize:'규모', govt:'정부과제', detailsHint:'상세 ↗', viewPaper:'논문 보기 ↗', thesis:'논문:', prev:'이전', next:'다음', period:'기간', role:'역할', client:'고객사', partners:'협력사', partner:'협력기관', affiliated:'소속기관', situation:'상황', purpose:'목표', keyTasks:'수행 내용', achievements:'성과', notes:'비고', remarks:'비고', intlJournal:'국제 저널', domJournal:'국내 저널', intlConf:'국제 학회', domConf:'국내 학회', poster:'포스터', allRights:'All rights reserved', updated:'업데이트:', topic:'주제', priorLimitations:'기존 연구 한계', methodology:'방법론', performance:'성능', patNo:'출원번호', patFiled:'출원일', patApplicant:'출원인', patAuthority:'출원국', email:'이메일', location:'위치', intlJournalBadge:'국제 저널', domJournalBadge:'국내 저널', intlConfBadge:'국제 학회', domConfBadge:'국내 학회', firstAuthor:'1저자', altServiceLabel:'전문연구요원 (병역 대체 복무)', patStatus:'상태', granted:'등록', patInventors:'발명자', searchLabel:'이력 검색', searchPh:'예: 스케줄링, 삼성, 강화학습', searchClear:'지우기' },
     impact: { projects:'주요 프로젝트', pm:'PM 수행', journals:'SCI 저널 논문', intlConf:'국제 학회 논문', patent:'등록 특허' },
   },
 };
@@ -187,6 +187,7 @@ function render(data) {
   renderPublications(data.publications); renderAwards(data.honors);
   renderPatents(data.patents); renderActivities(data.activities); renderSkills(data.skills);
   renderContact(data.basic); renderFooter(data);
+  globalThis.applySearch?.(data);
 }
 
 /* ─── Hero ─── */
@@ -271,7 +272,7 @@ function renderEducation(items) {
       ${section(t('ui.priorLimitations'), para(th.priorLimitations))}
       ${section(t('ui.methodology'), th.methodology ? `<div class="edu-methodology">${formatMethodology(th.methodology)}</div>` : '')}
       ${section(t('ui.performance'), para(th.performance))}`) - 1 : -1;
-    return `<div class="timeline-item reveal"${di >= 0 ? ` data-detail="${di}"` : ''}>
+    return `<div class="timeline-item reveal" data-sk="education:${items.indexOf(item)}"${di >= 0 ? ` data-detail="${di}"` : ''}>
       <div class="tl-header"><span class="tl-title">${title}</span><div class="tl-header-right"><span class="tl-period">${esc(locPeriod(item.period))}</span></div></div>
       ${di >= 0 ? detailHint(`${locDegree(item.degree)} — ${item.major}`) : ''}
       <div class="tl-org"><span class="org-name">${esc(item.institution)}</span></div>
@@ -324,7 +325,7 @@ function renderExperience(items) {
       <div class="modal-field"><span class="modal-field-label">${esc(item.organization)}${!merged && item.division ? ` · ${esc(item.division)}` : ''}</span><span class="modal-field-value">${esc(locPeriod(period))}</span></div>
       ${content}`) - 1 : -1;
     return `
-    <div class="timeline-item reveal"${di >= 0 ? ` data-detail="${di}"` : ''}>
+    <div class="timeline-item reveal" data-sk="workExperience:${parts.map(p => items.indexOf(p)).join(',')}"${di >= 0 ? ` data-detail="${di}"` : ''}>
       <div class="tl-header">
         <div class="tl-header-left">
           <span class="tl-title">${esc(item.position)}</span>
@@ -346,7 +347,7 @@ function renderExperience(items) {
 function renderFeaturedProjects(projects) {
   const el = document.getElementById('featuredGrid'); if (!el || !projects) return;
   const featured = FEATURED_PROJECT_INDICES.map(i => projects.find(p => p.index === i)).filter(Boolean);
-  el.innerHTML = featured.map(p => projectCard(p)).join(''); // sec-ok: projectCard escapes fields, tested
+  el.innerHTML = featured.map(p => projectCard(p, projects.indexOf(p))).join(''); // sec-ok: projectCard escapes fields, tested
 
   const sub = document.getElementById('projectSubtitle');
   if (sub) sub.textContent = LANG === 'ko' ? `${projects.length}개 프로젝트 · PM ${projects.filter(p => p.isPM).length}건` : `${projects.length} projects · ${projects.filter(p => p.isPM).length} PM roles`;
@@ -355,7 +356,8 @@ function renderFeaturedProjects(projects) {
 }
 
 /* ─── Project card (Featured + All Projects) ─── */
-function projectCard(p) {
+/* i = position in data.projects (search key) */
+function projectCard(p, i) {
   const tags = getProjectTags(p);
   const gov = isGov(p.client);
   const orgs = [
@@ -376,7 +378,7 @@ function projectCard(p) {
     p.teamSize && `<span class="tag">${esc(teamLabel(p.teamSize))}</span>`,
   ].filter(Boolean).join('');
   return `
-    <div class="project-card reveal" data-paged data-proj-index="${esc(p.index)}" data-proj-pm="${p.isPM?'1':'0'}" data-proj-pl="${p.isPL?'1':'0'}" data-proj-gov="${gov?'1':'0'}" data-proj-methods="${esc(tags.methods.join(','))}" data-proj-domains="${esc(tags.domains.join(','))}">
+    <div class="project-card reveal" data-paged data-sk="projects:${i}" data-proj-index="${esc(p.index)}" data-proj-pm="${p.isPM?'1':'0'}" data-proj-pl="${p.isPL?'1':'0'}" data-proj-gov="${gov?'1':'0'}" data-proj-methods="${esc(tags.methods.join(','))}" data-proj-domains="${esc(tags.domains.join(','))}">
       <div class="project-meta">
         <span class="project-period"><span class="project-num">[${esc(p.index)}]</span>${esc(when)}</span>
         ${detailHint(p.title)}
@@ -412,7 +414,7 @@ function renderProjects(items) {
     ...[...domainSet].sort().map(d => `<button class="filter-btn" data-proj-filter="domain:${esc(d)}">${esc(d)}</button>`)
   ].join('');
 
-  el.innerHTML = sorted.map(p => projectCard(p)).join(''); // sec-ok: projectCard escapes fields, tested
+  el.innerHTML = sorted.map(p => projectCard(p, items.indexOf(p))).join(''); // sec-ok: projectCard escapes fields, tested
 
   _projPager = createCarousel(el, 'projectsPager', 3, 2);
   setupProjectModal();
@@ -452,7 +454,7 @@ function renderPublications(items) {
     const fb = pub.role==='1st Author'?`<span class="badge badge-1st">${t('ui.firstAuthor')}</span>`:'';
     const venue = [pub.venue,pub.year,pub.remarks].filter(Boolean).join(' · ');
     const href = safeUrl(pub.link), link = href?`<a href="${href}" target="_blank" rel="noopener noreferrer" class="pub-link detail-hint">${t('ui.viewPaper')}</a>`:'';
-    return `<div class="pub-item reveal" data-paged data-type="${dt}">
+    return `<div class="pub-item reveal" data-paged data-sk="publications:${items.indexOf(pub)}" data-type="${dt}">
       ${link}
       <span class="pub-num">[${esc(pub.index)}]</span>
       <div class="pub-body">
@@ -482,12 +484,12 @@ function renderPublications(items) {
 /* ─── Awards (paged) ─── */
 function renderAwards(items) {
   const el = document.getElementById('awardsList'); if (!el || !items) return;
-  el.innerHTML = items.map(a => {
+  el.innerHTML = items.map((a, i) => { // sec-ok: fields via esc(), tested
     const isRange = a.date && a.date.includes(' - ');
     const dateCls = !a.date ? 'award-date award-date-unknown' : isRange ? 'award-date-range' : 'award-date';
     const dateText = a.date ? esc(a.date) : '—';
     return `
-    <div class="award-card reveal" data-paged>
+    <div class="award-card reveal" data-paged data-sk="honors:${i}">
       <div class="${dateCls}">${dateText}</div>
       <div class="award-title">${esc(a.title)}</div>
       <div class="award-desc">${esc(a.description || '')}</div>
@@ -529,8 +531,10 @@ function createCarousel(gridEl, navId, cols, rows, oneColBelow = 600) {
   function layout() {
     shownCols = colsNow();
     const per = shownCols * rows;
-    const vis = cards.filter(c => !c.dataset.filtered);
-    hidden.replaceChildren(...cards.filter(c => c.dataset.filtered));
+    /* Hidden by a filter button or by the search box */
+    const off = c => c.dataset.filtered || c.hidden;
+    const vis = cards.filter(c => !off(c));
+    hidden.replaceChildren(...cards.filter(off));
     const pageEls = [];
     for (let i = 0; i < vis.length; i += per) {
       const pg = document.createElement('div');
@@ -552,6 +556,7 @@ function createCarousel(gridEl, navId, cols, rows, oneColBelow = 600) {
   removeEventListener('resize', gridEl._onResize);
   gridEl._onResize = () => { if (colsNow() !== shownCols) layout(); };
   addEventListener('resize', gridEl._onResize);
+  gridEl._layout = layout;
   layout();
   return { reset: layout };
 }
@@ -567,7 +572,7 @@ function reReveal(container) {
 /* ─── Skills ─── */
 function renderSkills(skills) {
   const el = document.getElementById('skillsGrid'); if (!el || !skills) return;
-  const card = s => `<div class="skill-card reveal"><div class="skill-category">${esc(s.label)}</div><div class="skill-tags">${s.items.map(x=>`<span class="skill-tag">${esc(x)}</span>`).join('')}</div></div>`;
+  const card = s => `<div class="skill-card reveal" data-sk="skills:${skills.indexOf(s)}"><div class="skill-category">${esc(s.label)}</div><div class="skill-tags">${s.items.map(x=>`<span class="skill-tag">${esc(x)}</span>`).join('')}</div></div>`;
   const cols = [...new Set(skills.map(s => +s.column))].sort((a, b) => a - b);
   el.innerHTML = cols.map(c => `<div class="skill-col">${skills.filter(s => +s.column === c).map(card).join('')}</div>`).join(''); // sec-ok: card() escapes fields, tested
 }
@@ -575,7 +580,7 @@ function renderSkills(skills) {
 /* ─── Patents ─── */
 function renderPatents(items) {
   const el = document.getElementById('patentsList'); if (!el || !items) return;
-  el.innerHTML = items.map(p => `<div class="patent-card reveal"><div class="patent-title">${esc(p.title)}</div><div class="patent-desc">${esc(p.description)}</div><div class="patent-meta">${p.status === 'granted' ? `<span><strong>${t('ui.patStatus')}</strong> ${t('ui.granted')}</span>` : ''}<span><strong>${t('ui.patNo')}</strong> ${esc(p.applicationNumber)}</span><span><strong>${t('ui.patFiled')}</strong> ${esc(p.applicationDate)}</span><span><strong>${t('ui.patApplicant')}</strong> ${esc(p.applicant)}</span>${p.inventors ? `<span><strong>${t('ui.patInventors')}</strong> ${esc(p.inventors)}</span>` : ''}<span><strong>${t('ui.patAuthority')}</strong> ${esc(p.authority)}</span></div></div>`).join(''); // sec-ok: fields via esc(), tested
+  el.innerHTML = items.map((p, i) => `<div class="patent-card reveal" data-sk="patents:${i}"><div class="patent-title">${esc(p.title)}</div><div class="patent-desc">${esc(p.description)}</div><div class="patent-meta">${p.status === 'granted' ? `<span><strong>${t('ui.patStatus')}</strong> ${t('ui.granted')}</span>` : ''}<span><strong>${t('ui.patNo')}</strong> ${esc(p.applicationNumber)}</span><span><strong>${t('ui.patFiled')}</strong> ${esc(p.applicationDate)}</span><span><strong>${t('ui.patApplicant')}</strong> ${esc(p.applicant)}</span>${p.inventors ? `<span><strong>${t('ui.patInventors')}</strong> ${esc(p.inventors)}</span>` : ''}<span><strong>${t('ui.patAuthority')}</strong> ${esc(p.authority)}</span></div></div>`).join(''); // sec-ok: fields via esc(), tested
 }
 
 /* ─── Activities ─── */
@@ -595,8 +600,8 @@ function formatOrg(s) {
 }
 function renderActivities(items) {
   const el = document.getElementById('activitiesGrid'); if (!el || !items) return;
-  el.innerHTML = items.map(a => {
-    return `<div class="activity-card reveal" data-paged><div class="activity-head"><span class="activity-icon" aria-hidden="true">${activityIcon(a.role, a.organization)}</span><span class="activity-role">${esc(a.role)}</span></div><span class="activity-org">${formatOrg(a.organization)}</span><div class="activity-meta"><span class="activity-period">${esc(a.period)}</span><span class="activity-location">${esc(a.location)}</span></div></div>`;
+  el.innerHTML = items.map((a, i) => { // sec-ok: fields via esc(), tested
+    return `<div class="activity-card reveal" data-paged data-sk="activities:${i}"><div class="activity-head"><span class="activity-icon" aria-hidden="true">${activityIcon(a.role, a.organization)}</span><span class="activity-role">${esc(a.role)}</span></div><span class="activity-org">${formatOrg(a.organization)}</span><div class="activity-meta"><span class="activity-period">${esc(a.period)}</span><span class="activity-location">${esc(a.location)}</span></div></div>`;
   }).join('');
   createCarousel(el, 'activitiesPager', 3, 2);
 }
