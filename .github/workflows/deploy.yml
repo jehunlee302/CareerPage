@@ -35,10 +35,7 @@ jobs:
       - name: Build portfolio JSON (EN + KO)
         run: |
           node scripts/yaml-to-json.js
-          cp data/portfolio.json data/portfolio.en.json
           node scripts/yaml-to-json.js --lang ko
-          cp data/portfolio.json data/portfolio.ko.json
-          cp data/portfolio.en.json data/portfolio.json
 
       - name: Check data consistency
         run: npm test
@@ -71,12 +68,40 @@ jobs:
       - name: Save KO PDF
         run: cp latex/resume.pdf data/resume-ko.pdf
 
+      # ── Resume PDF Build (EN brief) ──
+      - name: Generate LaTeX (EN brief)
+        run: node scripts/yaml-to-latex.js --lang en --brief
+
+      - name: Compile PDF (EN brief)
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: latex
+          root_file: resume.tex
+          latexmk_use_xelatex: true
+
+      - name: Save EN brief PDF
+        run: cp latex/resume.pdf data/resume-en-brief.pdf
+
+      # ── Resume PDF Build (KO brief) ──
+      - name: Generate LaTeX (KO brief)
+        run: node scripts/yaml-to-latex.js --lang ko --brief
+
+      - name: Compile PDF (KO brief)
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: latex
+          root_file: resume.tex
+          latexmk_use_xelatex: true
+
+      - name: Save KO brief PDF
+        run: cp latex/resume.pdf data/resume-ko-brief.pdf
+
       # ── Commit PDFs back to repo ──
       - name: Commit generated PDFs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/resume-en.pdf data/resume-ko.pdf data/portfolio.json data/portfolio.en.json data/portfolio.ko.json
+          git add data/resume-*.pdf data/portfolio.json data/portfolio.ko.json
           git diff --cached --quiet || git commit -m "build: auto-generate resume PDFs and portfolio JSON"
           git push
 
@@ -88,7 +113,7 @@ jobs:
           cp assets/css/style.css _site/assets/css/
           cp assets/js/*.js _site/assets/js/
           cp -r assets/img/* _site/assets/img/
-          cp data/portfolio.json data/portfolio.en.json data/portfolio.ko.json _site/data/
+          cp data/portfolio.json data/portfolio.ko.json _site/data/
           cp data/resume-en.pdf data/resume-ko.pdf _site/data/
 
       - name: Upload artifact

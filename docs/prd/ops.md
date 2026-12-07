@@ -19,7 +19,7 @@
 이유 (2026-04-24): `sync-sheets.js`, `json-to-yaml.js`, `split-yaml.js`, `fill-ko.js`가 git에 추적된다.
 - 단계: repo에서 제거하거나 legacy 브랜치로 보관.
 - 2026-12-06: 네 파일과 고장 난 `scripts/build-resume.bat`(없는 `latex.tex`를 컴파일)을 삭제. `fix/scripts-cleanup`(PR #4)은 `feat/ops-02-drop-old-scripts`로 대체.
-- QA: `scripts/`에 네 파일과 `build-resume.bat`이 없고, 파일 이름 검색 결과가 `docs/_old` 밖에서 0(`deploy.bat`·`deploy.yml` 포함)이며, `npm test`가 통과한다.
+- QA: `scripts/`에 네 파일과 `build-resume.bat`이 없고, 파일 이름 검색 결과가 `docs/_old` 밖에서 0(`deploy.yml` 포함)이며, `npm test`가 통과한다.
 - Status: done
 
 <a id="ops-03"></a>
@@ -79,7 +79,7 @@
 ### 차이
 - 1: LinkedIn·Scholar 주소가 `index.html`, `assets/js/main.js`, `scripts/yaml-to-latex.js` 세 곳에, 사이트 주소가 `index.html`, `scripts/yaml-to-latex.js`, `workers/analytics-collector/src/index.js`에 따로 있다.
 - 4: `.gitignore`가 `.env`만 무시한다.
-- 5: `scripts/*.js`, `assets/js/analytics.js`, `workers/analytics-collector/src/index.js`, `wrangler.toml`, `deploy.bat`의 머리 주석이 여러 줄이고 사용법·동작을 되풀이한다. 일부 주석이 한국어다.
+- 5: `scripts/*.js`, `assets/js/analytics.js`, `workers/analytics-collector/src/index.js`, `wrangler.toml`의 머리 주석이 여러 줄이고 사용법·동작을 되풀이한다. 일부 주석이 한국어다.
 - 6: `assets/js/main.js`의 `createCarousel`이 입력 5개다.
 - 7: `docs/prd/ops.md`·`data.md`·`ux.md`에 날짜와 진행 이력이 있다.
 

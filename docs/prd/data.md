@@ -7,7 +7,7 @@
 ## data-01 · YAML 파이프라인 v2
 이유: Google Sheets 동기화 대신 이중 언어(en/ko) YAML 한 곳에서 사이트와 이력서 PDF를 만든다 (2026-04-20).
 - `data/career/*.yaml` 신설, 프로젝트(4개 파일)·논문(4개 파일)은 연도 구간별 분할.
-- `scripts/yaml-to-json.js` 변환기, `--lang en|ko` 지원. `deploy.bat`이 YAML 파이프라인을 쓴다.
+- `scripts/yaml-to-json.js` 변환기, `--lang en|ko` 지원. CI(`.github/workflows/deploy.yml`)가 YAML 파이프라인을 쓴다.
 - QA: `node scripts/yaml-to-json.js`가 오류 없이 `data/portfolio.json`을 만든다.
 - Status: done
 

@@ -14,7 +14,7 @@
 | 웹 렌더링·인터랙션 로직 수정 | `assets/js/main.js` |
 | 스타일/디자인 토큰 수정 | `assets/css/style.css` |
 | 이력 검색(찾는 범위·맞추는 방식) | `assets/js/search.js` |
-| 전체 배포(빌드+커밋+푸시) | `deploy.bat` |
+| 전체 배포(빌드+커밋+Pages) | PR 병합 → `.github/workflows/deploy.yml` |
 | 방문자 체류·스크롤 계측(클라이언트) | `assets/js/analytics.js` |
 | 체류 계측 수집 서버(Cloudflare Worker) | `workers/analytics-collector/src/index.js` |
 | 수집 Worker 배포 설정 | `workers/analytics-collector/wrangler.toml` |
@@ -107,11 +107,10 @@
 |------|------|
 | `data/portfolio.json` | EN 포트폴리오 JSON (site fetch 대상, YAML 빌드 산출) |
 | `data/portfolio.ko.json` | KO 포트폴리오 JSON (site fetch 대상, YAML 빌드 산출) |
-| `data/portfolio.en.json` | EN 빌드 백업 (deploy.bat이 생성; site가 직접 참조하지 않음) |
 | `data/resume-en.pdf` | 영문 이력서 PDF (히어로 다운로드 링크) |
 | `data/resume-ko.pdf` | 국문 이력서 PDF (히어로 다운로드 링크) |
-| `data/resume-en-brief.pdf` | 영문 약식 이력서 PDF |
-| `data/resume-ko-brief.pdf` | 국문 약식 이력서 PDF |
+| `data/resume-en-brief.pdf` | 영문 약식 이력서 PDF (CI 빌드, 사이트에는 안 올림) |
+| `data/resume-ko-brief.pdf` | 국문 약식 이력서 PDF (CI 빌드, 사이트에는 안 올림) |
 
 #### data/career/ (YAML SSOT — 편집 원본)
 
@@ -169,7 +168,6 @@
 
 | 경로 | 역할 |
 |------|------|
-| `deploy.bat` | 전체 배포 시퀀스 (EN+KO 빌드 → rename → commit → push) |
 | `CNAME` | GitHub Pages 커스텀 도메인 (`jehun-lee.work`) |
 | `.nojekyll` | GitHub Pages Jekyll 비활성화 |
 | `package.json` / `package-lock.json` | js-yaml 의존성 (스크립트 전용) |
@@ -202,7 +200,6 @@ flowchart LR
 
 | 항목 | 내용 |
 |------|------|
-| `data/portfolio.en.json` | site가 직접 fetch하지 않음 (`portfolio.json` + `portfolio.ko.json`만 사용). deploy.bat이 생성하는 중간산출. 불필요하면 gitignore 추가 가능 — 판단은 owner. |
 | `scripts/` 중복 헬퍼 | `yaml-to-json.js`와 `yaml-to-latex.js`가 `load`, `loadMerged`, `extractLang`, `locDegree`, `locRegion`, `locPeriod`를 각자 정의. 공통 추출 시 별도 파일 필요 — 지금은 각 스크립트가 독립 실행이므로 YAGNI. |
 | `debug/` 폴더 | 빈 폴더(git 미추적). 잔존 이유 불명 — 불필요하면 삭제 가능. |
 | `docs/review/personas/target.md` | **미처리**: main에 커밋된 적 없는 작업트리 전용 파일(단일자식 래퍼, project-structure §1 평탄화 대상 — `docs/review/target.md`로). git-safety(사용자 작업트리 비접촉) 때문에 이 재구성 브랜치(main 기준 worktree)에는 없어 손대지 않음. 커밋된 뒤 별도 패스에서 평탄화. |

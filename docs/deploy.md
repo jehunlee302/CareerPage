@@ -15,7 +15,7 @@ Before pushing to production, verify:
 
 ## Pipeline & Commands
 
-Pipeline diagram and deploy commands (deploy.bat / manual) are in [pipeline.md](pipeline.md) (SSOT). This file covers the deploy-side config only: checklist above, GitHub Pages, DNS, security.
+Pipeline diagram and build commands are in [pipeline.md](pipeline.md) (SSOT). This file covers the deploy-side config only: checklist above, GitHub Pages, DNS, security.
 
 ## GitHub Pages
 

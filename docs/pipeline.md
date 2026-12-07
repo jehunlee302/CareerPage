@@ -5,13 +5,13 @@
 ```
 data/career/*.yaml          ← Edit here (single source of truth)
        │
-       ▼  node scripts/yaml-to-json.js
+       ▼  node scripts/yaml-to-json.js [--lang ko]
        │
-data/portfolio.json         ← Website reads this
+data/portfolio(.ko).json    ← Website reads this
        │
-       ▼  git push origin main
+       ▼  PR merge → .github/workflows/deploy.yml (JSON + 4 resume PDFs)
        │
-GitHub Pages                ← Auto-deploy (~30s)
+GitHub Pages
        │
        ▼  GoDaddy CNAME
        │
@@ -21,21 +21,11 @@ https://jehun-lee.work
 ## Quick Deploy
 
 ```bash
-# Option 1: deploy.bat (Windows) — builds en+ko JSON + resume PDFs + git push
-deploy.bat
-
-# Option 2: Manual
-node scripts/yaml-to-json.js
-git add data/portfolio.json
-git commit -m "build: update portfolio data"
-git push origin main
-```
-
-## Bilingual Build
-
-```bash
-node scripts/yaml-to-json.js            # English (default)
-node scripts/yaml-to-json.js --lang ko  # Korean
+node scripts/yaml-to-json.js            # → data/portfolio.json
+node scripts/yaml-to-json.js --lang ko  # → data/portfolio.ko.json
+npm test
+# open a PR; on merge .github/workflows/deploy.yml builds both JSON files and the 4 resume PDFs
+# (en, ko, en-brief, ko-brief), commits them as github-actions[bot] and deploys GitHub Pages
 ```
 
 ## Active Scripts
@@ -97,10 +87,7 @@ Follow these rules whenever modifying YAML data.
 ### Rollback
 
 If a deploy breaks the site:
-```bash
-git revert HEAD          # Revert last commit
-git push origin main     # Push revert to trigger re-deploy
-```
+open a PR that reverts the bad commit (`git revert <sha>` on a branch); its merge re-deploys.
 
 ### Validation
 
