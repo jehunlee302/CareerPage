@@ -1,10 +1,9 @@
 // Career-history search: one box filters every career entry on the page, matching text in both languages.
 const SEARCH_SECTIONS = ['education', 'workExperience', 'projects', 'publications', 'honors', 'patents', 'activities', 'skills'];
-const SEARCH_TEXT = {
-  en: { label: 'Search career history', placeholder: 'e.g. scheduling, Samsung, RL', clear: 'Clear',
-    count: n => `${n} ${n === 1 ? 'match' : 'matches'}`, none: q => `No career entries match “${q}”` },
-  ko: { label: '이력 검색', placeholder: '예: 스케줄링, 삼성, 강화학습', clear: '지우기',
-    count: n => `${n}개 일치`, none: q => `‘${q}’와 일치하는 이력이 없습니다` },
+/* Status lines; the label, placeholder and clear text are in main.js I18N */
+const SEARCH_STATUS = {
+  en: { count: n => `${n} ${n === 1 ? 'match' : 'matches'}`, none: q => `No career entries match “${q}”` },
+  ko: { count: n => `${n}개 일치`, none: q => `‘${q}’와 일치하는 이력이 없습니다` },
 };
 const _searchData = {};
 let _searchStatusTimer = null;
@@ -35,13 +34,14 @@ function findMatches(query, cur, other) {
 /* ─── Page ─── */
 function setupSearch() {
   const input = document.getElementById('careerSearch'); if (!input) return;
+  const clear = () => { input.value = ''; onSearchInput(); };
   input.value = new URLSearchParams(location.search).get('q') || '';
   input.addEventListener('input', onSearchInput);
-  document.getElementById('searchClear').addEventListener('click', () => { input.value = ''; onSearchInput(); input.focus(); });
+  document.getElementById('searchClear').addEventListener('click', () => { clear(); input.focus(); });
   /* A link to a section the search hid clears the search first, so the jump lands */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (a && document.getElementById(a.hash.slice(1))?.hidden) { input.value = ''; onSearchInput(); }
+    if (a && document.getElementById(a.hash.slice(1))?.hidden) clear();
   });
 }
 function onSearchInput() {
@@ -54,13 +54,9 @@ function onSearchInput() {
 }
 /* Called by main.js render() with the new data, and on every input */
 function applySearch(data) {
-  if (data) _searchData[LANG] = data;
   const input = document.getElementById('careerSearch');
+  if (data) { _searchData[LANG] = data; if (input) input.placeholder = t('ui.searchPh'); }
   if (!input || !_searchData[LANG]) return;
-  const tx = SEARCH_TEXT[LANG] || SEARCH_TEXT.en;
-  document.getElementById('searchLabel').textContent = tx.label;
-  document.getElementById('searchClear').textContent = tx.clear;
-  input.placeholder = tx.placeholder;
 
   const q = input.value.trim(), active = normText(q) !== '';
   const other = LANG === 'ko' ? 'en' : 'ko';
@@ -68,25 +64,23 @@ function applySearch(data) {
   const keys = findMatches(q, _searchData[LANG], _searchData[other]);
 
   let shown = 0;
-  const changed = new Set();
+  const changed = new Set(), owners = new Set(), live = new Set();
   document.querySelectorAll('section:not(#featured) [data-sk]').forEach(card => {
     const [s, idx] = card.dataset.sk.split(':');
     const hit = !active || idx.split(',').some(i => keys.has(`${s}:${i}`));
-    if (card.hasAttribute('data-paged')) {
-      if ((card.dataset.unmatched || '') !== (hit ? '' : '1')) changed.add(card.closest('.carousel'));
-      card.dataset.unmatched = hit ? '' : '1';
-    } else card.hidden = !hit;
-    if (hit && !card.dataset.filtered) shown++;
+    if (card.hidden !== !hit) { card.hidden = !hit; changed.add(card.closest('.carousel')); }
+    const sec = card.closest('section');
+    owners.add(sec);
+    if (hit && !card.dataset.filtered) { shown++; live.add(sec); }
   });
   /* Re-page only carousels whose matches changed, so other carousels keep their page */
   changed.forEach(grid => grid?._layout?.());
-  document.querySelectorAll('section:not(#featured)').forEach(sec => {
-    if (sec.querySelector('[data-sk]')) sec.hidden = active && !sec.querySelector('[data-sk]:not([hidden]):not([data-unmatched="1"]):not([data-filtered="1"])');
-  });
+  owners.forEach(sec => { sec.hidden = active && !live.has(sec); });
   /* Featured cards repeat All Projects */
   document.getElementById('featured').hidden = active;
   document.getElementById('searchClear').hidden = !active;
 
+  const tx = SEARCH_STATUS[LANG] || SEARCH_STATUS.en;
   clearTimeout(_searchStatusTimer);
   _searchStatusTimer = setTimeout(() => {
     document.getElementById('searchStatus').textContent = !active ? '' : shown ? tx.count(shown) : tx.none(q);
