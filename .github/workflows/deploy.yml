@@ -86,7 +86,7 @@ jobs:
           mkdir -p _site/assets/css _site/assets/js _site/assets/img _site/data
           cp index.html CNAME .nojekyll _site/
           cp assets/css/style.css _site/assets/css/
-          cp assets/js/main.js _site/assets/js/
+          cp assets/js/*.js _site/assets/js/
           cp -r assets/img/* _site/assets/img/
           cp data/portfolio.json data/portfolio.en.json data/portfolio.ko.json _site/data/
           cp data/resume-en.pdf data/resume-ko.pdf _site/data/
