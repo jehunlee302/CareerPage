@@ -14,6 +14,7 @@
 | 웹 렌더링·인터랙션 로직 수정 | `assets/js/main.js` |
 | 스타일/디자인 토큰 수정 | `assets/css/style.css` |
 | 이력 검색(찾는 범위·맞추는 방식) | `assets/js/search.js` |
+| 글자 크기 단계·버튼 | `assets/js/text-size.js` (단계 표 `STEPS`) |
 | 전체 배포(빌드+커밋+Pages) | PR 병합 → `.github/workflows/deploy.yml` |
 | 방문자 체류·스크롤 계측(클라이언트) | `assets/js/analytics.js` |
 | 체류 계측 수집 서버(Cloudflare Worker) | `workers/analytics-collector/src/index.js` |
@@ -47,6 +48,7 @@
 | 경로 | 역할 |
 |------|------|
 | `assets/js/main.js` | 런타임 SSOT. 데이터 fetch·i18n·전 섹션 렌더·테마·언어 토글·네비·모달·페이저. 검색은 `search.js`. |
+| `assets/js/text-size.js` | 글자 크기 버튼(위 내비·아래 푸터). 단계는 `STEPS`, 고른 단계는 브라우저에 저장, `<head>`에서 첫 화면 전에 적용. |
 | `assets/js/search.js` | 이력 검색. 빌드된 두 언어 JSON에서 항목을 찾아 카드를 거른다(`?q=` 유지, 다른 언어 JSON은 첫 검색 때 한 번 받음). |
 | `assets/js/analytics.js` | 방문 체류시간(활성 시간만)·최대 스크롤 깊이 계측 → `navigator.sendBeacon`으로 `workers/analytics-collector`에 전송. PII 미수집, `WORKER_URL` 미설정 시 no-op. |
 

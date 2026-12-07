@@ -87,7 +87,7 @@ html[data-theme="dark"],
 html {
    scroll-behavior: smooth;
    scroll-padding-top: 63px;
-   font-size: 16px
+   font-size: 100%
 }
 
 body {
@@ -95,8 +95,14 @@ body {
    background: var(--bg);
    color: var(--text);
    line-height: 1.6;
-   -webkit-font-smoothing: antialiased
+   -webkit-font-smoothing: antialiased;
+   /* Lines break between words (Korean too); a long token breaks only when it would overflow */
+   word-break: keep-all;
+   overflow-wrap: break-word
 }
+
+h1, h2, h3 { text-wrap: balance }
+p { text-wrap: pretty }
 
 a {
    color: var(--blue);
@@ -181,7 +187,7 @@ h4 {
 }
 
 .section-title {
-   font-size: clamp(1.75rem, 3vw, 2.5rem);
+   font-size: clamp(1.75rem, calc(3vw * var(--ts, 1)), 2.5rem);
    font-weight: 700;
    color: var(--text);
    margin-bottom: .6rem
@@ -356,6 +362,19 @@ h4 {
    gap: .15rem
 }
 
+/* Desktop: the links scroll sideways when a large text step leaves too little room */
+@media(min-width:769px) {
+   .nav-inner > nav {
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: thin
+   }
+
+   .nav-links a {
+      white-space: nowrap
+   }
+}
+
 .nav-links a {
    color: rgba(255, 255, 255, .6);
    font-size: .83rem;
@@ -397,6 +416,31 @@ h4 {
 .theme-toggle .theme-icon-dark { display: none }
 html[data-theme="dark"] .theme-toggle .theme-icon-light { display: none }
 html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
+
+/* Text size group (ux-07): navbar and footer */
+.text-size {
+   display: flex;
+   flex-shrink: 0;
+   margin-right: .5rem;
+   border: 1px solid rgba(255, 255, 255, .2);
+   border-radius: 20px;
+   overflow: hidden
+}
+
+.text-size button {
+   background: rgba(255, 255, 255, .1);
+   border: 0;
+   color: rgba(255, 255, 255, .6);
+   font: inherit;
+   font-size: .78rem;
+   font-weight: 600;
+   padding: .3rem .55rem;
+   white-space: nowrap;
+   cursor: pointer
+}
+
+.text-size button:hover:not(:disabled) { background: rgba(0, 122, 255, .15) }
+.text-size button:disabled { opacity: .35; cursor: default }
 
 .lang-toggle {
    display: flex;
@@ -495,7 +539,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .hero-name {
-   font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+   font-size: clamp(2.8rem, calc(5.5vw * var(--ts, 1)), 4.2rem);
    font-weight: 800;
    color: #fff;
    line-height: 1.05;
@@ -794,7 +838,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .impact-num {
-   font-size: clamp(2.2rem, 3.5vw, 2.8rem);
+   font-size: clamp(2.2rem, calc(3.5vw * var(--ts, 1)), 2.8rem);
    font-weight: 800;
    color: var(--blue);
    display: block;
@@ -819,7 +863,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .philosophy-headline {
-   font-size: clamp(3rem, 7vw, 5.5rem);
+   font-size: clamp(3rem, calc(7vw * var(--ts, 1)), 5.5rem);
    font-weight: 800;
    line-height: 1;
    margin-bottom: 1.5rem;
@@ -829,7 +873,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .philosophy-lead {
    position: relative;
-   font-size: clamp(1.1rem, 1.95vw, 1.4rem);
+   font-size: clamp(1.1rem, calc(1.95vw * var(--ts, 1)), 1.4rem);
    color: rgba(255, 255, 255, .88);
    max-width: 760px;
    line-height: 1.6;
@@ -962,6 +1006,10 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    gap: 1.25rem;
    margin-top: 2rem
 }
+
+/* Two columns when a large text step makes four too narrow; 44rem = the 768px phone break at the default step */
+#research .container { container-type: inline-size }
+@container (max-width: 44rem) { .research-grid { grid-template-columns: repeat(2, 1fr) } }
 
 .research-card {
    background: var(--bg);
@@ -2191,6 +2239,14 @@ footer {
       font-size: .72rem
    }
 
+   .nav-inner {
+      padding: 0 1rem
+   }
+
+   .text-size button {
+      padding: .25rem .4rem
+   }
+
    #hero {
       padding: 6rem 1.5rem 4rem
    }
@@ -2505,10 +2561,3 @@ html[lang="en"] #heroResumeBtnKo {
       height: 150px
    }
 }
-
-/* Korean: break lines between words, not inside them */
-html[lang="ko"] body {
-   word-break: keep-all;
-   overflow-wrap: break-word
-}
-
