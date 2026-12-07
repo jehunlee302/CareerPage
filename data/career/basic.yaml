@@ -22,28 +22,6 @@ resume:
   en: data/resume-en.pdf
   ko: data/resume-ko.pdf
 
-# === Optional: Compensation (resume only, not website) ===
-# Comment out the entire `compensation:` block to hide from resume.
-# Comment out individual `current:` or `desired:` (with children) to hide that single value.
-# `current` can be a single value, OR split into base/bonus/total (any subset).
-#   - {base, bonus}        → "(기본급 X + 성과급 Y)"
-#   - {total, base, bonus} → "Total (기본급 X + 성과급 Y)"
-#   - plain {en, ko}       → just the value
-# compensation:
-#   current:
-#     base:
-#       en: "$60,000"
-#       ko: "6,000만원"
-#     bonus:
-#       en: "$20,000"
-#       ko: "2,000만원"
-#     # total:           # optional — if omitted, only the breakdown shows
-#     #   en: "$80,000"
-#     #   ko: "8,000만원"
-#   desired:
-#     en: "$100,000"
-#     ko: "1억원"
-
 summary:
   # {name} placeholders are filled from the data by scripts/yaml-to-json.js; an unknown name fails the build.
   en: "KAIST Ph.D. in Industrial & Systems Engineering\nSK Hynix · Micron · Samsung Electronics · LG Electronics — {projects} projects (PM {pm})\nSCI journal papers {journals} (1st author {journals_first}) · Intl. conference papers {intl_conf} (1st author {intl_conf_first})\nAI scheduler · AI agent · Simulation-based optimization · Digital twin · Autonomous manufacturing"
