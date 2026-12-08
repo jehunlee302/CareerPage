@@ -2,20 +2,14 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const yaml = require('js-yaml');
 const { countCareer } = require('./counts');
+const { ROOT, load, loadMerged } = require('./career');
 
-const ROOT = path.join(__dirname, '..');
-const CAREER = path.join(ROOT, 'data', 'career');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const loadAll = prefix => fs.readdirSync(CAREER)
-  .filter(f => f.startsWith(prefix) && f.endsWith('.yaml'))
-  .flatMap(f => yaml.load(fs.readFileSync(path.join(CAREER, f), 'utf8')) || []);
-const loadOne = f => yaml.load(fs.readFileSync(path.join(CAREER, f), 'utf8')) || [];
 
-const pubs = loadAll('publications-');
+const pubs = loadMerged('publications-');
 const counts = countCareer({
-  projects: loadAll('projects-'), pubs, patents: loadOne('patents.yaml'),
+  projects: loadMerged('projects-'), pubs, patents: load('patents.yaml') || [],
 });
 
 for (const p of pubs) {

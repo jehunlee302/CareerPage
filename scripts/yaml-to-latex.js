@@ -1,15 +1,12 @@
 // Builds latex/resume.tex and latex/sections/*.tex from data/career/*.yaml (--lang en|ko; --brief omits the Career Narrative).
 
-const yaml = require('js-yaml');
 const fs   = require('fs');
 const path = require('path');
+const { ROOT, parseArgs, load, loadMerged, extractLang: pick } = require('./career');
 
-const CAREER     = path.join(__dirname, '..', 'data', 'career');
-const RESUME_DIR = path.join(__dirname, '..', 'latex');
+const RESUME_DIR = path.join(ROOT, 'latex');
 const SECTIONS   = path.join(RESUME_DIR, 'sections');
-const LANG       = process.argv.includes('--lang')
-  ? process.argv[process.argv.indexOf('--lang') + 1] : 'en';
-const BRIEF      = process.argv.includes('--brief');
+const { lang: LANG, brief: BRIEF } = parseArgs();
 
 /* ─── i18n Section Titles ─── */
 const TITLES = {
@@ -50,35 +47,7 @@ function locPeriod(p) { return (LANG === 'ko' && typeof p === 'string') ? p.repl
 
 /* ─── Helpers ─── */
 
-function load(filename) {
-  const fp = path.join(CAREER, filename);
-  if (!fs.existsSync(fp)) { console.warn(`  ⚠ ${filename} not found`); return null; }
-  return yaml.load(fs.readFileSync(fp, 'utf8'));
-}
-
-function loadMerged(prefix, sortKey = 'index') {
-  const files = fs.readdirSync(CAREER)
-    .filter(f => f.startsWith(prefix) && f.endsWith('.yaml')).sort();
-  let all = [];
-  for (const f of files) {
-    const data = load(f);
-    if (Array.isArray(data)) all = all.concat(data);
-  }
-  if (sortKey) all.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
-  return all;
-}
-
-function extractLang(obj) {
-  if (obj === null || obj === undefined) return '';
-  if (typeof obj === 'string' || typeof obj === 'number' || typeof obj === 'boolean') return String(obj);
-  if (typeof obj === 'object' && !Array.isArray(obj) && ('en' in obj || 'ko' in obj)) {
-    return String(obj[LANG] || obj['en'] || '');
-  }
-  if (Array.isArray(obj)) return obj.map(extractLang);
-  const result = {};
-  for (const [key, val] of Object.entries(obj)) result[key] = extractLang(val);
-  return result;
-}
+const extractLang = v => String(pick(v, LANG));
 
 /** Escape special LaTeX characters in plain text */
 function tex(s) {
@@ -98,7 +67,7 @@ function tex(s) {
 
 function writeFile(fp, content) {
   fs.writeFileSync(fp, content, 'utf8');
-  const rel = path.relative(path.join(__dirname, '..'), fp);
+  const rel = path.relative(ROOT, fp);
   console.log(`  ✓ ${rel}`);
 }
 
