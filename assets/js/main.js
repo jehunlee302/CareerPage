@@ -104,7 +104,7 @@ async function init() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     render(data);
-    setupNav(); setupScrollReveal(); setupPhotoFallback();
+    setupNav(); setupTabs(); setupScrollReveal(); setupPhotoFallback();
     setupTitleTypewriter(data.basic?.titles || []);
     setupLangToggle();
     setupThemeToggle();
@@ -246,14 +246,14 @@ function renderPhilosophy(p) {
     btn.onclick = () => openModal(`<div class="modal-title" id="modalTitle">${esc(p.headline)}</div>${p.body.split('\n\n').filter(Boolean).map(para => `<p class="modal-section-text">${esc(para)}</p>`).join('')}`);
   }
   const pl = document.getElementById('philosophyPillars');
-  if (pl && p.pillars) pl.innerHTML = p.pillars.map(x => `<div class="pillar reveal"><div class="pillar-head"><div class="pillar-icon">${esc(x.icon)}</div><h3>${esc(x.title)}</h3></div><p>${esc(x.desc)}</p></div>`).join('');
+  if (pl && p.pillars) pl.innerHTML = p.pillars.map(x => `<details class="pillar reveal"${openWide()}><summary class="pillar-head"><span class="pillar-icon">${esc(x.icon)}</span><h3>${esc(x.title)}</h3></summary><p>${esc(x.desc)}</p></details>`).join(''); // sec-ok: fields via esc(), tested
 }
 
 /* ─── Research ─── */
 function renderResearchFocus() {
   const el = document.getElementById('researchGrid'); if (!el) return;
   const items = RESEARCH_INTERESTS[LANG] || RESEARCH_INTERESTS.en;
-  el.innerHTML = items.map(r => `<div class="research-card reveal"><div class="rc-title">${esc(r.title)}</div><div class="rc-desc">${esc(r.desc)}</div></div>`).join(''); // sec-ok: constant list via esc()
+  el.innerHTML = items.map(r => `<details class="research-card reveal"${openWide()}><summary class="rc-title">${esc(r.title)}</summary><div class="rc-desc">${esc(r.desc)}</div></details>`).join(''); // sec-ok: constant list via esc()
 }
 
 /* ─── Education ─── */
@@ -733,6 +733,28 @@ function highlightNav() {
       document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${s.id}`));
   });
 }
+
+/* ─── Tabs: awards · patents · activities ─── */
+function setupTabs() {
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  const open = name => tabs.forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on);
+    document.querySelector(`[data-panel="${b.dataset.tab}"]`).classList.toggle('tab-off', !on);
+  });
+  tabs.forEach(b => { b.onclick = () => open(b.dataset.tab); });
+  const fromHash = () => {
+    const name = location.hash.slice(1);
+    if (!tabs.some(b => b.dataset.tab === name)) return;
+    open(name);
+    document.getElementById(name).scrollIntoView();
+  };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+}
+// Phones start folded; wide screens open
+function openWide() { return innerWidth >= 600 ? ' open' : ''; }
 
 /* ─── Scroll Reveal ─── */
 function setupScrollReveal() {

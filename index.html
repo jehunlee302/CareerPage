@@ -18,7 +18,7 @@
   <script src="assets/js/text-size.js?v=20261208b"></script>
   <link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" onload="this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" /></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261208b" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208f" />
 </head>
 <body>
 
@@ -211,33 +211,25 @@
       </div>
     </section>
 
-    <!-- ═══ AWARDS ═══ -->
+    <!-- ═══ AWARDS · PATENTS · ACTIVITIES (tabs) ═══ -->
     <section id="awards">
       <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title" data-i18n="label.honorsAwards">Honors &amp; Awards</h2></div>
+        <div class="seg-tabs" role="tablist">
+          <button type="button" role="tab" class="filter-btn active" aria-selected="true" data-tab="awards" data-i18n="label.honorsAwards">Honors &amp; Awards</button>
+          <button type="button" role="tab" class="filter-btn" aria-selected="false" data-tab="patents" data-i18n="label.patents">Patents</button>
+          <button type="button" role="tab" class="filter-btn" aria-selected="false" data-tab="activities" data-i18n="label.activities">Activities &amp; Leadership</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" data-panel="awards">
           <div id="awardsPager"></div>
+          <div class="awards-list" id="awardsList"></div>
         </div>
-        <div class="awards-list" id="awardsList"></div>
-      </div>
-    </section>
-
-    <!-- ═══ PATENTS ═══ -->
-    <section id="patents" class="section-alt">
-      <div class="container">
-        <h2 class="section-title" data-i18n="label.patents">Patents</h2>
-        <div class="patents-list" id="patentsList"></div>
-      </div>
-    </section>
-
-    <!-- ═══ ACTIVITIES ═══ -->
-    <section id="activities">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title" data-i18n="label.activities">Activities &amp; Leadership</h2></div>
+        <div class="tab-panel tab-off" role="tabpanel" data-panel="patents" id="patents">
+          <div class="patents-list" id="patentsList"></div>
+        </div>
+        <div class="tab-panel tab-off" role="tabpanel" data-panel="activities" id="activities">
           <div id="activitiesPager"></div>
+          <div class="activities-grid" id="activitiesGrid"></div>
         </div>
-        <div class="activities-grid" id="activitiesGrid"></div>
       </div>
     </section>
 
@@ -283,8 +275,8 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261208b"></script>
-  <script src="assets/js/search.js?v=20261207a"></script>
+  <script src="assets/js/main.js?v=20261208c"></script>
+  <script src="assets/js/search.js?v=20261208c"></script>
   <script src="assets/js/analytics.js?v=20260815" defer></script>
 </body>
 </html>
