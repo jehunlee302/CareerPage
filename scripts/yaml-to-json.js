@@ -231,15 +231,9 @@ function main() {
 
   fs.writeFileSync(OUT, JSON.stringify(portfolio, null, 2), 'utf8');
 
-  console.log('  Section             Items');
-  console.log('  ──────────────────  ─────');
-  console.log(`  education           ${portfolio.education.length}`);
-  console.log(`  workExperience      ${portfolio.workExperience.length}`);
-  console.log(`  projects            ${portfolio.projects.length}`);
-  console.log(`  publications        ${portfolio.publications.length}`);
-  console.log(`  honors              ${portfolio.honors.length}`);
-  console.log(`  patents             ${portfolio.patents.length}`);
-  console.log(`  activities          ${portfolio.activities.length}`);
+  for (const k of ['education', 'workExperience', 'projects', 'publications', 'honors', 'patents', 'activities']) {
+    console.log(`  ${k.padEnd(18)}  ${portfolio[k].length}`);
+  }
   console.log(`\n✅ data/${path.basename(OUT)} written (${(fs.statSync(OUT).size / 1024).toFixed(1)} KB)\n`);
 }
 
