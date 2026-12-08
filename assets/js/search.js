@@ -1,10 +1,12 @@
 // Career-history search: one box filters every career entry on the page, matching text in both languages.
-const SEARCH_SECTIONS = ['education', 'workExperience', 'projects', 'publications', 'honors', 'patents', 'activities', 'skills'];
+const SEARCH_SECTIONS = ['research', 'education', 'workExperience', 'projects', 'publications', 'honors', 'patents', 'activities', 'skills'];
 /* Status lines; the label, placeholder and clear text are in main.js I18N */
 const SEARCH_STATUS = {
   en: { count: n => `${n} ${n === 1 ? 'match' : 'matches'}`, none: q => `No career entries match “${q}”` },
   ko: { count: n => `${n}개 일치`, none: q => `‘${q}’와 일치하는 이력이 없습니다` },
 };
+/* Common names the data never spells out */
+const SEARCH_ALIASES = { '카이스트': 'kaist' };
 const _searchData = {};
 let _searchStatusTimer = null;
 
@@ -25,7 +27,7 @@ function findMatches(query, cur, other) {
     (cur?.[s] || []).forEach((entry, i) => {
       const hay = normText(`${flatText(entry)}\x01${flatText(other?.[s]?.[i])}`);
       const tight = hay.replace(/ /g, '');
-      if (terms.every(t => hay.includes(t) || tight.includes(t))) keys.add(`${s}:${i}`);
+      if (terms.every(t => [t, SEARCH_ALIASES[t]].some(x => x && (hay.includes(x) || tight.includes(x))))) keys.add(`${s}:${i}`);
     });
   }
   return keys;
@@ -37,6 +39,14 @@ function setupSearch() {
   const clear = () => { input.value = ''; onSearchInput(); };
   input.value = new URLSearchParams(location.search).get('q') || '';
   input.addEventListener('input', onSearchInput);
+  /* Enter jumps to the first match; typing alone does not scroll */
+  input.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !normText(input.value)) return;
+    e.preventDefault();
+    input.blur(); // closes the phone keyboard
+    [...document.querySelectorAll('section:not(#featured) [data-sk]')]
+      .find(c => c.getClientRects().length && !c.dataset.filtered)?.scrollIntoView({ block: 'start' });
+  });
   document.getElementById('searchClear').addEventListener('click', () => { clear(); input.focus(); });
   /* A link to a section the search hid clears the search first, so the jump lands */
   document.addEventListener('click', e => {
@@ -61,7 +71,8 @@ function applySearch(data) {
   const q = input.value.trim(), active = normText(q) !== '';
   const other = LANG === 'ko' ? 'en' : 'ko';
   if (active && !(other in _searchData)) loadOtherLang(other);
-  const keys = findMatches(q, _searchData[LANG], _searchData[other]);
+  const withResearch = (d, l) => d && { ...d, research: RESEARCH_INTERESTS[l] };
+  const keys = findMatches(q, withResearch(_searchData[LANG], LANG), withResearch(_searchData[other], other));
 
   let shown = 0;
   const changed = new Set(), owners = new Set(), live = new Set();
