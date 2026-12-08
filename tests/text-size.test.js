@@ -8,8 +8,8 @@ const vm = require('vm');
 const SRC = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'text-size.js'), 'utf8');
 
 // Runs the script against a stub page with one 가−/가/가+ group; returns the root style and a click helper.
-function page(saved, { blocked = false } = {}) {
-  const store = new Map(saved === undefined ? [] : [['textSize', saved]]);
+function page(saved, { blocked = false, old } = {}) {
+  const store = new Map([...(saved === undefined ? [] : [['textStep', saved]]), ...(old === undefined ? [] : [['textSize', old]])]);
   const vars = {}, rootStyle = { fontSize: '', setProperty: (k, v) => { vars[k] = String(v); } };
   const buttons = ['-1', '0', '1'].map(textStep => ({ dataset: { textStep }, disabled: false, closest() { return this; } }));
   let onClick;
@@ -29,15 +29,16 @@ function page(saved, { blocked = false } = {}) {
 
 /* [case, saved value, options, actions(p), expected root font-size, check(p)] */
 const CASES = [
-  ['no saved step = default, reset disabled', undefined, {}, () => {}, '100%', p => p.reset.disabled && !p.smaller.disabled && !p.larger.disabled],
-  ['saved largest step applies before paint', '3', {}, () => {}, '130%', p => p.larger.disabled && !p.reset.disabled && p.vars['--ts'] === '1.3'],
+  ['no saved step = default 100%, smaller and reset disabled', undefined, {}, () => {}, '100%', p => p.reset.disabled && p.smaller.disabled && !p.larger.disabled],
+  ['saved largest step applies before paint', '3', {}, () => {}, '150%', p => p.larger.disabled && !p.reset.disabled && p.vars['--ts'] === '1.5'],
   ['junk saved value = default', 'x', {}, () => {}, '100%', p => p.vars['--ts'] === '1'],
   ['out-of-range saved value = default', '9', {}, () => {}, '100%', p => p.vars['--ts'] === '1'],
-  ['larger twice: saved, --ts follows', undefined, {}, p => { p.click(p.larger); p.click(p.larger); }, '130%', p => p.store.get('textSize') === '3' && p.vars['--ts'] === '1.3'],
-  ['cannot go past the largest step', '3', {}, p => p.click(p.larger), '130%', p => p.store.get('textSize') === '3'],
-  ['smallest step disables smaller', undefined, {}, p => p.click(p.smaller), '87.5%', p => p.smaller.disabled && p.vars['--ts'] === '0.875'],
-  ['moving up re-enables smaller', undefined, {}, p => { p.click(p.smaller); p.click(p.larger); }, '100%', p => !p.smaller.disabled && p.reset.disabled],
-  ['reset returns to default and saves it', '3', {}, p => p.click(p.reset), '100%', p => p.store.get('textSize') === '1' && !p.larger.disabled],
+  ['old textSize key is ignored', undefined, { old: '0' }, () => {}, '100%', p => p.vars['--ts'] === '1'],
+  ['larger twice: saved, --ts follows', undefined, {}, p => { p.click(p.larger); p.click(p.larger); }, '130%', p => p.store.get('textStep') === '2' && p.vars['--ts'] === '1.3'],
+  ['cannot go past the largest step', '3', {}, p => p.click(p.larger), '150%', p => p.store.get('textStep') === '3'],
+  ['never below the default', undefined, {}, p => p.click(p.smaller), '100%', p => p.smaller.disabled && !p.store.has('textStep')],
+  ['moving down re-enables larger', '3', {}, p => p.click(p.smaller), '130%', p => !p.larger.disabled && !p.smaller.disabled],
+  ['reset returns to default and saves it', '3', {}, p => p.click(p.reset), '100%', p => p.store.get('textStep') === '0' && !p.larger.disabled],
   ['storage blocked: default, clicks still work', undefined, { blocked: true }, p => p.click(p.larger), '115%', p => p.vars['--ts'] === '1.15'],
 ];
 
