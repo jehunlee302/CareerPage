@@ -32,6 +32,7 @@
    --card-alt: #F0F5FC;          /* ← 4 section-alt 카드 배경 (Experience/Publications/Patents/Skills). 색 바꾸려면 여기만 수정. */
    --fs-body: .875rem;
    --fs-sub: .75rem;
+   --fs-card: calc(var(--fs-body) * 1.07);
    --ease: cubic-bezier(.4, 0, .2, 1);
    --t: .3s;
 }
@@ -189,7 +190,7 @@ h4 {
 }
 
 .section-title {
-   font-size: clamp(1.75rem, calc(3vw * var(--ts, 1)), 2.5rem);
+   font-size: clamp(calc(var(--fs-body) * 1.6), calc(2.4vw * var(--ts, 1)), calc(var(--fs-body) * 2.15));
    font-weight: 700;
    color: var(--text);
    margin-bottom: .6rem
@@ -353,7 +354,7 @@ h4 {
 }
 
 .nav-logo {
-   font-size: 1.2rem;
+   font-size: calc(var(--fs-body) * 1.2);
    font-weight: 800;
    color: var(--blue);
    letter-spacing: -.03em
@@ -541,7 +542,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .hero-name {
-   font-size: clamp(2.8rem, calc(5.5vw * var(--ts, 1)), 4.2rem);
+   font-size: clamp(calc(var(--fs-body) * 2.5), calc(4.5vw * var(--ts, 1)), calc(var(--fs-body) * 3.6));
    font-weight: 800;
    color: #fff;
    line-height: 1.05;
@@ -551,7 +552,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .hero-kr {
    display: inline-block;
-   font-size: .38em;
+   font-size: .42em;
    font-weight: 400;
    color: rgba(255, 255, 255, .35);
    letter-spacing: .06em;
@@ -570,13 +571,13 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .hero-title-prefix {
    color: var(--blue);
-   font-size: 1rem;
+   font-size: var(--fs-card);
    font-weight: 700;
    flex-shrink: 0
 }
 
 .hero-title-text {
-   font-size: .975rem;
+   font-size: var(--fs-card);
    color: rgba(255, 255, 255, .75);
    font-weight: 400
 }
@@ -842,7 +843,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .impact-num {
-   font-size: clamp(2.2rem, calc(3.5vw * var(--ts, 1)), 2.8rem);
+   font-size: clamp(calc(var(--fs-body) * 1.8), calc(2.8vw * var(--ts, 1)), calc(var(--fs-body) * 2.4));
    font-weight: 800;
    color: var(--blue);
    display: block;
@@ -867,7 +868,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .philosophy-headline {
-   font-size: clamp(3rem, calc(7vw * var(--ts, 1)), 5.5rem);
+   font-size: clamp(calc(var(--fs-body) * 2.6), calc(5.5vw * var(--ts, 1)), calc(var(--fs-body) * 4.2));
    font-weight: 800;
    line-height: 1;
    margin-bottom: 1.5rem;
@@ -877,7 +878,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .philosophy-lead {
    position: relative;
-   font-size: clamp(1.1rem, calc(1.95vw * var(--ts, 1)), 1.4rem);
+   font-size: clamp(calc(var(--fs-body) * 1.15), calc(1.6vw * var(--ts, 1)), calc(var(--fs-body) * 1.4));
    color: rgba(255, 255, 255, .88);
    max-width: 760px;
    line-height: 1.6;
@@ -893,7 +894,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    position: absolute;
    left: .85rem;
    top: -.6rem;
-   font-size: 3.2rem;
+   font-size: calc(var(--fs-body) * 2.6);
    color: var(--blue);
    opacity: .22;
    font-family: Georgia, serif;
@@ -974,7 +975,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .pillar-icon {
-   font-size: 1.85rem;
+   font-size: calc(var(--fs-body) * 1.6);
    display: inline-flex;
    align-items: center;
    line-height: 1;
@@ -983,7 +984,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .pillar h3 {
-   font-size: 1rem;
+   font-size: var(--fs-card);
    font-weight: 700;
    color: #fff;
    letter-spacing: -.01em;
@@ -1030,7 +1031,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .rc-title {
-   font-size: .95rem;
+   font-size: var(--fs-card);
    font-weight: 700;
    color: var(--text);
    line-height: 1.3;
@@ -1119,7 +1120,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .tl-title {
-   font-size: .95rem;
+   font-size: var(--fs-card);
    font-weight: 700;
    color: var(--text)
 }
@@ -1292,7 +1293,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .project-title {
-   font-size: .9rem;
+   font-size: var(--fs-card);
    font-weight: 700;
    color: var(--text);
    line-height: 1.3;
@@ -1539,7 +1540,7 @@ html[data-theme="dark"] .tag.plan,
 }
 
 .pub-title {
-   font-size: .95rem;
+   font-size: var(--fs-card);
    font-weight: 700;
    color: var(--text);
    line-height: 1.3;
@@ -1733,7 +1734,7 @@ html[data-theme="dark"] .tag.plan,
 }
 
 .award-title {
-   font-size: .95rem;
+   font-size: var(--fs-card);
    font-weight: 700;
    color: var(--text);
    line-height: 1.3;
@@ -1794,7 +1795,7 @@ html[data-theme="dark"] .tag.plan,
 }
 
 .patent-title {
-   font-size: .95rem;
+   font-size: var(--fs-card);
    font-weight: 700;
    color: var(--text);
    line-height: 1.3;
@@ -1860,7 +1861,7 @@ html[data-theme="dark"] .tag.plan,
 }
 
 .activity-icon {
-   font-size: 1.05rem;
+   font-size: var(--fs-card);
    line-height: 1;
    flex-shrink: 0;
    transition: transform var(--t)
@@ -2004,7 +2005,7 @@ html[data-theme="dark"] .tag.plan,
 }
 
 .modal-title {
-   font-size: 1.15rem;
+   font-size: calc(var(--fs-body) * 1.15);
    font-weight: 700;
    color: var(--text);
    line-height: 1.4;
@@ -2090,7 +2091,7 @@ html[data-theme="dark"] .tag.plan,
    CONTACT
    ════════════════════════════════════════ */
 .contact-intro {
-   font-size: .97rem;
+   font-size: var(--fs-body);
    color: rgba(255, 255, 255, .6);
    max-width: 540px;
    margin-bottom: 2rem;
@@ -2248,7 +2249,6 @@ footer {
 
    .nav-links a {
       padding: .7rem 1rem;
-      font-size: .92rem;
       border-radius: 8px
    }
 
@@ -2319,10 +2319,6 @@ footer {
    .impact-item {
       padding: 1.5rem .75rem;
       min-width: 100px
-   }
-
-   .impact-num {
-      font-size: 1.8rem
    }
 
    .modal-content {
