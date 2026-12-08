@@ -30,9 +30,16 @@
    --r-lg: 16px;
    --card-bg: #FFFFFF;
    --card-alt: #F0F5FC;          /* ← 4 section-alt 카드 배경 (Experience/Publications/Patents/Skills). 색 바꾸려면 여기만 수정. */
-   --fs-body: .875rem;
-   --fs-sub: .75rem;
-   --fs-card: calc(var(--fs-body) * 1.07);
+   /* Type scale at 16px root: 11.5 13 14.5 16 17 20 28 32 44 */
+   --fs-sub: .71875rem;
+   --fs-body: .8125rem;
+   --fs-card: .90625rem;
+   --fs-lead: 1rem;
+   --fs-title: 1.0625rem;
+   --fs-big: 1.25rem;
+   --fs-head: 1.75rem;
+   --fs-name: 2rem;
+   --fs-name-max: 2.75rem;
    --ease: cubic-bezier(.4, 0, .2, 1);
    --t: .3s;
 }
@@ -190,7 +197,7 @@ h4 {
 }
 
 .section-title {
-   font-size: clamp(calc(var(--fs-body) * 1.6), calc(2.4vw * var(--ts, 1)), calc(var(--fs-body) * 2.15));
+   font-size: var(--fs-title);
    font-weight: 700;
    color: var(--text);
    margin-bottom: .6rem
@@ -238,7 +245,7 @@ h4 {
 .paged-nav-inline .paged-btn {
    padding: .3rem .65rem;
    border-radius: 5px;
-   font-size: .8rem;
+   font-size: var(--fs-sub);
    font-weight: 600;
    color: var(--blue);
    background: var(--blue-dim);
@@ -354,7 +361,7 @@ h4 {
 }
 
 .nav-logo {
-   font-size: calc(var(--fs-body) * 1.2);
+   font-size: var(--fs-big);
    font-weight: 800;
    color: var(--blue);
    letter-spacing: -.03em
@@ -406,7 +413,7 @@ h4 {
    margin-right: .5rem;
    cursor: pointer;
    transition: all var(--t);
-   font-size: 1rem;
+   font-size: var(--fs-lead);
    line-height: 1
 }
 
@@ -542,7 +549,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .hero-name {
-   font-size: clamp(calc(var(--fs-body) * 2.5), calc(4.5vw * var(--ts, 1)), calc(var(--fs-body) * 3.6));
+   font-size: clamp(var(--fs-name), calc(3vw * var(--ts, 1)), var(--fs-name-max));
    font-weight: 800;
    color: #fff;
    line-height: 1.05;
@@ -552,7 +559,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .hero-kr {
    display: inline-block;
-   font-size: .42em;
+   font-size: var(--fs-lead);
    font-weight: 400;
    color: rgba(255, 255, 255, .35);
    letter-spacing: .06em;
@@ -571,13 +578,13 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .hero-title-prefix {
    color: var(--blue);
-   font-size: var(--fs-card);
+   font-size: var(--fs-lead);
    font-weight: 700;
    flex-shrink: 0
 }
 
 .hero-title-text {
-   font-size: var(--fs-card);
+   font-size: var(--fs-lead);
    color: rgba(255, 255, 255, .75);
    font-weight: 400
 }
@@ -738,7 +745,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .photo-fallback {
-   font-size: 4rem;
+   font-size: var(--fs-name-max);
    font-weight: 800;
    color: rgba(255, 255, 255, .6);
    position: relative;
@@ -843,7 +850,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .impact-num {
-   font-size: clamp(calc(var(--fs-body) * 1.8), calc(2.8vw * var(--ts, 1)), calc(var(--fs-body) * 2.4));
+   font-size: var(--fs-big);
    font-weight: 800;
    color: var(--blue);
    display: block;
@@ -868,7 +875,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .philosophy-headline {
-   font-size: clamp(calc(var(--fs-body) * 2.6), calc(5.5vw * var(--ts, 1)), calc(var(--fs-body) * 4.2));
+   font-size: var(--fs-head);
    font-weight: 800;
    line-height: 1;
    margin-bottom: 1.5rem;
@@ -878,7 +885,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .philosophy-lead {
    position: relative;
-   font-size: clamp(calc(var(--fs-body) * 1.15), calc(1.6vw * var(--ts, 1)), calc(var(--fs-body) * 1.4));
+   font-size: var(--fs-lead);
    color: rgba(255, 255, 255, .88);
    max-width: 760px;
    line-height: 1.6;
@@ -894,7 +901,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    position: absolute;
    left: .85rem;
    top: -.6rem;
-   font-size: calc(var(--fs-body) * 2.6);
+   font-size: var(--fs-name-max);
    color: var(--blue);
    opacity: .22;
    font-family: Georgia, serif;
@@ -975,7 +982,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .pillar-icon {
-   font-size: calc(var(--fs-body) * 1.6);
+   font-size: var(--fs-head);
    display: inline-flex;
    align-items: center;
    line-height: 1;
@@ -1130,7 +1137,8 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    font-weight: 700;
    color: var(--blue);
    background: rgba(0, 122, 255, .22);
-   padding: .2rem .55rem;
+   padding: .05rem .5rem;
+   line-height: 1.4;
    border-radius: 20px;
    white-space: nowrap;
    font-feature-settings: "tnum"
@@ -1453,7 +1461,7 @@ html[data-theme="dark"] .tag.plan,
    min-height: 2.75rem;
    padding: .5rem .9rem;
    font: inherit;
-   font-size: 1rem;
+   font-size: max(16px, var(--fs-lead));
    color: var(--text);
    background: var(--card-bg);
    border: 1.5px solid var(--border);
@@ -1666,7 +1674,7 @@ html[data-theme="dark"] .tag.plan,
 }
 
 .skill-tag {
-   font-size: var(--fs-body);
+   font-size: var(--fs-sub);
    padding: .28rem .65rem;
    border-radius: 6px;
    background: var(--bg);
@@ -1718,7 +1726,8 @@ html[data-theme="dark"] .tag.plan,
    font-weight: 700;
    color: var(--blue);
    background: rgba(0, 122, 255, .22);
-   padding: .2rem .55rem;
+   padding: .05rem .5rem;
+   line-height: 1.4;
    border-radius: 20px;
    margin-bottom: .4rem;
    white-space: nowrap;
@@ -1861,7 +1870,7 @@ html[data-theme="dark"] .tag.plan,
 }
 
 .activity-icon {
-   font-size: var(--fs-card);
+   font-size: var(--fs-lead);
    line-height: 1;
    flex-shrink: 0;
    transition: transform var(--t)
@@ -1913,7 +1922,8 @@ html[data-theme="dark"] .tag.plan,
    font-weight: 700;
    color: var(--blue);
    background: rgba(0, 122, 255, .22);
-   padding: .2rem .55rem;
+   padding: .05rem .5rem;
+   line-height: 1.4;
    border-radius: 20px;
    font-feature-settings: "tnum"
 }
@@ -2005,7 +2015,7 @@ html[data-theme="dark"] .tag.plan,
 }
 
 .modal-title {
-   font-size: calc(var(--fs-body) * 1.15);
+   font-size: var(--fs-lead);
    font-weight: 700;
    color: var(--text);
    line-height: 1.4;
@@ -2130,7 +2140,7 @@ html[data-theme="dark"] .tag.plan,
    display: flex;
    align-items: center;
    justify-content: center;
-   font-size: 1rem;
+   font-size: var(--fs-lead);
    flex-shrink: 0
 }
 
@@ -2339,8 +2349,7 @@ footer {
 
    .hero-actions .btn {
       justify-content: center;
-      padding: .5rem .6rem;
-      font-size: .8rem
+      padding: .5rem .6rem
    }
 
    .pub-item {
@@ -2500,7 +2509,7 @@ footer {
 .paged-nav-inline .paged-info {
    min-width: 3.2em;
    text-align: center;
-   font-size: .8rem;
+   font-size: var(--fs-sub);
    font-weight: 600;
    color: var(--text-muted)
 }
