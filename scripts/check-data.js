@@ -22,15 +22,14 @@ for (const p of pubs) {
   if (/Korea(n)? (CDE|Institute)/.test(p.venue || '')) assert(!p.global, `Domestic venue marked global: ${p.title}`);
 }
 
-for (const lang of ['en', 'ko']) {
-  const built = JSON.parse(read(`data/portfolio.${lang}.json`));
-  assert.deepStrictEqual(built.counts, counts, `data/portfolio.${lang}.json is stale; rebuild it`);
+const en = JSON.parse(read('data/portfolio.json')), ko = JSON.parse(read('data/portfolio.ko.json'));
+for (const [lang, built] of Object.entries({ en, ko })) {
+  assert.deepStrictEqual(built.counts, counts, `${lang} portfolio JSON is stale; rebuild it`);
   assert(!/\{\w+\}/.test(built.basic.summary), `Unfilled placeholder in ${lang} summary`);
 }
 
 /* search.js pairs the two languages by position: same list sections, lengths and per-entry ids
    (id = the first language-neutral field an entry has) */
-const [en, ko] = ['portfolio.json', 'portfolio.ko.json'].map(f => JSON.parse(read(`data/${f}`)));
 const entryId = x => x?.index ?? x?.period ?? x?.date ?? x?.applicationNumber ?? x?.column;
 for (const s of new Set([...Object.keys(en), ...Object.keys(ko)])) {
   if (Array.isArray(en[s]) || Array.isArray(ko[s])) {

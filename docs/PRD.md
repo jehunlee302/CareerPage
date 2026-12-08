@@ -22,7 +22,7 @@
 
 | 묶음 (L4) | 상태 | 단계 (L5) | ID |
 |---|---|---|---|
-| YAML 파이프라인 v2 | done | `data/career/*.yaml` SSOT · 연도별 분할 · `yaml-to-json.js --lang en/ko` · `deploy.bat` 연결 | [data-01](prd/data.md#data-01) |
+| YAML 파이프라인 v2 | done | `data/career/*.yaml` SSOT · 연도별 분할 · `yaml-to-json.js --lang en/ko` · CI(`deploy.yml`) 연결 | [data-01](prd/data.md#data-01) |
 | 한국어 번역·한국어 기본 화면 | todo | 비어 있는 `ko: ""` 채우기 · 프로젝트 제목 · 경력 직위 · 수상 · 한국어 방문자는 한국어 화면이 기본 | [data-02](prd/data.md#data-02) |
 | 화면 설정값 → YAML | todo | `RESEARCH_INTERESTS`·`FEATURED_PROJECT_INDICES`를 `basic.yaml`로 · main.js 하드코딩 제거 | [data-03](prd/data.md#data-03) |
 | 수치 한 곳에서 계산·필수 필드 검사 | dev | `scripts/counts.js` 집계 · 요약문 `{이름}` 자리 채움 · 화면·이력서·메타가 같은 수치 · 필수 필드가 빠지면 필드 이름으로 실패 · `npm test` 검사 | [data-07](prd/data.md#data-07) |

@@ -1,4 +1,4 @@
-// Builds data/portfolio.json from data/career/*.yaml in one language (--lang en|ko, default en).
+// Builds data/portfolio.json (en, default) or data/portfolio.ko.json (--lang ko) from data/career/*.yaml.
 
 const yaml = require('js-yaml');
 const fs   = require('fs');
@@ -6,8 +6,9 @@ const path = require('path');
 const { countCareer, fillCounts } = require('./counts');
 
 const CAREER  = path.join(__dirname, '..', 'data', 'career');
-const OUT     = path.join(__dirname, '..', 'data', 'portfolio.json');
 const LANG    = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : 'en';
+if (!['en', 'ko'].includes(LANG)) throw new Error(`--lang must be en or ko, got ${LANG}`);
+const OUT     = path.join(__dirname, '..', 'data', LANG === 'en' ? 'portfolio.json' : 'portfolio.ko.json');
 
 // ── Helpers ───────────────────────────────────────────────
 
@@ -282,7 +283,7 @@ function main() {
   console.log(`  honors              ${portfolio.honors.length}`);
   console.log(`  patents             ${portfolio.patents.length}`);
   console.log(`  activities          ${portfolio.activities.length}`);
-  console.log(`\n✅ data/portfolio.json written (${(fs.statSync(OUT).size / 1024).toFixed(1)} KB)\n`);
+  console.log(`\n✅ data/${path.basename(OUT)} written (${(fs.statSync(OUT).size / 1024).toFixed(1)} KB)\n`);
 }
 
 main();

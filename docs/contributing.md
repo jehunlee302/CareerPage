@@ -20,7 +20,7 @@ CareerPage/
 │   └── history/     # 개발 이력 (changelog)
 ├── latex/           # Resume PDF 빌드 (cls, fonts, sections)
 ├── scripts/         # 빌드/변환 스크립트
-└── root files       # index.html, CLAUDE.md, deploy.bat, etc.
+└── root files       # index.html, CLAUDE.md, etc.
 ```
 
 ### 폴더 생성 규칙
@@ -192,7 +192,7 @@ type: short description (영문, 현재형, 소문자)
 | `fix` | 버그 수정 |
 | `refactor` | 기능 변경 없는 코드 개선 |
 | `docs` | 문서만 변경 |
-| `build` | 빌드 스크립트, deploy.bat, yaml-to-json.js 등 |
+| `build` | 빌드 스크립트, CI, yaml-to-json.js 등 |
 | `style` | CSS/UI 변경 (기능 변경 없음) |
 
 ### 브랜치
