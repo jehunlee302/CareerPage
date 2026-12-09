@@ -18,7 +18,7 @@ function makeEl() {
   };
 }
 
-function loadMain() {
+function loadMain(lang = null) {
   const els = new Map();
   const get = id => { if (!els.has(id)) els.set(id, makeEl()); return els.get(id); };
   const document = {
@@ -29,7 +29,7 @@ function loadMain() {
   };
   const ctx = {
     document, console, innerWidth: 1280,
-    localStorage: { getItem() { return null; }, setItem() {} },
+    localStorage: { getItem: k => (k === 'lang' ? lang : null), setItem() {} },
     window: { addEventListener() {}, scrollY: 0 },
     addEventListener() {}, removeEventListener() {}, getSelection() { return ''; },
     IntersectionObserver: class { observe() {} unobserve() {} },

@@ -14,8 +14,8 @@ const clickCard = (app, grid, index) => {
   return app.html('modalBody');
 };
 
-function snapshot(data) {
-  const app = loadMain();
+function snapshot(data, lang) {
+  const app = loadMain(lang);
   app.ctx.render(data);
   const out = Object.fromEntries(app.ids().filter(id => app.html(id)).sort().map(id => [id, app.html(id)]));
   const popups = {
@@ -35,7 +35,7 @@ function snapshot(data) {
 for (const lang of ['en', 'ko']) {
   test(`render golden: ${lang}`, () => {
     const data = JSON.parse(fs.readFileSync(path.join(GOLDEN, `input.${lang}.json`), 'utf8'));
-    const got = snapshot(data);
+    const got = snapshot(data, lang);
     const file = path.join(GOLDEN, `render.${lang}.json`);
     if (process.env.UPDATE_GOLDEN) fs.writeFileSync(file, JSON.stringify(got, null, 1) + '\n');
     const want = JSON.parse(fs.readFileSync(file, 'utf8'));
