@@ -202,7 +202,7 @@ function renderHero(data) {
     sumEl.innerHTML = lines.map((line, i) => {
       /* Bold numbers on the raw text, then escape each piece (escaping first would bold the 39 in &#39;) */
       const body = line.split(/(\d+\+?)(?![a-zA-Z\d])/).map((s, k) => k % 2 ? `<strong>${esc(s)}</strong>` : esc(s)).join('');
-      return `<span class="hero-summary-line" style="--i:${i}"><span class="hero-summary-bullet">●</span>${body}</span>`;
+      return `<span class="hero-summary-line" style="--i:${i}"><span class="hero-summary-bullet"></span>${body}</span>`;
     }).join('');
   }
   const resBtnEn = document.getElementById('heroResumeBtnEn');

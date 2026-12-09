@@ -1,16 +1,16 @@
 // Text size (ux-07): the navbar and footer button groups scale the root font; the step is kept in this browser.
 {
-  const STEPS = [87.5, 100, 115, 130]; // root font size per step, % of the browser default
+  const STEPS = [12, 13, 14, 15].map(n => n / 13); // body px per step / 13: scales the whole type scale
   const DEFAULT = 1;
-  const KEY = 'textSize';
+  const KEY = 'textStep'; // new key: old indexes meant other sizes
   let step = DEFAULT;
   try { const v = localStorage.getItem(KEY); if (STEPS[v]) step = Number(v); } catch { /* storage blocked: default */ }
 
   // --ts lets the clamp(..vw..) headings in style.css scale with the step too.
   const apply = () => {
     const root = document.documentElement;
-    root.style.fontSize = `${STEPS[step]}%`;
-    root.style.setProperty('--ts', STEPS[step] / 100);
+    root.style.fontSize = `${STEPS[step] * 100}%`;
+    root.style.setProperty('--ts', STEPS[step]);
     document.querySelectorAll('[data-text-step]').forEach(b => {
       const by = Number(b.dataset.textStep);
       b.disabled = by ? !STEPS[step + by] : step === DEFAULT;
