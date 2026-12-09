@@ -1,56 +1,13 @@
 // Builds data/portfolio.json (en, default) or data/portfolio.ko.json (--lang ko) from data/career/*.yaml.
 
-const yaml = require('js-yaml');
 const fs   = require('fs');
 const path = require('path');
 const { countCareer, fillCounts } = require('./counts');
+const { ROOT, parseArgs, load, loadMerged, extractLang: pick } = require('./career');
 
-const CAREER  = path.join(__dirname, '..', 'data', 'career');
-const LANG    = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : 'en';
-if (!['en', 'ko'].includes(LANG)) throw new Error(`--lang must be en or ko, got ${LANG}`);
-const OUT     = path.join(__dirname, '..', 'data', LANG === 'en' ? 'portfolio.json' : 'portfolio.ko.json');
-
-// ── Helpers ───────────────────────────────────────────────
-
-function load(filename) {
-  const fp = path.join(CAREER, filename);
-  if (!fs.existsSync(fp)) { console.warn(`  ⚠ ${filename} not found, skipping`); return null; }
-  return yaml.load(fs.readFileSync(fp, 'utf8'));
-}
-
-/** Concatenates every <prefix>*.yaml array, sorted by sortKey descending. */
-function loadMerged(prefix, sortKey = 'index') {
-  const files = fs.readdirSync(CAREER)
-    .filter(f => f.startsWith(prefix) && f.endsWith('.yaml'))
-    .sort();
-  let all = [];
-  for (const f of files) {
-    const data = load(f);
-    if (Array.isArray(data)) all = all.concat(data);
-  }
-  if (sortKey) all.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
-  return all;
-}
-
-/** Replaces every { en, ko } field with its LANG value (falling back to en), recursively. */
-function extractLang(obj) {
-  if (obj === null || obj === undefined) return '';
-  if (typeof obj === 'string' || typeof obj === 'number' || typeof obj === 'boolean') return obj;
-
-  if (typeof obj === 'object' && !Array.isArray(obj) && ('en' in obj || 'ko' in obj)) {
-    return obj[LANG] || obj['en'] || '';
-  }
-
-  if (Array.isArray(obj)) {
-    return obj.map(item => extractLang(item));
-  }
-
-  const result = {};
-  for (const [key, val] of Object.entries(obj)) {
-    result[key] = extractLang(val);
-  }
-  return result;
-}
+const { lang: LANG } = parseArgs();
+const OUT = path.join(ROOT, 'data', LANG === 'en' ? 'portfolio.json' : 'portfolio.ko.json');
+const extractLang = v => pick(v, LANG);
 
 // ── Section Builders ──────────────────────────────────────
 
