@@ -79,8 +79,7 @@ function applySearch(data) {
   /* Featured cards repeat All Projects */
   document.getElementById('featured').hidden = active;
   document.getElementById('searchClear').hidden = !active;
-  /* Matches in every tab show while searching */
-  document.getElementById('awards')?.classList.toggle('searching', active);
+  /* Every view and tab shows while searching */
   document.body.classList.toggle('searching', active);
 
   const tx = SEARCH_STATUS[LANG] || SEARCH_STATUS.en;
