@@ -37,11 +37,11 @@
 
 ## UC-5 내비게이션 · 앵커 스크롤
 
-- **S-5.1** given(첫 화면, 해시 없음) → action(로드) → expect(`body[data-view=about]`; Hero·Impact·Philosophy·Research만 보임; "About" 링크 `active`).
-- **S-5.2** given(About 보기) → action(nav "Projects" 클릭) → expect(URL 해시 = `#featured`; Featured·All Projects만 보임; "Projects" 링크 `active`).
-- **S-5.3** given(About 보기) → action(Impact의 논문 수치 링크 또는 `#patents` 주소로 진입) → expect(Research 보기가 열리고 해당 섹션·탭으로 스크롤).
-- **S-5.4** given(`?q=` 검색어 있음) → action(로드) → expect(`body.searching`; 모든 보기의 맞는 섹션이 함께 보임).
-- **S-5.5** given(스크롤 위치 > 40px) → action(스크롤) → expect(`#navbar` 에 `scrolled` 클래스 부여 — 스크롤 섀도).
+- **S-5.1** given(페이지 상단, 섹션 접힘) → action(nav `#projects` 링크 클릭) → expect(URL 해시 = `#projects`; `#projects` 접기가 펼쳐지고 뷰포트가 그 섹션으로 스크롤).
+- **S-5.2** given(스크롤 위치 > 40px) → action(스크롤) → expect(`#navbar` 에 `scrolled` 클래스 부여 — 스크롤 섀도).
+- **S-5.3** given(특정 섹션이 뷰포트 내) → action(스크롤 정지) → expect(해당 섹션의 nav 링크에 `active` 클래스 — IntersectionObserver 하이라이트).
+- **S-5.4** given(모바일 폭, 햄버거 표시) → action(`#navToggle` 클릭) → expect(`#navLinks` 에 `open` 클래스 부여 — 드롭다운 표시).
+- **S-5.5** given(모바일 드롭다운 열림) → action(드롭다운 내 링크 클릭) → expect(`#navLinks` 에서 `open` 클래스 제거 — 메뉴 닫힘).
 
 ## UC-6 스크롤 리빌 애니메이션
 

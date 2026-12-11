@@ -22,15 +22,17 @@ Sections alternate light/dark for visual rhythm.
 | 14 | Contact | `#contact` | Dark (navy) | Email, social links |
 | 15 | Footer | `footer` | Dark (navy) | Name, copyright, updated |
 
+## 접기
+
+Hero · Impact Strip · 이력 검색(`#search`)만 늘 펼침. 3번(Philosophy)부터 14번(Contact)까지는 `<details class="fold">`로 제목 줄만 보인다(모든 폭). `#섹션` 링크는 해당 섹션을 펼치고 스크롤(`setupFolds`), 검색은 맞는 섹션을 펼친다. 상세는 [site-01](../prd/site.md#site-01).
+
 ## Navigation
 
-Nav bar = 5 views, one shown at a time (section order unchanged):
-`About (Hero·Impact·Philosophy·Research) → Career (Search·Education·Experience) → Projects (Featured·All) → Research (Publications·Awards) → Skills & Contact`
+Nav bar: `Philosophy → Education → Experience → Projects → Publications → Awards → Contact`
 
-- Any `#section` link opens the view holding that section and scrolls to it; no hash = About
-- While searching, every view shows
-- Sticky header with scroll shadow; the active view's link is highlighted
-- Mobile: the view links are a second, sideways-scrolling row
+- Sticky header with scroll shadow
+- Active section highlighted via `IntersectionObserver`
+- Mobile: hamburger toggle → dropdown
 
 ## Responsive Grid Behavior
 

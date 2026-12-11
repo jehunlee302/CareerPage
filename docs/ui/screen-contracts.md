@@ -10,7 +10,7 @@
 
 | 화면 | ID | 필수 요소 (수용 기준) |
 |------|----|------------------------|
-| 전역 내비 | `#navbar` | 로고(JH) + 보기 링크 5개(소개 · 경력 · 프로젝트 · 논문·수상 · 기술·연락처, 한 번에 한 보기) + 글자 크기 + 테마 토글 + 언어 토글(EN/KO). 휴대폰은 보기 링크가 두 번째 줄 |
+| 전역 내비 | `#navbar` | 로고(JH) + 섹션 앵커 링크(Philosophy·Education·Experience·Projects·Publications·Awards·Contact) + 테마 토글 + 언어 토글(EN/KO) + 모바일 햄버거 |
 | Hero(랜딩) | `#hero` | 이름(EN/KR) + 타이핑 타이틀 + 위치 + 요약 + 태그 + CTA(Contact·Resume EN/KO·LinkedIn·Scholar) + 프로필 사진 |
 | Impact Strip | `#impact` | 자동 카운트되는 핵심 통계 수치 스트립 |
 | Philosophy(철학) | `#philosophy` | 헤드라인 + 리드 + 본문 + 3개 pillar(제품이 무엇을 믿는지 전달 — ui-quality 철학전달 축) |

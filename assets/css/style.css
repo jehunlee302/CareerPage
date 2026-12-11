@@ -95,9 +95,8 @@ html[data-theme="dark"],
 }
 
 html {
-   --nav-h: 63px;
    scroll-behavior: smooth;
-   scroll-padding-top: var(--nav-h);
+   scroll-padding-top: 63px;
    font-size: 100%
 }
 
@@ -158,9 +157,10 @@ a:focus-visible,
 
 /* ── Layout ── */
 .container {
+   --gut: 2rem;
    max-width: 1120px;
    margin: 0 auto;
-   padding: 0 2rem
+   padding: 0 var(--gut)
 }
 
 section {
@@ -218,22 +218,6 @@ h4 {
 
 .section-subtitle.light {
    color: rgba(255, 255, 255, .5)
-}
-
-.section-head {
-   display: flex;
-   justify-content: space-between;
-   align-items: flex-end;
-   gap: 1rem;
-   margin-bottom: .5rem
-}
-
-.section-head .section-label {
-   margin-bottom: .3rem
-}
-
-.section-head .section-title {
-   margin-bottom: 0
 }
 
 /* Inline pager (in section header) */
@@ -373,19 +357,6 @@ h4 {
    gap: .15rem
 }
 
-/* One view at a time; search shows every view */
-body[data-view=about]:not(.searching) main > section:not([data-view=about]),
-body[data-view=career]:not(.searching) main > section:not([data-view=career]),
-body[data-view=projects]:not(.searching) main > section:not([data-view=projects]),
-body[data-view=research]:not(.searching) main > section:not([data-view=research]),
-body[data-view=more]:not(.searching) main > section:not([data-view=more]) {
-   display: none !important /* beats #hero */
-}
-
-body:not([data-view=about]):not(.searching) main {
-   padding-top: var(--nav-h)
-}
-
 /* Desktop: the links scroll sideways when a large text step leaves too little room */
 @media(min-width:769px) {
    .nav-inner > nav {
@@ -498,6 +469,22 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 .lang-label {
    color: #fff;
    font-weight: 700
+}
+
+.nav-toggle {
+   display: none;
+   flex-direction: column;
+   gap: 5px;
+   padding: 4px
+}
+
+.nav-toggle span {
+   display: block;
+   width: 22px;
+   height: 2px;
+   background: rgba(255, 255, 255, .7);
+   border-radius: 2px;
+   transition: all var(--t)
 }
 
 /* ════════════════════════════════════════
@@ -2239,28 +2226,29 @@ footer {
       padding: 3rem 0
    }
 
-   html {
-      --nav-h: 4.5rem
+   .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 62px;
+      left: 0;
+      right: 0;
+      background: rgba(10, 25, 47, .98);
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
    }
 
-   /* Phone: the views become a second scrollable row */
-   .nav-inner {
-      flex-wrap: wrap;
-      height: auto;
-      padding-top: .6rem
-   }
-
-   .nav-inner > nav {
-      order: 9;
-      flex-basis: 100%;
-      overflow-x: auto;
-      scrollbar-width: none
+   .nav-links.open {
+      display: flex
    }
 
    .nav-links a {
-      display: block;
-      white-space: nowrap;
-      padding: .55rem .5rem
+      padding: .7rem 1rem;
+      border-radius: 8px
+   }
+
+   .nav-toggle {
+      display: flex
    }
 
    .lang-toggle {
@@ -2277,7 +2265,7 @@ footer {
    }
 
    #hero {
-      padding: calc(var(--nav-h) + 1rem) 1.5rem 4rem
+      padding: 6rem 1.5rem 4rem
    }
 
    .hero-scroll {
@@ -2335,7 +2323,7 @@ footer {
 
 @media(max-width:480px) {
    .container {
-      padding: 0 1.25rem
+      --gut: 1.25rem
    }
 
    .hero-actions {
@@ -2367,12 +2355,6 @@ footer {
 
    .activities-grid {
       grid-template-columns: 1fr
-   }
-
-   .section-head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: .5rem
    }
 }
 
@@ -2615,14 +2597,40 @@ html[lang="en"] #heroResumeBtnKo {
 }
 
 .research-card > summary,
-.pillar > summary {
+.pillar > summary,
+.fold > summary {
    list-style: none;
    cursor: pointer
 }
 
 .research-card > summary::-webkit-details-marker,
-.pillar > summary::-webkit-details-marker {
+.pillar > summary::-webkit-details-marker,
+.fold > summary::-webkit-details-marker {
    display: none
+}
+
+/* Sections below the intro fold to their title */
+.fold {
+   position: relative
+}
+
+.fold > summary {
+   display: flex;
+   align-items: center
+}
+
+.fold:not([open]) > summary > h2 {
+   margin: 0
+}
+
+section:has(> .fold:not([open])) {
+   padding: .9rem 0
+}
+
+.fold > summary + .paged-nav-inline {
+   position: absolute;
+   top: 0;
+   right: var(--gut)
 }
 
 details:not([open]) > .pillar-head {
