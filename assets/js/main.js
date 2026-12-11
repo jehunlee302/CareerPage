@@ -253,7 +253,7 @@ function renderPhilosophy(p) {
 function renderResearchFocus() {
   const el = document.getElementById('researchGrid'); if (!el) return;
   const items = RESEARCH_INTERESTS[LANG] || RESEARCH_INTERESTS.en;
-  el.innerHTML = items.map(r => `<details class="research-card reveal"${openWide()}><summary class="rc-title">${esc(r.title)}</summary><div class="rc-desc">${esc(r.desc)}</div></details>`).join(''); // sec-ok: constant list via esc()
+  el.innerHTML = items.map((r, i) => `<details class="research-card reveal" data-sk="research:${i}"${openWide()}><summary class="rc-title">${esc(r.title)}</summary><div class="rc-desc">${esc(r.desc)}</div></details>`).join(''); // sec-ok: constant list via esc()
 }
 
 /* ─── Education ─── */

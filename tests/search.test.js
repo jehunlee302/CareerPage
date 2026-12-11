@@ -27,6 +27,8 @@ const CASES = [
   ['Korean spacing: 데이터분석 finds 데이터 분석', '데이터분석', KO, EN, k => k.includes('projects:1')],
   ['space-free term does not run across two fields', 'plainboard', FIXTURE, undefined, k => k.length === 0],
   ['no match','zzqxv', EN, KO, k => k.length === 0],
+  ['카이스트 finds the KAIST entries', '카이스트', EN, KO, k => k.includes('education:0') && same(k, find('KAIST', EN, KO))],
+  ['research focus cards are searched', 'twin', { research: [{ title: 'Digital Twin' }] }, undefined, k => same(k, ['research:0'])],
   ['empty query filters nothing', '   ', EN, KO, k => k.length === 0],
   ['markup in the query is a literal string', XSS, FIXTURE, undefined, k => same(k, ['honors:1'])],
   ['markup query in real data', XSS, EN, KO, k => k.length === 0],
