@@ -24,11 +24,13 @@ Sections alternate light/dark for visual rhythm.
 
 ## Navigation
 
-Nav bar: `Philosophy → Education → Experience → Projects → Publications → Awards → Contact`
+Nav bar = 5 views, one shown at a time (section order unchanged):
+`About (Hero·Impact·Philosophy·Research) → Career (Search·Education·Experience) → Projects (Featured·All) → Research (Publications·Awards) → Skills & Contact`
 
-- Sticky header with scroll shadow
-- Active section highlighted via `IntersectionObserver`
-- Mobile: hamburger toggle → dropdown
+- Any `#section` link opens the view holding that section and scrolls to it; no hash = About
+- While searching, every view shows
+- Sticky header with scroll shadow; the active view's link is highlighted
+- Mobile: the view links are a second, sideways-scrolling row
 
 ## Responsive Grid Behavior
 

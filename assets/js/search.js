@@ -81,6 +81,7 @@ function applySearch(data) {
   document.getElementById('searchClear').hidden = !active;
   /* Matches in every tab show while searching */
   document.getElementById('awards')?.classList.toggle('searching', active);
+  document.body.classList.toggle('searching', active);
 
   const tx = SEARCH_STATUS[LANG] || SEARCH_STATUS.en;
   clearTimeout(_searchStatusTimer);

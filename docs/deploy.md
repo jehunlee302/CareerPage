@@ -9,7 +9,7 @@ Before pushing to production, verify:
 - [ ] **EN/KO toggle**: Switch language and verify all sections render correctly
 - [ ] **Modal links**: Click featured projects and project cards, verify modal opens with correct data
 - [ ] **Pagination**: Navigate through project/publication/award/activity pages
-- [ ] **Mobile**: Test on mobile viewport (hamburger nav, single-column grids, lang toggle)
+- [ ] **Mobile**: Test on mobile viewport (view links row, single-column grids, lang toggle)
 - [ ] **Images**: Profile photo and background load correctly from `assets/img/`
 - [ ] **Resume PDF**: Both EN and KO PDFs download correctly
 

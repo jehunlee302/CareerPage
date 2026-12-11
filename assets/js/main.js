@@ -34,13 +34,13 @@ const THESIS_FALLBACK = { 'Ph.D.': 'Learning Schedulers for Job Shop Scheduling 
 /* ─── i18n UI Strings ─── */
 const I18N = {
   en: {
-    nav: { philosophy:'Philosophy', education:'Education', experience:'Experience', projects:'Projects', publications:'Publications', awards:'Awards', contact:'Contact' },
+    nav: { about:'About', career:'Career', projects:'Projects', research:'Research', more:'Skills & Contact' },
     label: { researchFocus:'Research Focus', education:'Education', workExp:'Work Experience', featuredProj:'Featured Projects', featuredSub:'Industry-defining programs across semiconductor & smart manufacturing', allProjects:'All Projects', academicWorks:'Academic Works', honorsAwards:'Honors & Awards', patents:'Patents', activities:'Activities & Leadership', skills:'Skills', getInTouch:'Get in Touch', contactIntro:'Open to AI research partnerships, industry consulting engagements, and strategic collaborations in intelligent manufacturing.' },
     ui: { contactMe:'Contact Me', resumeEn:'Resume (EN)', resumeKo:'Resume (KO)', all:'All', planning:'Planning', teamSize:'Team Size', govt:"Gov't", detailsHint:'Details ↗', viewPaper:'View Paper ↗', thesis:'Thesis:', prev:'Previous', next:'Next', period:'Period', role:'Role', client:'Client', partners:'Partners', partner:'Partner', affiliated:'Affiliated', situation:'Situation', purpose:'Objective', keyTasks:'Actions', achievements:'Results', notes:'Notes', remarks:'Remarks', intlJournal:'Intl. Journal', domJournal:'Dom. Journal', intlConf:'Intl. Conference', domConf:'Dom. Conference', poster:'Poster', updated:'Updated:', topic:'Topic', priorLimitations:'Prior Limitations', methodology:'Methodology', performance:'Performance', patNo:'No.', patFiled:'Filed', patApplicant:'Applicant', patAuthority:'Authority', email:'Email', location:'Location', intlJournalBadge:'Intl. Journal', domJournalBadge:'Dom. Journal', intlConfBadge:'Intl. Conf.', domConfBadge:'Dom. Conf.', firstAuthor:'1st Author', altServiceLabel:'Alternative military service (technical research personnel)', patStatus:'Status', granted:'Granted', patInventors:'Inventors', searchLabel:'Search career history', searchPh:'e.g. scheduling, Samsung, RL', searchClear:'Clear' },
     impact: { projects:'Major Projects', pm:'PM Roles', journals:'SCI Journal Papers', intlConf:'Intl. Conf. Papers', patent:'Granted Patent' },
   },
   ko: {
-    nav: { philosophy:'철학', education:'교육', experience:'경력', projects:'프로젝트', publications:'논문', awards:'수상', contact:'연락처' },
+    nav: { about:'소개', career:'경력', projects:'프로젝트', research:'논문·수상', more:'기술·연락처' },
     label: { researchFocus:'연구 분야', education:'학력', workExp:'경력 사항', featuredProj:'주요 프로젝트', featuredSub:'반도체 & 스마트 제조 분야의 대표 프로그램', allProjects:'전체 프로젝트', academicWorks:'학술 논문', honorsAwards:'수상 및 성과', patents:'특허', activities:'활동 및 리더십', skills:'기술', getInTouch:'연락처', contactIntro:'AI 연구 파트너십, 산업 컨설팅, 지능형 제조 분야의 전략적 협업에 열려 있습니다.' },
     ui: { contactMe:'연락하기', resumeEn:'이력서 (EN)', resumeKo:'이력서 (KO)', all:'전체', planning:'기획', teamSize:'규모', govt:'정부과제', detailsHint:'상세 ↗', viewPaper:'논문 보기 ↗', thesis:'논문:', prev:'이전', next:'다음', period:'기간', role:'역할', client:'고객사', partners:'협력사', partner:'협력기관', affiliated:'소속기관', situation:'상황', purpose:'목표', keyTasks:'수행 내용', achievements:'성과', notes:'비고', remarks:'비고', intlJournal:'국제 저널', domJournal:'국내 저널', intlConf:'국제 학회', domConf:'국내 학회', poster:'포스터', updated:'업데이트:', topic:'주제', priorLimitations:'기존 연구 한계', methodology:'방법론', performance:'성능', patNo:'출원번호', patFiled:'출원일', patApplicant:'출원인', patAuthority:'출원국', email:'이메일', location:'위치', intlJournalBadge:'국제 저널', domJournalBadge:'국내 저널', intlConfBadge:'국제 학회', domConfBadge:'국내 학회', firstAuthor:'1저자', altServiceLabel:'전문연구요원 (병역 대체 복무)', patStatus:'상태', granted:'등록', patInventors:'발명자', searchLabel:'이력 검색', searchPh:'예: 스케줄링, 삼성, 강화학습', searchClear:'지우기' },
     impact: { projects:'주요 프로젝트', pm:'PM 수행', journals:'SCI 저널 논문', intlConf:'국제 학회 논문', patent:'등록 특허' },
@@ -713,19 +713,21 @@ function bindDetails(el, bodies) {
   };
 }
 
-/* ─── Navigation ─── */
+/* ─── Navigation: one view (a group of sections) at a time ─── */
 function setupNav() {
-  const nb = document.getElementById('navbar'), tg = document.getElementById('navToggle'), lk = document.getElementById('navLinks');
-  window.addEventListener('scroll', () => { nb.classList.toggle('scrolled', window.scrollY > 40); highlightNav(); }, { passive: true });
-  tg?.addEventListener('click', () => lk?.classList.toggle('open'));
-  lk?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => lk.classList.remove('open')));
-}
-function highlightNav() {
-  const y = window.scrollY + 80;
-  document.querySelectorAll('main section[id]').forEach(s => {
-    if (s.offsetTop <= y && s.offsetTop + s.offsetHeight > y)
-      document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${s.id}`));
-  });
+  const nb = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+  const show = () => {
+    const el = document.getElementById(location.hash.slice(1));
+    const view = el?.closest('[data-view]')?.dataset.view || 'about';
+    document.body.dataset.view = view;
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.view === view));
+    if (el) el.scrollIntoView(); else scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+  /* Same-hash clicks fire no hashchange */
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')?.hash === location.hash) show(); });
+  show();
 }
 
 /* ─── Tabs: awards · patents · activities ─── */

@@ -86,7 +86,7 @@
 | `renderContact(basic)` | 연락처 카드 |
 | `renderFooter(data)` | 푸터 연도·업데이트 날짜 |
 | `setupProjectModal()` / `openProjectModal(p)` / `closeModal()` | 프로젝트 상세 모달 |
-| `setupNav()` / `highlightNav()` | 네비바 스크롤·활성 링크 |
+| `setupNav()` | 주소 해시로 보기 하나 열기·활성 링크·스크롤 그림자 |
 | `setupScrollReveal()` / `reReveal(container)` | IntersectionObserver 스크롤 리빌 |
 | `createCarousel(gridEl, navId, cols, rows)` | 카드를 cols×rows 페이지로 나눠 가로 넘기기 · 위(navId)와 목록 아래에 같은 넘기기(← n / N →) (화면 폭에 따라 열 수 1·2·cols) |
 | `projectCard(p, result)` | 주요·전체 프로젝트 공통 카드 |

@@ -20,7 +20,7 @@
   <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" /></noscript>
   <link rel="stylesheet" href="assets/css/style.css?v=20261209a" />
 </head>
-<body>
+<body data-view="about">
 
   <!-- ═══ NAVBAR ═══ -->
   <header id="navbar">
@@ -28,13 +28,11 @@
       <a href="#hero" class="nav-logo">JH</a>
       <nav>
         <ul class="nav-links" id="navLinks">
-          <li><a href="#philosophy" data-i18n="nav.philosophy">Philosophy</a></li>
-          <li><a href="#education" data-i18n="nav.education">Education</a></li>
-          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
-          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-          <li><a href="#publications" data-i18n="nav.publications">Publications</a></li>
-          <li><a href="#awards" data-i18n="nav.awards">Awards</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#hero" data-view="about" data-i18n="nav.about">About</a></li>
+          <li><a href="#search" data-view="career" data-i18n="nav.career">Career</a></li>
+          <li><a href="#featured" data-view="projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#publications" data-view="research" data-i18n="nav.research">Research</a></li>
+          <li><a href="#skills" data-view="more" data-i18n="nav.more">Skills &amp; Contact</a></li>
         </ul>
       </nav>
       <div class="text-size" role="group" aria-label="Text size">
@@ -48,16 +46,13 @@
       <button class="lang-toggle" id="langToggle" aria-label="Switch to Korean">
         <span class="lang-current">EN</span><span class="lang-divider">/</span><span class="lang-label">KO</span>
       </button>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
   <main>
 
     <!-- ═══ HERO ═══ -->
-    <section id="hero">
+    <section id="hero" data-view="about">
       <div class="hero-inner">
 
         <!-- Left: Text -->
@@ -120,12 +115,12 @@
     </section>
 
     <!-- ═══ IMPACT STRIP ═══ -->
-    <section id="impact">
+    <section id="impact" data-view="about">
       <div class="impact-inner" id="impactStrip"></div>
     </section>
 
     <!-- ═══ PHILOSOPHY ═══ -->
-    <section id="philosophy">
+    <section id="philosophy" data-view="about">
       <div class="container">
         <h2 class="philosophy-headline" id="philosophyHeadline"></h2>
         <p class="philosophy-lead" id="philosophyLead"></p>
@@ -135,7 +130,7 @@
     </section>
 
     <!-- ═══ RESEARCH FOCUS ═══ -->
-    <section id="research">
+    <section id="research" data-view="about">
       <div class="container">
         <h2 class="section-title" data-i18n="label.researchFocus">Research Focus</h2>
         <div class="research-grid" id="researchGrid"></div>
@@ -143,7 +138,7 @@
     </section>
 
     <!-- ═══ CAREER SEARCH ═══ -->
-    <section id="search">
+    <section id="search" data-view="career">
       <div class="container" role="search">
         <label class="search-label" for="careerSearch" id="searchLabel" data-i18n="ui.searchLabel">Search career history</label>
         <div class="search-row">
@@ -155,7 +150,7 @@
     </section>
 
     <!-- ═══ EDUCATION ═══ -->
-    <section id="education">
+    <section id="education" data-view="career">
       <div class="container">
         <h2 class="section-title" data-i18n="label.education">Education</h2>
         <div class="timeline" id="educationTimeline"></div>
@@ -163,7 +158,7 @@
     </section>
 
     <!-- ═══ EXPERIENCE ═══ -->
-    <section id="experience" class="section-alt">
+    <section id="experience" data-view="career" class="section-alt">
       <div class="container">
         <h2 class="section-title" data-i18n="label.workExp">Work Experience</h2>
         <div class="timeline" id="experienceTimeline"></div>
@@ -171,7 +166,7 @@
     </section>
 
     <!-- ═══ FEATURED PROJECTS ═══ -->
-    <section id="featured" class="section-dark">
+    <section id="featured" data-view="projects" class="section-dark">
       <div class="container">
         <h2 class="section-title light" data-i18n="label.featuredProj">Featured Projects</h2>
         <p class="section-subtitle light" data-i18n="label.featuredSub">Industry-defining programs across semiconductor &amp; smart manufacturing</p>
@@ -180,7 +175,7 @@
     </section>
 
     <!-- ═══ ALL PROJECTS ═══ -->
-    <section id="projects">
+    <section id="projects" data-view="projects">
       <div class="container">
         <div class="section-head">
           <div><h2 class="section-title" data-i18n="label.allProjects">All Projects</h2></div>
@@ -193,7 +188,7 @@
     </section>
 
     <!-- ═══ PUBLICATIONS ═══ -->
-    <section id="publications" class="section-alt">
+    <section id="publications" data-view="research" class="section-alt">
       <div class="container">
         <div class="section-head">
           <div><h2 class="section-title" data-i18n="label.academicWorks">Academic Works</h2></div>
@@ -212,7 +207,7 @@
     </section>
 
     <!-- ═══ AWARDS · PATENTS · ACTIVITIES (tabs) ═══ -->
-    <section id="awards">
+    <section id="awards" data-view="research">
       <div class="container">
         <div class="seg-tabs" role="tablist">
           <button type="button" role="tab" class="filter-btn active" aria-selected="true" data-tab="awards" data-i18n="label.honorsAwards">Honors &amp; Awards</button>
@@ -234,7 +229,7 @@
     </section>
 
     <!-- ═══ SKILLS ═══ -->
-    <section id="skills" class="section-alt">
+    <section id="skills" data-view="more" class="section-alt">
       <div class="container">
         <h2 class="section-title" data-i18n="label.skills">Skills</h2>
         <div class="skills-grid" id="skillsGrid"></div>
@@ -242,7 +237,7 @@
     </section>
 
     <!-- ═══ CONTACT ═══ -->
-    <section id="contact" class="section-dark">
+    <section id="contact" data-view="more" class="section-dark">
       <div class="container">
         <h2 class="section-title light" data-i18n="label.getInTouch">Get in Touch</h2>
         <p class="contact-intro" data-i18n="label.contactIntro">Open to AI research partnerships, industry consulting engagements, and strategic collaborations in intelligent manufacturing.</p>

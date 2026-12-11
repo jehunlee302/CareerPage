@@ -95,8 +95,9 @@ html[data-theme="dark"],
 }
 
 html {
+   --nav-h: 63px;
    scroll-behavior: smooth;
-   scroll-padding-top: 63px;
+   scroll-padding-top: var(--nav-h);
    font-size: 100%
 }
 
@@ -372,6 +373,19 @@ h4 {
    gap: .15rem
 }
 
+/* One view at a time; search shows every view */
+body[data-view=about]:not(.searching) main > section:not([data-view=about]),
+body[data-view=career]:not(.searching) main > section:not([data-view=career]),
+body[data-view=projects]:not(.searching) main > section:not([data-view=projects]),
+body[data-view=research]:not(.searching) main > section:not([data-view=research]),
+body[data-view=more]:not(.searching) main > section:not([data-view=more]) {
+   display: none !important /* beats #hero */
+}
+
+body:not([data-view=about]):not(.searching) main {
+   padding-top: var(--nav-h)
+}
+
 /* Desktop: the links scroll sideways when a large text step leaves too little room */
 @media(min-width:769px) {
    .nav-inner > nav {
@@ -486,21 +500,6 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    font-weight: 700
 }
 
-.nav-toggle {
-   display: none;
-   flex-direction: column;
-   gap: 5px;
-   padding: 4px
-}
-
-.nav-toggle span {
-   display: block;
-   width: 22px;
-   height: 2px;
-   background: rgba(255, 255, 255, .7);
-   border-radius: 2px;
-   transition: all var(--t)
-}
 
 /* ════════════════════════════════════════
    HERO
@@ -2241,29 +2240,28 @@ footer {
       padding: 3rem 0
    }
 
-   .nav-links {
-      display: none;
-      flex-direction: column;
-      position: absolute;
-      top: 62px;
-      left: 0;
-      right: 0;
-      background: rgba(10, 25, 47, .98);
-      padding: 1rem;
-      border-bottom: 1px solid rgba(255, 255, 255, .08)
+   html {
+      --nav-h: 4.5rem
    }
 
-   .nav-links.open {
-      display: flex
+   /* Phone: the views become a second scrollable row */
+   .nav-inner {
+      flex-wrap: wrap;
+      height: auto;
+      padding-top: .6rem
+   }
+
+   .nav-inner > nav {
+      order: 9;
+      flex-basis: 100%;
+      overflow-x: auto;
+      scrollbar-width: none
    }
 
    .nav-links a {
-      padding: .7rem 1rem;
-      border-radius: 8px
-   }
-
-   .nav-toggle {
-      display: flex
+      display: block;
+      white-space: nowrap;
+      padding: .55rem .5rem
    }
 
    .lang-toggle {
@@ -2280,7 +2278,7 @@ footer {
    }
 
    #hero {
-      padding: 6rem 1.5rem 4rem
+      padding: calc(var(--nav-h) + 1rem) 1.5rem 4rem
    }
 
    .hero-scroll {
