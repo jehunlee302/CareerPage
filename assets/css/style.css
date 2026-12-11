@@ -1621,8 +1621,26 @@ html[data-theme="dark"] .tag.plan,
 }
 
 @media(max-width:600px) {
+   /* Two balanced columns; one at large text */
    .skills-grid {
-      grid-template-columns: 1fr
+      display: block;
+      columns: 2 10rem;
+      column-gap: .6rem
+   }
+
+   .skill-col {
+      display: contents
+   }
+
+   .skill-card {
+      break-inside: avoid;
+      margin-bottom: .6rem;
+      padding: .7rem .75rem
+   }
+
+   .skill-tag {
+      max-width: 100%;
+      overflow-wrap: anywhere
    }
 }
 
@@ -2568,5 +2586,79 @@ html[lang="en"] #heroResumeBtnKo {
    .photo-ring-outer {
       width: 150px;
       height: 150px
+   }
+}
+
+/* ════════════════════════════════════════
+   COMPACT: TABS · FOLDS
+   ════════════════════════════════════════ */
+.seg-tabs {
+   display: flex;
+   flex-wrap: wrap;
+   gap: .4rem;
+   margin-bottom: 1rem
+}
+
+.tab-off,
+.searching .seg-tabs {
+   display: none
+}
+
+.searching .tab-off {
+   display: block
+}
+
+.tab-panel > .paged-nav-inline:first-child {
+   justify-content: flex-end;
+   margin-bottom: .6rem
+}
+
+#awards .tab-panel + .tab-panel {
+   margin-top: 1.5rem
+}
+
+.research-card > summary,
+.pillar > summary {
+   list-style: none;
+   cursor: pointer
+}
+
+.research-card > summary::-webkit-details-marker,
+.pillar > summary::-webkit-details-marker {
+   display: none
+}
+
+details:not([open]) > .pillar-head {
+   margin-bottom: 0
+}
+
+.pillar > summary {
+   padding-right: 1.6rem
+}
+
+details:not([open]) > summary::after {
+   content: "▾";
+   margin-left: auto;
+   padding-left: .4rem;
+   color: var(--text-muted)
+}
+
+@media(max-width:600px) {
+   .research-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .6rem;
+      margin-top: 1rem
+   }
+
+   .research-card {
+      padding: .7rem .8rem
+   }
+
+   .pillar {
+      padding: 1rem 1.1rem
+   }
+
+   .philosophy-pillars {
+      gap: .6rem
    }
 }

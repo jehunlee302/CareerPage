@@ -69,9 +69,9 @@ function applySearch(data) {
     const [s, idx] = card.dataset.sk.split(':');
     const hit = !active || idx.split(',').some(i => keys.has(`${s}:${i}`));
     if (card.hidden !== !hit) { card.hidden = !hit; changed.add(card.closest('.carousel')); }
-    const sec = card.closest('section');
-    owners.add(sec);
-    if (hit && !card.dataset.filtered) { shown++; live.add(sec); }
+    const sec = card.closest('section'), panel = card.closest('[data-panel]');
+    owners.add(sec); if (panel) owners.add(panel);
+    if (hit && !card.dataset.filtered) { shown++; live.add(sec); live.add(panel); }
   });
   /* Re-page only carousels whose matches changed, so other carousels keep their page */
   changed.forEach(grid => grid?._layout?.());
@@ -79,6 +79,8 @@ function applySearch(data) {
   /* Featured cards repeat All Projects */
   document.getElementById('featured').hidden = active;
   document.getElementById('searchClear').hidden = !active;
+  /* Matches in every tab show while searching */
+  document.getElementById('awards')?.classList.toggle('searching', active);
 
   const tx = SEARCH_STATUS[LANG] || SEARCH_STATUS.en;
   clearTimeout(_searchStatusTimer);
