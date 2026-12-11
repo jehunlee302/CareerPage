@@ -37,7 +37,7 @@
 
 ## UC-5 내비게이션 · 앵커 스크롤
 
-- **S-5.1** given(페이지 상단) → action(nav `#projects` 링크 클릭) → expect(URL 해시 = `#projects`; 뷰포트가 `#projects` 섹션으로 스크롤).
+- **S-5.1** given(페이지 상단, 섹션 접힘) → action(nav `#projects` 링크 클릭) → expect(URL 해시 = `#projects`; `#projects` 접기가 펼쳐지고 뷰포트가 그 섹션으로 스크롤).
 - **S-5.2** given(스크롤 위치 > 40px) → action(스크롤) → expect(`#navbar` 에 `scrolled` 클래스 부여 — 스크롤 섀도).
 - **S-5.3** given(특정 섹션이 뷰포트 내) → action(스크롤 정지) → expect(해당 섹션의 nav 링크에 `active` 클래스 — IntersectionObserver 하이라이트).
 - **S-5.4** given(모바일 폭, 햄버거 표시) → action(`#navToggle` 클릭) → expect(`#navLinks` 에 `open` 클래스 부여 — 드롭다운 표시).

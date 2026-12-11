@@ -157,9 +157,10 @@ a:focus-visible,
 
 /* ── Layout ── */
 .container {
+   --gut: 2rem;
    max-width: 1120px;
    margin: 0 auto;
-   padding: 0 2rem
+   padding: 0 var(--gut)
 }
 
 section {
@@ -217,22 +218,6 @@ h4 {
 
 .section-subtitle.light {
    color: rgba(255, 255, 255, .5)
-}
-
-.section-head {
-   display: flex;
-   justify-content: space-between;
-   align-items: flex-end;
-   gap: 1rem;
-   margin-bottom: .5rem
-}
-
-.section-head .section-label {
-   margin-bottom: .3rem
-}
-
-.section-head .section-title {
-   margin-bottom: 0
 }
 
 /* Inline pager (in section header) */
@@ -2338,7 +2323,7 @@ footer {
 
 @media(max-width:480px) {
    .container {
-      padding: 0 1.25rem
+      --gut: 1.25rem
    }
 
    .hero-actions {
@@ -2370,12 +2355,6 @@ footer {
 
    .activities-grid {
       grid-template-columns: 1fr
-   }
-
-   .section-head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: .5rem
    }
 }
 
@@ -2618,14 +2597,40 @@ html[lang="en"] #heroResumeBtnKo {
 }
 
 .research-card > summary,
-.pillar > summary {
+.pillar > summary,
+.fold > summary {
    list-style: none;
    cursor: pointer
 }
 
 .research-card > summary::-webkit-details-marker,
-.pillar > summary::-webkit-details-marker {
+.pillar > summary::-webkit-details-marker,
+.fold > summary::-webkit-details-marker {
    display: none
+}
+
+/* Sections below the intro fold to their title */
+.fold {
+   position: relative
+}
+
+.fold > summary {
+   display: flex;
+   align-items: center
+}
+
+.fold:not([open]) > summary > h2 {
+   margin: 0
+}
+
+section:has(> .fold:not([open])) {
+   padding: .9rem 0
+}
+
+.fold > summary + .paged-nav-inline {
+   position: absolute;
+   top: 0;
+   right: var(--gut)
 }
 
 details:not([open]) > .pillar-head {

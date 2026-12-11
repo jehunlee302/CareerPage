@@ -86,7 +86,13 @@ function applySearch(data) {
   });
   /* Re-page only carousels whose matches changed, so other carousels keep their page */
   changed.forEach(grid => grid?._layout?.());
-  owners.forEach(sec => { sec.hidden = active && !live.has(sec); });
+  owners.forEach(sec => {
+    sec.hidden = active && !live.has(sec);
+    /* Matches open their fold; clearing restores it */
+    const fold = sec.querySelector(':scope > .fold'); if (!fold) return;
+    if (active) { fold.dataset.was ??= fold.open; fold.open ||= live.has(sec); }
+    else if (fold.dataset.was) { fold.open = fold.dataset.was === 'true'; delete fold.dataset.was; }
+  });
   /* Featured cards repeat All Projects */
   document.getElementById('featured').hidden = active;
   document.getElementById('searchClear').hidden = !active;
