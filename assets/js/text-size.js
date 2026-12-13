@@ -1,16 +1,20 @@
 // Text size (ux-07): the navbar and footer button groups scale the root font; the step is kept in this browser.
 {
-  const STEPS = [12, 13, 14, 15].map(n => n / 13); // body px per step / 13: scales the whole type scale
+  const STEPS = [[16, 12, 10.5], [17, 13, 11.5], [18, 14, 12], [19, 15, 13]]; // title / body / secondary px
   const DEFAULT = 1;
   const KEY = 'textStep'; // new key: old indexes meant other sizes
   let step = DEFAULT;
-  try { const v = localStorage.getItem(KEY); if (STEPS[v]) step = Number(v); } catch { /* storage blocked: default */ }
+  try { const v = localStorage.getItem(KEY); if (/^[0-3]$/.test(v)) step = Number(v); } catch { /* storage blocked: default */ }
 
-  // --ts lets the clamp(..vw..) headings in style.css scale with the step too.
+  // The root font follows the body size; --ts scales the clamp(..vw..) headings; title and secondary are pinned.
   const apply = () => {
     const root = document.documentElement;
-    root.style.fontSize = `${STEPS[step] * 100}%`;
-    root.style.setProperty('--ts', STEPS[step]);
+    const [title, body, sub] = STEPS[step];
+    const ts = body / 13;
+    root.style.fontSize = `${ts * 100}%`;
+    root.style.setProperty('--ts', ts);
+    root.style.setProperty('--fs-title', `${title / 16 / ts}rem`);
+    root.style.setProperty('--fs-sub', `${sub / 16 / ts}rem`);
     document.querySelectorAll('[data-text-step]').forEach(b => {
       const by = Number(b.dataset.textStep);
       b.disabled = by ? !STEPS[step + by] : step === DEFAULT;
