@@ -1,4 +1,3 @@
-// Checks that built JSON, index.html meta and YAML flags agree with the counts computed from data/career/*.yaml.
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -22,8 +21,7 @@ for (const [lang, built] of Object.entries({ en, ko })) {
   assert(!/\{\w+\}/.test(built.basic.summary), `Unfilled placeholder in ${lang} summary`);
 }
 
-/* search.js pairs the two languages by position: same list sections, lengths and per-entry ids
-   (id = the first language-neutral field an entry has) */
+// search.js pairs en/ko by position
 const entryId = x => x?.index ?? x?.period ?? x?.date ?? x?.applicationNumber ?? x?.column;
 for (const s of new Set([...Object.keys(en), ...Object.keys(ko)])) {
   if (Array.isArray(en[s]) || Array.isArray(ko[s])) {

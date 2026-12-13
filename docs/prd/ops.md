@@ -72,14 +72,13 @@
 2. 코드·스크립트에 저장소 밖 절대 경로(`C:\…`, `/Users/…`, `/home/…`)를 적지 않는다. 저장소 안 위치는 그 파일 기준 상대 경로로 쓴다.
 3. 비밀 값(키·토큰·비밀번호)은 코드·문서·커밋에 없다. 비밀이 생기면 git이 무시하는 env 파일에서만 읽고, 이름만 적은 `.env.example`을 같이 둔다.
 4. `.gitignore`는 `.env`와 `.env.*`를 무시하고 `.env.example`만 예외로 둔다.
-5. 주석은 전역 규칙을 따른다: 파일마다 목적 한 줄, 이름이 말해 주지 않는 함수만 한 줄, 묶음을 가르는 구역 머리말. 코드를 다시 말하는 주석·코드에 있는 값·이력·주석 처리한 코드는 두지 않는다. 코드와 주석은 영어.
+5. 주석은 전역 규칙을 따른다: 파일·함수 머리 주석은 거의 없음(이름이 말한다), 중간 주석은 이유가 안 보이는 곳에만 5단어쯤, 묶음을 가르는 구역 머리말은 유지. 코드를 다시 말하는 주석·코드에 있는 값·이력·주석 처리한 코드는 두지 않는다. 코드와 주석은 영어.
 6. 함수 하나는 한 가지 일을 하고 입력은 4개까지다(넘으면 객체 하나로 묶는다).
 7. 사람이 읽는 문서(`docs/`, `README.md`)는 되어야 할 모습과 이유만 적는다. 날짜·이력은 git과 `docs/_old/`에만.
 
 ### 차이
 - 1: LinkedIn·Scholar 주소가 `index.html`, `assets/js/main.js`, `scripts/yaml-to-latex.js` 세 곳에, 사이트 주소가 `index.html`, `scripts/yaml-to-latex.js`, `workers/analytics-collector/src/index.js`에 따로 있다.
-- 4: `.gitignore`가 `.env`만 무시한다.
-- 5: `scripts/*.js`, `assets/js/analytics.js`, `workers/analytics-collector/src/index.js`, `wrangler.toml`의 머리 주석이 여러 줄이고 사용법·동작을 되풀이한다. 일부 주석이 한국어다.
+- 5: `assets/js/analytics.js`, `workers/analytics-collector/src/index.js`, `wrangler.toml`의 머리 주석이 여러 줄이고 한국어다 ([ops-01](#ops-01) 결정 뒤 정리).
 - 6: `assets/js/main.js`의 `createCarousel`이 입력 5개다.
 - 7: `docs/prd/ops.md`·`data.md`·`ux.md`에 날짜와 진행 이력이 있다.
 
@@ -88,5 +87,5 @@
 - `git grep -nE "[A-Za-z]:\\\\|/Users/|/home/" -- scripts assets workers index.html` · 0줄.
 - `git check-ignore .env .env.local` 두 줄 출력, `git check-ignore .env.example` 출력 없음.
 - `npm test` · 통과.
-- 수동: 바뀐 파일마다 머리 주석 한 줄, 한국어 주석 없음.
+- 수동: 바뀐 파일에 이름을 되풀이하는 머리 주석 없음, 한국어 주석 없음.
 - 반영: 차이

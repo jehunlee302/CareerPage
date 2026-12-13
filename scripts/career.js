@@ -18,21 +18,19 @@ function load(filename) {
   return yaml.load(fs.readFileSync(fp, 'utf8'));
 }
 
-// Every <prefix>*.yaml array joined, highest sortKey first.
-function loadMerged(prefix, sortKey = 'index') {
-  const all = fs.readdirSync(CAREER)
+function loadMerged(prefix) {
+  return fs.readdirSync(CAREER)
     .filter(f => f.startsWith(prefix) && f.endsWith('.yaml')).sort()
-    .flatMap(f => { const d = load(f); return Array.isArray(d) ? d : []; });
-  return all.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
+    .flatMap(f => { const d = load(f); return Array.isArray(d) ? d : []; })
+    .sort((a, b) => (b.index || 0) - (a.index || 0)); // newest first
 }
 
-// Replaces every { en, ko } field with its lang value (en fallback), recursively.
 function extractLang(v, lang) {
   if (v === null || v === undefined) return '';
   if (typeof v !== 'object') return v;
   if (Array.isArray(v)) return v.map(x => extractLang(x, lang));
-  if ('en' in v || 'ko' in v) return v[lang] || v.en || '';
+  if ('en' in v || 'ko' in v) return v[lang] || v.en || ''; // en fallback
   return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, extractLang(x, lang)]));
 }
 
-module.exports = { ROOT, CAREER, parseArgs, load, loadMerged, extractLang };
+module.exports = { ROOT, parseArgs, load, loadMerged, extractLang };

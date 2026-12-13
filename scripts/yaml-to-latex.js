@@ -1,5 +1,3 @@
-// Builds latex/resume.tex and latex/sections/*.tex from data/career/*.yaml (--lang en|ko; --brief omits the Career Narrative).
-
 const fs   = require('fs');
 const path = require('path');
 const { ROOT, parseArgs, load, loadMerged, extractLang: pick } = require('./career');
@@ -49,7 +47,6 @@ function locPeriod(p) { return (LANG === 'ko' && typeof p === 'string') ? p.repl
 
 const extractLang = v => String(pick(v, LANG));
 
-/** Escape special LaTeX characters in plain text */
 function tex(s) {
   if (!s) return '';
   return String(s)
@@ -67,15 +64,14 @@ function tex(s) {
 
 function writeFile(fp, content) {
   fs.writeFileSync(fp, content, 'utf8');
-  const rel = path.relative(ROOT, fp);
-  console.log(`  ✓ ${rel}`);
+  console.log(`  ✓ ${path.relative(ROOT, fp)}`);
 }
 
 function sectionHeader(key) {
   return `%-------------------------------------------------------------------------------
 %\tSECTION TITLE
 %-------------------------------------------------------------------------------
-\\cvsection{${TITLES[LANG][key] || TITLES.en[key]}}
+\\cvsection{${TITLES[LANG][key]}}
 
 %-------------------------------------------------------------------------------
 %\tCONTENT
@@ -92,7 +88,7 @@ ${body}
 `;
 }
 
-// "% YYYY ---" comment line whenever the year changes
+// divider when the year changes
 function yearMarker() {
   let cur = null;
   return y => (y === cur ? '' : `% ${(cur = y)} ---------------------------------------------------------\n`);
@@ -154,8 +150,7 @@ function nameFields(nameEn, nameKo) {
   return { nameCmd: `\\name{${first}}{\\enskip ${last}}`, footerName: nameEn, footerLabel: 'Resume' };
 }
 
-// Optional: compensation line (current/desired). Comment out fields in basic.yaml to hide.
-// current can be a plain string OR {base, bonus, total?} for split format.
+// current: string or { base, bonus, total }
 function compensationLine(comp) {
   let compensationCmd = '';
   if (comp) {
@@ -196,7 +191,7 @@ function compensationLine(comp) {
 
 function generateSummary(philosophy) {
   if (!philosophy) return '';
-  const body = extractLang(philosophy.body) || '';
+  const body = extractLang(philosophy.body);
   if (!body) return `${sectionHeader('summary')}\n\\begin{cvparagraph}\n\\summarystyle{(No content)}\n\\end{cvparagraph}\n`;
 
   const paragraphs = body.split(/\n\n+/).filter(p => p.trim());
@@ -278,7 +273,7 @@ function generateProjects(projects) {
     const partners = p.partners || [];
     const affiliated = p.affiliated_institution || '';
 
-    // Build institution line (avoid repeating same name)
+    // client shown unless it repeats affiliated
     const instParts = [];
     if (affiliated) instParts.push(tex(affiliated));
     const withParts = [];
@@ -332,7 +327,6 @@ function generateHonors(honors) {
     const org = tex(extractLang(h.organization));
     const date = h.date || '';
     const remarks = h.remarks ? tex(String(h.remarks)) : '';
-    // Prize money inline next to title in light blue; description on new line below
     const titleLine = remarks
       ? `${title}~~{\\normalfont\\small\\color{prizeblue}${remarks}}`
       : title;
@@ -358,7 +352,6 @@ function generatePatents(patents) {
     const num = tex(p.application_number || '');
     const applicant = tex(p.applicant || '');
     const date = p.application_date || '';
-    // desc + applicant on the middle column; authority + No. on right column
     const people = [applicant ? `${tex(applicantLabel)}: ${applicant}` : '', p.inventors ? tex(inventorsText(p.inventors)) : ''].filter(Boolean).join(' · ');
     const descLine = [desc, people ? `{\\footnotesize\\itshape ${people}}` : ''].filter(Boolean).join(' \\\\[0.2mm] ');
     const status = p.status === 'granted' ? tex(grantedLabel) : '';
@@ -394,7 +387,7 @@ function generateSkills(skills) {
   if (!skills) return '';
   const entries = Object.entries(skills).map(([key, val]) => {
     const label = typeof val.label === 'object' ? (val.label[LANG] || val.label.en || key) : key;
-    const items = (val.items || []).map(i => tex(i)).join(', ');
+    const items = (val.items || []).map(tex).join(', ');
     return `  \\cvskill\n    {${tex(label)}}\n    {${items}}`;
   }).join('\n\n');
 
@@ -402,29 +395,12 @@ function generateSkills(skills) {
 }
 
 /* ─── Narrative (Career Narrative — Project Deep Dives, full version only) ─── */
-function nvParseStart(period) {
-  const m = String(period || '').match(/(\d{4})\.(\d{1,2})/);
-  return m ? new Date(parseInt(m[1]), parseInt(m[2]) - 1, 1) : null;
-}
-function nvParseEnd(period) {
-  const all = String(period || '').match(/(\d{4})\.(\d{1,2})/g);
-  if (!all || all.length === 0) return null;
-  const last = all[all.length - 1].split('.');
-  return new Date(parseInt(last[0]), parseInt(last[1]) - 1, 1);
-}
-function nvHasOpenEnd(period) {
-  const s = String(period || '');
-  const matches = s.match(/(\d{4})\.(\d{1,2})/g) || [];
-  if (matches.length === 1 && /[-~]\s*$/.test(s)) return true;
-  if (/Present|현재/i.test(s)) return true;
-  return false;
-}
-function nvFmtYM(d) {
-  if (!d) return '';
-  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
-}
-// Per organization (English name): [start, end] of all work.yaml stints and of alt_service.
-// String min/max works on 'YYYY.MM' and 'Present' sorts after any year.
+const nvDates = period => [...String(period || '').matchAll(/(\d{4})\.(\d{1,2})/g)].map(m => new Date(+m[1], m[2] - 1, 1));
+const nvParseStart = period => nvDates(period)[0] || null;
+const nvParseEnd = period => nvDates(period).at(-1) || null;
+const nvHasOpenEnd = period => (nvDates(period).length === 1 && /[-~]\s*$/.test(String(period))) || /Present|현재/i.test(String(period || ''));
+const nvFmtYM = d => (d ? `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}` : '');
+// string compare: 'Present' sorts after 'YYYY.MM'
 function instSpans(work) {
   const widen = (a, p) => { const [s, e] = p.split(' - '); return a ? [s < a[0] ? s : a[0], e > a[1] ? e : a[1]] : [s, e]; };
   const spans = {};
@@ -459,7 +435,6 @@ ${sections}
 `;
 }
 
-// Projects grouped by affiliated institution, newest group and project first.
 function groupByInst(projects) {
   const byInst = new Map();
   for (const p of projects) {
@@ -479,7 +454,7 @@ function groupByInst(projects) {
   return groups.sort((a, b) => (b.start?.getTime() || 0) - (a.start?.getTime() || 0));
 }
 
-// work.yaml span first; an organization not in work.yaml uses its projects' range.
+// work.yaml span, else project range
 function instHeader(g, span) {
   const PRESENT = LANG === 'ko' ? '현재' : 'present';
   let periodStr;
@@ -500,12 +475,12 @@ function instHeader(g, span) {
 
 function narrativeCard(p) {
   const d = p.details || {};
-  const L = NV_LABELS[LANG] || NV_LABELS.en;
+  const L = NV_LABELS[LANG];
   const title = tex(extractLang(p.title));
   const period = locPeriod(p.period || '');
   const duration = p.duration || '';
   const client = tex(extractLang(p.client));
-  const partners = (p.partners || []).map(s => tex(s)).join(' · ');
+  const partners = (p.partners || []).map(tex).join(' · ');
   const pmTag = [p.is_pm && 'PM', p.is_pl && 'PL'].filter(Boolean)
     .map(r => `~{\\footnotesize\\textbf{\\color{awesome}\\faStar~${r}}}`).join('');
 
@@ -522,7 +497,7 @@ function narrativeCard(p) {
   if (d.purpose)      fmt(L.objective,  `{\\small ${tex(extractLang(d.purpose))}}`);
   if (d.role)         fmt(L.role,       `{\\small ${tex(extractLang(d.role))}}`);
   if (d.tasks && d.tasks.length) {
-    const tasksLine = d.tasks.map(t => `\\textendash{}~${tex(typeof t === 'object' ? (t[LANG] || t.en || '') : t)}`).join(' \\\\\n~~~~');
+    const tasksLine = d.tasks.map(t => `\\textendash{}~${tex(extractLang(t))}`).join(' \\\\\n~~~~');
     fieldLines.push(`\\textbf{\\small\\color{awesome}${tex(L.activities)}}\\\\\n~~~~{\\small ${tasksLine}}`);
   }
   if (d.achievements) fmt(L.outcomes,   `{\\small ${tex(extractLang(d.achievements))}}`);
@@ -541,30 +516,26 @@ ${fieldLines.join('\\par\\vspace{0.8mm}\n')}
 function main() {
   console.log(`\n📄 Generating LaTeX resume (lang=${LANG}${BRIEF ? ', brief' : ''}) from data/career/*.yaml\n`);
 
-  if (!fs.existsSync(SECTIONS)) fs.mkdirSync(SECTIONS, { recursive: true });
+  fs.mkdirSync(SECTIONS, { recursive: true });
 
-  const basic      = load('basic.yaml');
-  const philosophy  = load('philosophy.yaml');
-  const education  = load('education.yaml');
-  const work       = load('work.yaml');
-  const projects   = loadMerged('projects-', 'index');
-  const pubs       = loadMerged('publications-', 'index');
-  const skills     = load('skills.yaml');
-  const honors     = load('honors.yaml');
-  const patents    = load('patents.yaml');
-  const activities = load('activities.yaml');
+  const projects = loadMerged('projects-');
+  const work     = load('work.yaml');
+  const basic    = load('basic.yaml');
+  const sections = {
+    summary:     generateSummary(load('philosophy.yaml')),
+    education:   generateEducation(load('education.yaml')),
+    experience:  generateExperience(work),
+    projects:    generateProjects(projects),
+    publication: generatePublications(loadMerged('publications-')),
+    honors:      generateHonors(load('honors.yaml')),
+    patents:     generatePatents(load('patents.yaml')),
+    leadership:  generateLeadership(load('activities.yaml')),
+    skills:      generateSkills(load('skills.yaml')),
+    ...(BRIEF ? {} : { narrative: generateNarrative(projects, work) }),
+  };
 
   writeFile(path.join(RESUME_DIR, 'resume.tex'), generateMain(basic));
-  writeFile(path.join(SECTIONS, 'summary.tex'), generateSummary(philosophy));
-  writeFile(path.join(SECTIONS, 'education.tex'), generateEducation(education));
-  writeFile(path.join(SECTIONS, 'experience.tex'), generateExperience(work));
-  writeFile(path.join(SECTIONS, 'projects.tex'), generateProjects(projects));
-  writeFile(path.join(SECTIONS, 'publication.tex'), generatePublications(pubs));
-  writeFile(path.join(SECTIONS, 'honors.tex'), generateHonors(honors));
-  writeFile(path.join(SECTIONS, 'patents.tex'), generatePatents(patents));
-  writeFile(path.join(SECTIONS, 'leadership.tex'), generateLeadership(activities));
-  writeFile(path.join(SECTIONS, 'skills.tex'), generateSkills(skills));
-  if (!BRIEF) writeFile(path.join(SECTIONS, 'narrative.tex'), generateNarrative(projects, work));
+  for (const [name, body] of Object.entries(sections)) writeFile(path.join(SECTIONS, `${name}.tex`), body);
 
   console.log(`\n✅ LaTeX files generated (lang=${LANG}${BRIEF ? ', brief' : ''})`);
   console.log(`   Next: cd latex && xelatex resume.tex && xelatex resume.tex\n`);
