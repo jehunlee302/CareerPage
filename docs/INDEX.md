@@ -20,6 +20,7 @@ CareerPage 프로젝트의 파일 지도. 먼저 [CLAUDE.md](../CLAUDE.md)와 [P
 
 | 파일 | 내용 | 대상 |
 |------|------|------|
+| [prd/structure.md](prd/structure.md) | 폴더 지도 · 구조 그림 · 결과물 · 데이터 · 읽을 때: 파일이 어디서 만들어지고 누가 읽는지 볼 때 | 전체 |
 | [common/code-structure.md](common/code-structure.md) | 코드 구조 | 전체 |
 | [pipeline.md](pipeline.md) | 데이터 파이프라인: YAML → JSON → Web, 스크립트·변환 규칙, 갱신 규칙 | Engine, Deploy |
 
