@@ -21,13 +21,13 @@ CareerPage 프로젝트의 파일 지도. 먼저 [CLAUDE.md](../CLAUDE.md)와 [P
 | 파일 | 내용 | 대상 |
 |------|------|------|
 | [common/code-structure.md](common/code-structure.md) | 코드 구조 | 전체 |
-| [pipeline.md](pipeline.md) | 데이터 파이프라인: YAML → JSON → Web, 갱신 규칙 | Engine, Deploy |
+| [pipeline.md](pipeline.md) | 데이터 파이프라인: YAML → JSON → Web, 스크립트·변환 규칙, 갱신 규칙 | Engine, Deploy |
 
 ## 규칙
 
 | 파일 | 내용 | 대상 |
 |------|------|------|
-| [contributing.md](contributing.md) | 정적 사이트 파일 지도, 소스 파일 규칙, YAML 분할 (문서 규칙은 전역 doc.md 상속) | 전체 |
+| [contributing.md](contributing.md) | 폴더·파일 이름, 문서·코드 규칙, YAML 분할, Git (문서 규칙은 전역 doc.md 상속) | 전체 |
 | [common/coding.md](common/coding.md) | Vanilla JS/HTML/CSS 세부: esc(), 외부 JS 금지, 성능 (일반 규칙은 전역 code.md 상속) | Frontend |
 
 ## UI·디자인
@@ -39,12 +39,11 @@ CareerPage 프로젝트의 파일 지도. 먼저 [CLAUDE.md](../CLAUDE.md)와 [P
 | [ui/sections.md](ui/sections.md) | 섹션 배치 지도, 밝음/어두움 교차 | UI |
 | [ui/screen-contracts.md](ui/screen-contracts.md) | 화면 계약 | UI |
 
-## 데이터 (스키마·파이프라인)
+## 데이터 (스키마)
 
 | 파일 | 내용 | 대상 |
 |------|------|------|
 | [data/schema.md](data/schema.md) | YAML 스키마 + JSON 계약 | Engine, Frontend |
-| [data/converter.md](data/converter.md) | yaml-to-json.js 구조, 이중 언어 추출 | Engine |
 
 ## 품질·분석
 
@@ -66,27 +65,6 @@ CareerPage 프로젝트의 파일 지도. 먼저 [CLAUDE.md](../CLAUDE.md)와 [P
 - [_old/backlog.md](_old/backlog.md) — 예전 백로그 (→ PRD.md 행)
 - [_old/backlog/](_old/backlog/audit-2026-10.md) — 2026-10-04 감사·병합 보고서 (→ prd/ops.md#ops-03)
 - [_old/dev-history/](_old/dev-history/summary-2026-04.md) — 변경 기록과 분석 노트 (월별 `summary-YYYY-MM.md` + 날짜별 상세). 목록은 손으로 적지 않고 폴더가 곧 색인.
-
-## 문서 계층
-
-```
-CLAUDE.md (진입점: 규칙 + PRD/INDEX 링크)
-  └── docs/PRD.md (목표 + 진행 중 + 묶음 표)
-        └── prd/{site,data,ux,ops}.md (묶음 상세) · prd/{product,tech}.md (제품 · 기술 사실)
-  └── docs/INDEX.md (이 파일: 전체 문서 지도)
-        ├── contributing.md (정적 사이트 파일 지도 + 소스/YAML 규칙)
-        ├── pipeline.md (데이터 흐름 + 갱신 규칙)
-        ├── common/coding.md (코드 작성법)
-        ├── ui/
-        │     ├── design-system.md (시각 규칙: 색, 간격, 폰트)
-        │     ├── components.md (컴포넌트 패턴 + CSS)
-        │     └── sections.md (섹션 순서 + 배경)
-        ├── data/
-        │     ├── schema.md (YAML 스키마 + JSON 계약)
-        │     └── converter.md (파이프라인 스크립트 내부)
-        ├── deploy.md (배포 절차 + DNS)
-        └── _old/ (보관: prod, backlog, dev-history)
-```
 
 ## Glossary
 - PRD — 요구사항 문서. [PRD.md](PRD.md) 표 한 행 = 묶음 하나, 상세는 `prd/<area>.md#<id>`
