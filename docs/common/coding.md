@@ -1,138 +1,62 @@
-# Coding Rules
+# 코드 작성 규칙
 
-## Architecture
+파일 지도: [code-structure.md](code-structure.md). 구조 규칙: [contributing.md](../contributing.md).
 
-- **Single-page app** — one `index.html`, all content rendered by `assets/js/main.js`
-- **No build step** — vanilla HTML/CSS/JS; no bundler, no framework
-- **Data-driven** — all content from `data/portfolio.json`; HTML shell has no hardcoded content
-- **Static hosting** — deploys to GitHub Pages with no server-side logic
+## 구조
 
-## File Structure
-
-See `CLAUDE.md` for full file map. Key files for frontend development:
-
-- `index.html` — Shell (no inline content)
-- `assets/css/style.css` — All styles (single file)
-- `assets/js/main.js` — Data load, rendering and page logic
-- `assets/js/search.js` — 이력 검색 (빌드된 JSON을 읽음)
-- `assets/js/text-size.js` — 글자 크기 버튼 (단계 표 한 곳)
-- `data/portfolio.json` — Generated from YAML (do not edit directly)
+| 항목 | 규칙 |
+|---|---|
+| 한 페이지 | `index.html` 하나, 내용은 `assets/js/main.js`가 그림 |
+| 빌드 없음 | 순수 HTML · CSS · JS. 번들러 · 프레임워크 없음 |
+| 데이터 기반 | 내용은 모두 `data/portfolio.json`. HTML 껍데기에 내용을 적지 않음 |
+| 정적 호스팅 | GitHub Pages, 서버 로직 없음 |
+| 의존성 | 허용: 웹 글꼴(Pretendard CDN). 금지: jQuery · 외부 JS 라이브러리 · CSS 프레임워크 · Google Analytics 등 외부 스크립트. Node(개발용)는 `js-yaml`만 |
 
 ## JavaScript
 
-### Conventions
-- `const` by default; `let` only when reassignment is required
-- Variable names: `camelCase`; constants: `UPPER_SNAKE_CASE`
-- Functions under 40 lines; extract helpers if longer
-- No commented-out code in production
-- Each render function is pure: receives data, writes HTML
+| 항목 | 규칙 |
+|---|---|
+| 선언 | `const` 기본, 다시 대입할 때만 `let` |
+| 이름 | 변수 `camelCase`, 상수 `UPPER_SNAKE_CASE` |
+| 함수 | 40줄 이하. 렌더 함수는 데이터를 받아 HTML만 씀 |
+| 주석 처리한 코드 | 두지 않음 |
+| 문자열 (필수) | 사용자 문자열은 모두 `esc()`, 링크는 `safeUrl()` |
+| DOM | `innerHTML`은 `esc()`를 거친 값만. `eval()` 금지. 쓰기 전에 요소 확인(`if (!el) return;`), 데이터가 없으면 건너뜀 |
+| 렌더 | HTML 문자열을 만든 뒤 `innerHTML` 한 번 대입. DOM 읽기를 모아서 한 뒤 쓰기 |
+| 이벤트 | 부모에 위임(`onclick`은 그리드에). 스크롤 리스너는 `{ passive: true }` |
+| 애니메이션 | `IntersectionObserver` + CSS `transform` · `opacity` 전환. 스크롤 이벤트(내비바 제외) · `requestAnimationFrame` 반복 금지 |
+| 페이지 넘김 | 숨긴 항목은 `display: none` |
 
-### Sanitization (mandatory)
-All user-sourced strings must pass through `esc()`:
-```js
-function esc(str) {
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-```
+## HTML · 접근성 · SEO
 
-### DOM
-- Use `innerHTML` only with `esc()` sanitizer
-- Never use `eval()` or `innerHTML` with raw external data
-- Check element existence before writing: `if (!el) return;`
-- Gracefully skip missing data: `if (!data.section) return;`
+| 항목 | 규칙 |
+|---|---|
+| 태그 | 의미 있는 HTML5: `<header>` `<main>` `<section>` `<footer>` `<nav>` |
+| 섹션 | `<section>`마다 내비 앵커와 같은 고유 `id` |
+| 외부 링크 | `rel="noopener noreferrer"` + `target="_blank"` |
+| 아이콘 버튼 | `aria-label` 필수 |
+| 대비 | 4.5:1 이상 (WCAG AA). 색만으로 상태를 나타내지 않음 |
+| 키보드 | 모든 조작 요소에 초점, 초점 테두리 2px `var(--blue)` |
+| `<title>` | `Jehun Lee \| [Theme]` |
+| 메타 설명 | 160자 이하. Open Graph 태그는 `<head>`에 |
+| `<h1>` | 페이지에 1개 |
 
-### Performance
-- `IntersectionObserver` for animations (not scroll events)
-- Scroll listeners: `{ passive: true }`
-- Batch DOM reads before writes
-- Use event delegation (`onclick` on parent) instead of per-element listeners
+## 성능
 
-## HTML
+| 에셋 | 상한 |
+|---|---|
+| `style.css` | 40 KB |
+| `main.js` | 45 KB |
+| `portfolio.json` | 60 KB |
+| 이미지 합계 | 500 KB (`jehun.jpg` 200 KB 이하 권장) |
+| 페이지 전체 | 700 KB 미만 |
 
-- Semantic HTML5: `<header>`, `<main>`, `<section>`, `<footer>`, `<nav>`
-- Every `<section>` has a unique `id` matching nav anchor
-- External links: `rel="noopener noreferrer"` + `target="_blank"`
-- Icon-only buttons: `aria-label` required
-
-## Accessibility
-
-- Contrast: 4.5:1 minimum (WCAG AA)
-- All interactive elements keyboard-focusable
-- Focus ring: 2px `var(--blue)` outline
-- Color not sole state indicator
-
-## SEO
-
-- `<title>`: `Jehun Lee | [Theme]`
-- `<meta description>`: max 160 chars
-- Open Graph tags in `<head>`
-- One `<h1>` per page
-
-## Dependencies
-
-- **Allowed**: Google Fonts (Pretendard CDN)
-- **Forbidden**: jQuery, external JS libraries, CSS frameworks
-- **Node.js** (dev only): `js-yaml` for YAML parsing in build scripts
-
----
-
-## Performance Optimization
-
-This site is static HTML/CSS/JS on GitHub Pages CDN.
-These rules ensure fast loading even under traffic spikes.
-
-### Asset Budget
-
-| Asset | Max Size | Current |
-|-------|----------|---------|
-| `style.css` | 40 KB | ~33 KB |
-| `main.js` | 45 KB | ~37 KB |
-| `portfolio.json` | 60 KB | ~52 KB |
-| Images (total) | 500 KB | ~350 KB |
-| **Total page weight** | **< 700 KB** | ~470 KB |
-
-### Loading Rules
-
-1. **CSS in `<head>`** — `style.css` loaded synchronously (render-blocking is OK for single file)
-2. **JS at end of `<body>`** — `main.js` loads after HTML parsed
-3. **Font: preload** — Pretendard loaded via `<link rel="stylesheet">` with CDN (jsdelivr)
-4. **Images: lazy load** — Background image via CSS `url()`, profile photo loads with page
-5. **No external JS** — Zero third-party scripts (no analytics, no tracking, no chat widgets)
-6. **JSON fetch** — Single `fetch()` call on DOMContentLoaded; browser caches after first load
-
-### Rendering Rules
-
-1. **No layout thrashing** — Each render function builds HTML string, then assigns `innerHTML` once
-2. **IntersectionObserver only** — No `scroll` event listeners for animations (except navbar with `{ passive: true }`)
-3. **Event delegation** — `onclick` on grid containers, not individual cards
-4. **Minimal reflows** — Use `transform` and `opacity` for animations (GPU-composited)
-5. **`display: none`** for pagination — Hidden items removed from layout, not just invisible
-
-### Caching Strategy
-
-GitHub Pages serves with:
-- Strong CDN caching (Fastly)
-- `Cache-Control` for static assets
-- HTTPS enforced
-
-To bust cache after deploy, users may need hard-refresh (`Ctrl+Shift+R`).
-Consider adding version query strings to CSS/JS if cache issues arise:
-```html
-<link rel="stylesheet" href="assets/css/style.css?v=4.0">
-```
-
-### Image Optimization
-
-- `background.jpg`: JPEG, compressed, served via CSS background
-- `jehun.jpg`: JPEG, profile photo, max 200KB recommended
-- Fallback: `photo-fallback` div with initials if image fails
-- No SVG sprites — inline SVG for icons (small footprint)
-
-### What NOT to Do
-
-- Do not add Google Analytics or third-party scripts
-- Do not lazy-load the single CSS file
-- Do not split JS into multiple files (single file is faster for this scale)
-- Do not use `requestAnimationFrame` loops for animations (CSS transitions are sufficient)
-- Do not load fonts via `@import` in CSS (use `<link>` in HTML head)
+| 항목 | 규칙 |
+|---|---|
+| CSS | `<head>`에서 동기 로드. 늦게 불러오지 않음 |
+| JS | `<body>` 끝에서 로드 |
+| 글꼴 | HTML `<link>`로. CSS `@import` 금지 |
+| 이미지 | JPEG. 배경은 CSS `url()`. 사진이 실패하면 이니셜(`photo-fallback`) |
+| 아이콘 | 인라인 SVG. 스프라이트 없음 |
+| JSON | `DOMContentLoaded`에 `fetch()` 한 번 |
+| 캐시 | CSS · JS 주소의 `?v=` 값을 바꿔 새로 받게 함 |

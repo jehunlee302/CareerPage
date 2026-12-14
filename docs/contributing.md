@@ -1,220 +1,80 @@
-# Contributing Guide
+# 기여 규칙
 
-프로젝트에 코드/문서를 추가하거나 수정할 때 지켜야 할 구조 및 일관성 규칙.
-신규 개발자는 이 문서를 반드시 읽고 시작할 것.
+코드·문서를 더하거나 고칠 때의 구조 규칙. 파일 지도: [common/code-structure.md](common/code-structure.md). 문서 지도: [INDEX.md](INDEX.md).
 
----
+## 폴더
 
-## 1. 폴더 구조 규칙
+| 규칙 | 내용 |
+|---|---|
+| 폴더는 파일 2개부터 | 파일 1개는 `docs/` 바로 아래 (`docs/deploy.md`). 같은 주제 2개 이상이면 폴더, 5개 이상이면 하위 폴더 검토 |
+| 깊이 3단계까지 | `docs/ui/design-system.md`가 최대 |
+| 이름 | 영문 소문자 `kebab-case`, 약어 금지, 담긴 내용을 말하는 이름 (`ui/`, `data/`) |
 
-### 현재 구조
+## 파일 이름
 
-```
-CareerPage/
-├── assets/          # 웹 정적 자산 (css, js, img)
-├── data/            # 데이터 소스 + 생성물
-│   └── career/      # YAML 원본 (single source of truth)
-├── docs/            # 모든 문서
-│   ├── ui/          # 디자인 시스템, 컴포넌트, 섹션
-│   ├── data/        # 데이터 스키마, 컨버터 문서
-│   └── history/     # 개발 이력 (changelog)
-├── latex/           # Resume PDF 빌드 (cls, fonts, sections)
-├── scripts/         # 빌드/변환 스크립트
-└── root files       # index.html, CLAUDE.md, etc.
-```
-
-### 폴더 생성 규칙
-
-| 규칙 | 설명 |
-|------|------|
-| **2파일 이상일 때만 폴더 생성** | 파일 1개를 위한 폴더는 만들지 않는다. `docs/deploy.md`처럼 플랫하게 유지 |
-| **최대 깊이 3단계** | `docs/ui/design-system.md`가 최대. 그 이상 중첩하지 않는다 |
-| **폴더 이름은 영문 소문자** | `kebab-case` 사용. 예: `design-system`, `my-feature` |
-| **약어 금지** | `dev_his` → `history`, `eng` → `engine` 등. 누구나 읽고 바로 이해할 수 있는 이름 |
-| **역할 기반 이름** | 폴더 이름은 "무엇이 들어있는가"를 설명. `ui/`(UI 관련), `data/`(데이터 관련) |
-
-### 새 폴더가 필요한 경우 판단 기준
-
-```
-파일 1개 → docs/ 루트에 플랫하게 배치
-파일 2개 이상 + 같은 주제 → 폴더 생성
-파일 5개 이상 → 하위 폴더 고려 (단, 3단계 초과 금지)
-```
-
----
-
-## 2. 파일 명명 규칙
-
-### 일반 규칙
-
-| 대상 | 규칙 | 예시 |
-|------|------|------|
-| MD 문서 | `kebab-case.md` | `design-system.md`, `coding.md` |
-| YAML 데이터 | `{section}.yaml` 또는 `{section}-{year}.yaml` | `projects-2024-2025.yaml` |
-| JS/CSS | `camelCase` 또는 `kebab-case` (기존 패턴 따름) | `main.js`, `style.css` |
-| 스크립트 | `kebab-case.js` 또는 `kebab-case.bat` | `yaml-to-json.js` |
+| 대상 | 규칙 | 예 |
+|---|---|---|
+| MD 문서 | `kebab-case.md` | `design-system.md` |
+| YAML 데이터 | `{section}.yaml` · `{section}-{시작 연도}-{끝 연도}.yaml` | `projects-2024-2025.yaml` |
+| JS · CSS | `camelCase` 또는 `kebab-case` (기존 패턴) | `main.js`, `style.css` |
+| 스크립트 | `kebab-case.js` | `yaml-to-json.js` |
 | 이미지 | `kebab-case.{ext}` | `background.jpg` |
-| Generated 파일 | 원본 이름 기반 | `portfolio.json`, `portfolio.ko.json` |
+| 생성 파일 | 원본 이름 기반 | `portfolio.json`, `portfolio.ko.json` |
 
-### 금지 사항
+금지: 한글 파일명 · 공백 · 밑줄(YAML 키 `is_pm`은 예외) · 대문자 시작(`CLAUDE.md`, `CNAME`, `INDEX.md`, `PRD.md` 같은 관례 예외).
 
-- 파일명에 한글 사용 금지 (Git/GitHub 호환성)
-- 공백 대신 하이픈(`-`) 사용
-- 언더스코어(`_`) 대신 하이픈(`-`) 사용 (YAML key는 예외: `is_pm`)
-- 대문자 시작 금지 (CLAUDE.md, CNAME 등 관례적 예외 제외)
+## 문서
 
----
+| 규칙 | 내용 |
+|---|---|
+| 한 정보 한 곳 | 같은 내용을 두 곳에 쓰지 않음. 다른 곳은 링크만 |
+| 한 문서 한 주제 | 다른 주제는 링크 |
+| 새 문서 | [INDEX.md](INDEX.md)에 행 추가, 기존 문서와 겹치는지 확인 |
+| 형식 | H1은 파일당 1개, H2 큰 주제, H3 세부, H4 이상은 피함. 비교·대응은 표. 코드 블록에 언어 표시 |
 
-## 3. 문서 작성 규칙
+| 정보 | 정본 |
+|---|---|
+| 파일 지도 | [common/code-structure.md](common/code-structure.md) |
+| 파이프라인 흐름 · 명령 | [pipeline.md](pipeline.md) |
+| 디자인 토큰 (색 · 글꼴 · 간격) | [ui/design-system.md](ui/design-system.md) |
+| YAML 스키마 | [data/schema.md](data/schema.md) |
+| 배포 | [deploy.md](deploy.md) |
 
-### 단일 소스 원칙 (Single Source of Truth)
+## 코드
 
-**같은 정보를 2곳에 쓰지 않는다.** 중복 시 반드시 하나를 참조(`See [file.md]`)로 대체.
+| 원칙 | 내용 |
+|---|---|
+| 파일 수 최소 | CSS는 `style.css` 1개. 화면 JS는 `assets/js/` 파일 목록([common/code-structure.md](common/code-structure.md))에서 늘리지 않음 |
+| 생성 파일 직접 수정 금지 | `portfolio.json` · `portfolio.ko.json` · `latex/sections/*.tex` |
+| YAML이 유일한 원본 | 사이트에 보이는 경력 데이터는 모두 `data/career/*.yaml`에서 시작 |
+| 코드와 문서는 같은 PR | 아래 표의 문서를 함께 고침 |
 
-| 정보 | 정의 위치 | 다른 곳에서는 |
-|------|-----------|---------------|
-| 파일 맵 | `CLAUDE.md` | 참조만 ("See CLAUDE.md") |
-| 파이프라인 다이어그램 | `pipeline.md` | 한 줄 요약 + 링크 |
-| 디자인 토큰 (색상/폰트/간격) | `ui/design-system.md` | 참조만 |
-| YAML 스키마 | `data/schema.md` | 참조만 |
-| 배포 명령어 | `deploy.md` | 참조만 |
+| 코드 변경 | 함께 고칠 문서 |
+|---|---|
+| YAML 스키마 | [data/schema.md](data/schema.md) |
+| 빌드 스크립트 | [pipeline.md](pipeline.md) |
+| HTML 섹션 추가 · 순서 | [ui/sections.md](ui/sections.md) |
+| 새 컴포넌트 · CSS | [ui/components.md](ui/components.md) |
+| CSS 변수 · 토큰 · 반응형 기준 폭 | [ui/design-system.md](ui/design-system.md) |
+| 배포 과정 | [deploy.md](deploy.md) |
+| 새 파일 | [common/code-structure.md](common/code-structure.md) · [INDEX.md](INDEX.md) |
 
-### 문서 계층 (Navigation Depth)
+새 섹션 순서: YAML 스키마 → `scripts/yaml-to-json.js` → `index.html` → `style.css` → `main.js` 렌더 함수(40줄 이하, `esc()` 필수) → 토큰(`style.css` `:root`).
 
-```
-CLAUDE.md          ← 진입점. "무엇을 읽어야 하는지" 안내
-  └── docs/INDEX.md  ← 전체 문서 지도. 각 문서의 목적과 대상 독자
-        └── 개별 문서    ← 실제 규칙/스펙 상세
-```
+## YAML 분할
 
-- **CLAUDE.md**: 5분 안에 프로젝트 파악 가능해야 함. 세부 규칙은 docs/ 링크로
-- **docs/INDEX.md**: 모든 문서의 목록 + 한 줄 설명. 새 문서 추가 시 여기도 갱신
-- **개별 문서**: 하나의 주제에 집중. 다른 주제는 링크로 연결
+| 데이터 | 분할 | 이유 |
+|---|---|---|
+| 프로젝트 · 논문 | 2년 단위 파일 (`projects-2024-2025.yaml`) | 파일 크기 |
+| 나머지 | 섹션당 1개 (`basic.yaml`, `skills.yaml`) | 항목 적음 |
 
-### 새 문서 추가 시 체크리스트
+새 파일 이름은 `scripts/career.js` `loadMerged()`가 찾는 앞머리(`projects-`, `publications-`)와 맞춘다.
 
-1. [ ] `docs/INDEX.md`에 항목 추가
-2. [ ] `CLAUDE.md` Rules 테이블에 해당 시 추가
-3. [ ] Document Hierarchy 트리에 반영
-4. [ ] 기존 문서와 내용 중복 없는지 확인
-5. [ ] 2파일 이상이 되어 폴더가 필요한 경우 폴더 생성
+## Git
 
-### 문서 포맷
-
-모든 MD 문서는 다음 구조를 따른다:
-
-```markdown
-# 문서 제목 (H1, 파일당 1개)
-
-첫 줄: 이 문서가 무엇인지 한 문장 설명.
-
-## 큰 주제 (H2)
-
-### 세부 주제 (H3)
-
-내용.
-```
-
-- H1은 파일당 1개
-- H2로 주요 섹션 구분
-- H3 이하로 세부 항목
-- H4 이상은 가급적 사용하지 않음 (깊이가 깊으면 별도 문서로 분리)
-- 테이블은 비교/매핑에 적극 활용
-- 코드 블록은 언어 태그 명시 (````css`, ````js`, ````bash`)
-
----
-
-## 4. 코드 추가/수정 규칙
-
-### 소스 파일 원칙
-
-| 원칙 | 설명 |
-|------|------|
-| **단일 파일 유지** | CSS는 `style.css` 1개, JS는 `main.js` 1개. 분할하지 않는다 |
-| **Generated 파일 직접 수정 금지** | `portfolio.json`, `portfolio.ko.json`, `latex/sections/*.tex` |
-| **YAML이 데이터의 유일한 원본** | 웹사이트에 표시되는 모든 커리어 데이터는 `data/career/*.yaml`에서 시작 |
-
-### 새 섹션/컴포넌트 추가 시
-
-1. **YAML 스키마 확장** → `data/schema.md` 갱신
-2. **컨버터 수정** → `scripts/yaml-to-json.js` + `data/converter.md` 갱신
-3. **HTML 섹션 추가** → `index.html` + `ui/sections.md` 갱신
-4. **CSS 스타일 추가** → `style.css` + `ui/components.md` 갱신
-5. **JS 렌더러 추가** → `main.js` (40줄 이하 함수, `esc()` 필수)
-6. **디자인 토큰 추가** → `style.css` `:root` + `ui/design-system.md` 갱신
-
-### 문서 동기화 의무
-
-**코드를 수정하면 관련 문서도 함께 수정한다.** 같은 커밋 또는 같은 PR에 포함.
-
-| 코드 변경 | 갱신해야 할 문서 |
-|-----------|-----------------|
-| CSS 변수/토큰 추가 | `ui/design-system.md` |
-| 새 컴포넌트 추가 | `ui/components.md` |
-| 섹션 추가/순서 변경 | `ui/sections.md` |
-| YAML 스키마 변경 | `data/schema.md` |
-| 빌드 스크립트 변경 | `data/converter.md` |
-| 배포 프로세스 변경 | `deploy.md` |
-| 반응형 breakpoint 변경 | `ui/design-system.md` Responsive 섹션 |
-| 새 파일 추가 | `CLAUDE.md` File Map + `docs/INDEX.md` |
-
----
-
-## 5. YAML 데이터 규칙
-
-### 파일 분할 기준
-
-| 데이터 | 파일 분할 | 이유 |
-|--------|----------|------|
-| Projects | 연도별 2년 단위 (`projects-2024-2025.yaml`) | 파일 크기 관리 |
-| Publications | 연도별 2년 단위 | 파일 크기 관리 |
-| 나머지 | 섹션당 1파일 (`basic.yaml`, `skills.yaml`) | 항목 수가 적음 |
-
-### 새 YAML 파일 추가 시
-
-- 기존 파일명 패턴을 따른다: `{section}-{start year}-{end year}.yaml`
-- `scripts/yaml-to-json.js`의 `loadMerged()` prefix와 일치해야 한다
-- `docs/pipeline.md` File Organization 섹션에 반영
-
----
-
-## 6. Git 규칙
-
-### 커밋 메시지
-
-```
-type: short description (영문, 현재형, 소문자)
-```
-
-| Type | 용도 |
-|------|------|
-| `feat` | 새 기능 추가 |
-| `fix` | 버그 수정 |
-| `refactor` | 기능 변경 없는 코드 개선 |
-| `docs` | 문서만 변경 |
-| `build` | 빌드 스크립트, CI, yaml-to-json.js 등 |
-| `style` | CSS/UI 변경 (기능 변경 없음) |
-
-### 브랜치
-
-```
-feat/add-search-filter
-fix/mobile-nav-overlap
-docs/update-schema
-refactor/split-render-functions
-```
-
-### PR 규칙
-
-- 코드 변경 PR에는 관련 문서 변경도 포함
-- `docs/PRD.md` 해당 행 상태 갱신 (완료 시 `done`, 상세 앵커에 `- Status: done`)
-
----
-
-## 7. 규칙 변경 절차
-
-이 문서(`contributing.md`) 자체를 수정할 때:
-
-1. 변경 이유를 커밋 메시지에 명시
-2. 변경 사항은 커밋 메시지와 `docs/PRD.md` 해당 행에 기록 (이력 문서는 `docs/_old/`에 보관)
-3. 관련된 다른 문서(`CLAUDE.md`, `docs/INDEX.md`)의 정합성 확인
+| 항목 | 규칙 |
+|---|---|
+| 커밋 | `type: short description` (영문 · 현재형 · 소문자). 규칙을 바꾸면 이유를 커밋 메시지에 |
+| type | `feat` 새 기능 · `fix` 버그 · `refactor` 동작 그대로 개선 · `docs` 문서 · `build` 빌드 스크립트·CI · `style` CSS·UI |
+| 브랜치 | `feat/<PRD id>-<slug>` |
+| PR | 관련 문서 변경 포함. [PRD.md](PRD.md) 행 상태 갱신 (끝나면 `done`, 상세 앵커에 `- Status: done`) |

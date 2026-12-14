@@ -1,102 +1,65 @@
-# Data Pipeline
+# 데이터 파이프라인
 
-## Current Pipeline (v2 — YAML-based)
+## 흐름
 
 ```
-data/career/*.yaml          ← Edit here (single source of truth)
-       │
-       ▼  node scripts/yaml-to-json.js [--lang ko]
-       │
-data/portfolio(.ko).json    ← Website reads this
-       │
-       ▼  PR merge → .github/workflows/deploy.yml (JSON + 4 resume PDFs)
-       │
-GitHub Pages
-       │
-       ▼  GoDaddy CNAME
-       │
-https://jehun-lee.work
+data/career/*.yaml        정본, 여기만 고침
+   ▼  node scripts/yaml-to-json.js [--lang ko]
+data/portfolio(.ko).json  사이트가 읽음
+   ▼  PR 병합 → .github/workflows/deploy.yml (JSON 2개 + 이력서 PDF 4개, github-actions[bot] 커밋)
+GitHub Pages → GoDaddy CNAME → https://jehun-lee.work
 ```
 
-## Quick Deploy
+## 스크립트
 
-```bash
-node scripts/yaml-to-json.js            # → data/portfolio.json
-node scripts/yaml-to-json.js --lang ko  # → data/portfolio.ko.json
-npm test
-# open a PR; on merge .github/workflows/deploy.yml builds both JSON files and the 4 resume PDFs
-# (en, ko, en-brief, ko-brief), commits them as github-actions[bot] and deploys GitHub Pages
-```
+| 스크립트 | 입력 → 출력 | 옵션 | 언제 |
+|---|---|---|---|
+| `scripts/yaml-to-json.js` | YAML → `data/portfolio.json` · `portfolio.ko.json` | `--lang en\|ko` (기본 en) | 데이터 수정 때마다 |
+| `scripts/yaml-to-latex.js` | YAML → `latex/resume.tex` · `latex/sections/*.tex` | `--lang en\|ko` · `--brief` (경력기술서 제외) | 이력서 PDF |
+| `scripts/check-data.js` | YAML · 두 JSON · `index.html` 메타 대조 | 없음 | `npm test` |
+| `scripts/career.js` · `counts.js` | 공통: YAML 읽기 · 언어 추출 · 수치 집계 | - | 위 스크립트가 불러 씀 |
 
-## Active Scripts
+| 변환 | 규칙 |
+|---|---|
+| 여러 파일 | `projects-*.yaml` · `publications-*.yaml` 합침, `index` 큰 순 |
+| 언어 추출 | `{ en, ko }` → 고른 언어 값, 배열·중첩 포함. `ko`가 비면 `en` |
+| 키 이름 | YAML `snake_case` → JSON `camelCase` (`is_pm` → `isPM`, `full_citation` → `fullCitation`) |
+| 이력서 | 한 번에 한 언어. `cd latex && xelatex resume.tex`로 PDF를 만든 뒤 다음 언어 (CI가 4개 모두 빌드) |
+| 의존성 | `js-yaml` 하나 |
 
-| Script | Purpose | When to use |
-|--------|---------|-------------|
-| `scripts/yaml-to-json.js` | YAML → JSON converter | Every deploy |
-| `scripts/yaml-to-latex.js` | YAML → LaTeX for PDF | Resume rebuild |
+## 데이터 수정 순서
 
----
+| # | 할 일 |
+|---|---|
+| 1 | 고칠 YAML 파일 확인, `git status` 깨끗한지 확인 |
+| 2 | YAML 수정 ([data/schema.md](data/schema.md)) |
+| 3 | `node scripts/yaml-to-json.js` · `node scripts/yaml-to-json.js --lang ko` (오류 · `⚠ not found` 경고 · 항목 수 확인) |
+| 4 | `npm test` |
+| 5 | 브라우저에서 `index.html`, 고친 섹션, EN/KO 전환 확인 |
+| 6 | `data/portfolio.json` · `data/portfolio.ko.json` 함께 커밋 → PR |
 
-## Data Update Rules
+되돌리기: 잘못된 커밋을 되돌리는 PR(`git revert <sha>`) 병합 → 다시 배포.
 
-Non-periodic data updates require discipline to avoid breaking the live site.
-Follow these rules whenever modifying YAML data.
+## YAML 작성 규칙
 
-### Pre-Update Checklist
+| 규칙 | 내용 |
+|---|---|
+| 두 언어 필드 | `en:` · `ko:` 둘 다 채움. 번역 전이면 `ko: ""` |
+| 순서 | 새 항목이 배열 맨 위 |
+| 새 연도 구간 | 새 파일 (예: `projects-2026-2027.yaml`). 분할 기준: [contributing.md](contributing.md) |
+| `index` | 겹치지 않는 연속 번호. 새 항목 = 최댓값 + 1 |
+| 필수 필드 | [data/schema.md](data/schema.md) |
+| 날짜 | 기간 `YYYY.MM - YYYY.MM`, 기간 길이 `Nm` |
 
-1. **Identify scope** — Which YAML file(s) will change?
-2. **Backup** — Ensure git working tree is clean (`git status`)
-3. **Edit YAML** — Follow schema in [data/schema.md](data/schema.md)
-4. **Build** — Run `node scripts/yaml-to-json.js` (check for errors)
-5. **Verify locally** — Open `index.html` in browser, check affected sections
-6. **Build Korean** — Run `node scripts/yaml-to-json.js --lang ko`
-7. **Toggle EN/KO** — Verify both languages render correctly
-8. **Commit** — `git add data/portfolio.json data/portfolio.ko.json`
+| 자주 하는 수정 | 파일 | 필수 필드 | 선택 |
+|---|---|---|---|
+| 프로젝트 추가 | `data/career/projects-YYYY-YYYY.yaml` 맨 위 | `index` · `period` · `title` · `client` · `affiliated_institution` · `is_pm` | `details:` (purpose · role · tasks · achievements) |
+| 논문 추가 | `data/career/publications-YYYY-YYYY.yaml` 맨 위 | `index` · `year` · `type` · `global` · `role` · `authors` · `title` · `venue` | `link:` |
+| 개인 정보 수정 | `data/career/basic.yaml` | `en:` · `ko:` 둘 다 | Hero 섹션 확인 |
 
-### YAML Editing Rules
+## 검사
 
-| Rule | Detail |
-|------|--------|
-| Bilingual fields | Always fill both `en:` and `ko:`. Leave `ko: ""` if translation pending |
-| Ordering | Newest entry at **top** of array |
-| New year range | Create new file (e.g., `projects-2026-2027.yaml`) |
-| Index numbers | Must be unique and sequential. New project = max(existing) + 1 |
-| Required fields | See [data/schema.md](data/schema.md) for each section |
-| Dates | Format: `YYYY.MM - YYYY.MM` (period), `Nm` (duration) |
-
-### Common Update Scenarios
-
-#### Adding a new project
-1. Open `data/career/projects-YYYY-YYYY.yaml` (create new file if needed)
-2. Insert at top with next index number
-3. Fill all required fields: `index`, `period`, `title`, `client`, `affiliated_institution`, `is_pm`
-4. Optionally add `details:` block (purpose, role, tasks, achievements)
-5. Build and verify
-
-#### Adding a new publication
-1. Open `data/career/publications-YYYY-YYYY.yaml`
-2. Insert at top with next index number
-3. Required: `index`, `year`, `type`, `global`, `role`, `authors`, `title`, `venue`
-4. Add `link:` if paper URL available
-
-#### Updating personal info
-1. Edit `data/career/basic.yaml`
-2. Update both `en:` and `ko:` values
-3. Build and verify hero section renders correctly
-
-### Rollback
-
-If a deploy breaks the site:
-open a PR that reverts the bad commit (`git revert <sha>` on a branch); its merge re-deploys.
-
-### Validation
-
-The pipeline currently has no schema validation.
-Manually verify after each build:
-- Console shows correct item counts (education, projects, publications, etc.)
-- No `⚠ not found` warnings
-- Output file size is reasonable (~50KB for English)
-
-## File Organization
-
-Source YAML lives in `data/career/` (`ls data/career/` for the current file list). One file per section; projects/publications split by 2-year range — split rule and file-naming pattern are in [contributing.md](contributing.md). Per-section schemas are in [data/schema.md](data/schema.md). Ordering rule (newest first, new year range = new file) is in the YAML Editing Rules above.
+| 검사 | 방법 |
+|---|---|
+| 수치 · 자리 채움 · 두 언어 항목 짝 · 메타 설명 수치 · 국내 학회 표시 | `npm test` (`scripts/check-data.js`) |
+| 스키마 | 자동 검사 없음. 빌드 출력의 항목 수와 경고를 눈으로 확인 |
