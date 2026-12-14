@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const CSS = fs.readFileSync(path.join(__dirname, '..', 'assets', 'css', 'style.css'), 'utf8');
-const SCALE_PX = [11.5, 13, 14.5, 16, 17, 20, 28, 32, 44];
+const SCALE_PX = [11.3, 13, 14.5, 16, 17.5, 20, 28, 32, 44];
 const ALLOWED = ['clamp(var(--fs-name), calc(3vw * var(--ts, 1)), var(--fs-name-max))', 'max(16px, var(--fs-lead))', '16px', '100%'];
 
 test('type scale: tokens are exactly the agreed px set', () => {

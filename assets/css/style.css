@@ -30,12 +30,12 @@
    --r-lg: 16px;
    --card-bg: #FFFFFF;
    --card-alt: #F0F5FC;          /* ← 4 section-alt 카드 배경 (Experience/Publications/Patents/Skills). 색 바꾸려면 여기만 수정. */
-   /* Type scale at 16px root: 11.5 13 14.5 16 17 20 28 32 44 */
-   --fs-sub: .71875rem;
+   /* Type scale at 16px root: 11.3 13 14.5 16 17.5 20 28 32 44 */
+   --fs-sub: .70625rem;
    --fs-body: .8125rem;
    --fs-card: .90625rem;
    --fs-lead: 1rem;
-   --fs-title: 1.0625rem;
+   --fs-title: 1.09375rem;
    --fs-big: 1.25rem;
    --fs-head: 1.75rem;
    --fs-name: 2rem;

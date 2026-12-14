@@ -1,6 +1,6 @@
 // Text size (ux-07): the navbar and footer button groups scale the root font; the step is kept in this browser.
 {
-  const STEPS = [[16, 12, 10.5], [17, 13, 11.5], [18, 14, 12], [19, 15, 13]]; // title / body / secondary px
+  const STEPS = [[16.2, 12, 10.4], [17.5, 13, 11.3], [18.9, 14, 12.2], [20.2, 15, 13]]; // title / body / secondary px
   const DEFAULT = 1;
   const KEY = 'textStep'; // new key: old indexes meant other sizes
   let step = DEFAULT;
