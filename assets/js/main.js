@@ -104,7 +104,7 @@ async function init() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     render(data);
-    setupNav(); setupTabs(); setupScrollReveal(); setupPhotoFallback();
+    setupNav(); setupTabs(); setupFolds(); setupScrollReveal(); setupPhotoFallback();
     setupTitleTypewriter(data.basic?.titles || []);
     setupLangToggle();
     setupThemeToggle();
@@ -738,14 +738,22 @@ function setupTabs() {
     document.querySelector(`[data-panel="${b.dataset.tab}"]`).classList.toggle('tab-off', !on);
   });
   tabs.forEach(b => { b.onclick = () => open(b.dataset.tab); });
-  const fromHash = () => {
-    const name = location.hash.slice(1);
-    if (!tabs.some(b => b.dataset.tab === name)) return;
-    open(name);
-    document.getElementById(name).scrollIntoView();
+}
+
+/* ─── Folds: a #link opens its section and tab ─── */
+function setupFolds() {
+  const show = () => {
+    const el = document.getElementById(location.hash.slice(1)); if (!el) return;
+    const fold = el.closest('section')?.querySelector(':scope > .fold');
+    if (fold) fold.open = true;
+    document.querySelector(`[data-tab="${el.id}"]`)?.click();
+    el.scrollIntoView();
   };
-  addEventListener('hashchange', fromHash);
-  fromHash();
+  addEventListener('hashchange', show);
+  /* Same-hash clicks fire no hashchange; wait for search clear */
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')?.hash === location.hash) setTimeout(show); });
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => { d.open = true; }));
+  show();
 }
 // Phones start folded; wide screens open
 function openWide() { return innerWidth >= 600 ? ' open' : ''; }

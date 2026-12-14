@@ -18,7 +18,7 @@
   <script src="assets/js/text-size.js?v=20261208c"></script>
   <link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" onload="this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" /></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261209a" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261211a" />
 </head>
 <body>
 
@@ -126,20 +126,20 @@
 
     <!-- ═══ PHILOSOPHY ═══ -->
     <section id="philosophy">
-      <div class="container">
-        <h2 class="philosophy-headline" id="philosophyHeadline"></h2>
+      <details class="fold container">
+        <summary><h2 class="philosophy-headline" id="philosophyHeadline"></h2></summary>
         <p class="philosophy-lead" id="philosophyLead"></p>
         <button type="button" class="detail-hint philosophy-more" id="philosophyMore" hidden></button>
         <div class="philosophy-pillars" id="philosophyPillars"></div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ RESEARCH FOCUS ═══ -->
     <section id="research">
-      <div class="container">
-        <h2 class="section-title" data-i18n="label.researchFocus">Research Focus</h2>
+      <details class="fold container">
+        <summary><h2 class="section-title" data-i18n="label.researchFocus">Research Focus</h2></summary>
         <div class="research-grid" id="researchGrid"></div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ CAREER SEARCH ═══ -->
@@ -156,49 +156,45 @@
 
     <!-- ═══ EDUCATION ═══ -->
     <section id="education">
-      <div class="container">
-        <h2 class="section-title" data-i18n="label.education">Education</h2>
+      <details class="fold container">
+        <summary><h2 class="section-title" data-i18n="label.education">Education</h2></summary>
         <div class="timeline" id="educationTimeline"></div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ EXPERIENCE ═══ -->
     <section id="experience" class="section-alt">
-      <div class="container">
-        <h2 class="section-title" data-i18n="label.workExp">Work Experience</h2>
+      <details class="fold container">
+        <summary><h2 class="section-title" data-i18n="label.workExp">Work Experience</h2></summary>
         <div class="timeline" id="experienceTimeline"></div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ FEATURED PROJECTS ═══ -->
     <section id="featured" class="section-dark">
-      <div class="container">
-        <h2 class="section-title light" data-i18n="label.featuredProj">Featured Projects</h2>
+      <details class="fold container">
+        <summary><h2 class="section-title light" data-i18n="label.featuredProj">Featured Projects</h2></summary>
         <p class="section-subtitle light" data-i18n="label.featuredSub">Industry-defining programs across semiconductor &amp; smart manufacturing</p>
         <div class="featured-grid" id="featuredGrid"></div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ ALL PROJECTS ═══ -->
     <section id="projects">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title" data-i18n="label.allProjects">All Projects</h2></div>
-          <div id="projectsPager"></div>
-        </div>
+      <details class="fold container">
+        <summary><h2 class="section-title" data-i18n="label.allProjects">All Projects</h2></summary>
+        <div id="projectsPager"></div>
         <p class="section-subtitle" id="projectSubtitle"></p>
         <div class="proj-filter-bar" id="projFilterBar"></div>
         <div class="projects-grid" id="projectsGrid"></div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ PUBLICATIONS ═══ -->
     <section id="publications" class="section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title" data-i18n="label.academicWorks">Academic Works</h2></div>
-          <div id="pubPager"></div>
-        </div>
+      <details class="fold container">
+        <summary><h2 class="section-title" data-i18n="label.academicWorks">Academic Works</h2></summary>
+        <div id="pubPager"></div>
         <div class="pub-filter-bar">
           <button class="filter-btn active" data-filter="all" data-i18n="ui.all">All</button>
           <button class="filter-btn" data-filter="Journal-International" data-i18n="ui.intlJournal">Intl. Journal</button>
@@ -208,12 +204,13 @@
           <button class="filter-btn" data-filter="Poster" data-i18n="ui.poster">Poster</button>
         </div>
         <div class="pub-list" id="pubList"></div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ AWARDS · PATENTS · ACTIVITIES (tabs) ═══ -->
     <section id="awards">
-      <div class="container">
+      <details class="fold container">
+        <summary><h2 class="section-title"><span data-i18n="label.honorsAwards">Honors &amp; Awards</span> · <span data-i18n="label.patents">Patents</span> · <span data-i18n="label.activities">Activities &amp; Leadership</span></h2></summary>
         <div class="seg-tabs" role="tablist">
           <button type="button" role="tab" class="filter-btn active" aria-selected="true" data-tab="awards" data-i18n="label.honorsAwards">Honors &amp; Awards</button>
           <button type="button" role="tab" class="filter-btn" aria-selected="false" data-tab="patents" data-i18n="label.patents">Patents</button>
@@ -230,24 +227,24 @@
           <div id="activitiesPager"></div>
           <div class="activities-grid" id="activitiesGrid"></div>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ SKILLS ═══ -->
     <section id="skills" class="section-alt">
-      <div class="container">
-        <h2 class="section-title" data-i18n="label.skills">Skills</h2>
+      <details class="fold container">
+        <summary><h2 class="section-title" data-i18n="label.skills">Skills</h2></summary>
         <div class="skills-grid" id="skillsGrid"></div>
-      </div>
+      </details>
     </section>
 
     <!-- ═══ CONTACT ═══ -->
     <section id="contact" class="section-dark">
-      <div class="container">
-        <h2 class="section-title light" data-i18n="label.getInTouch">Get in Touch</h2>
+      <details class="fold container">
+        <summary><h2 class="section-title light" data-i18n="label.getInTouch">Get in Touch</h2></summary>
         <p class="contact-intro" data-i18n="label.contactIntro">Open to AI research partnerships, industry consulting engagements, and strategic collaborations in intelligent manufacturing.</p>
         <div class="contact-cards" id="contactCards"></div>
-      </div>
+      </details>
     </section>
 
   </main>
@@ -275,8 +272,8 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261209b"></script>
-  <script src="assets/js/search.js?v=20261209b"></script>
+  <script src="assets/js/main.js?v=20261211a"></script>
+  <script src="assets/js/search.js?v=20261211a"></script>
   <script src="assets/js/analytics.js?v=20260815" defer></script>
 </body>
 </html>

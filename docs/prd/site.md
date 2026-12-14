@@ -26,9 +26,14 @@
 | Skills | skills.yaml | 분류 카드 |
 | Contact | basic.yaml | 이메일, LinkedIn, Scholar, Google Site |
 
+- 접기: 소개(Hero)·주요 수치·이력 검색은 늘 펼침. 그 아래 섹션(철학부터 연락처까지 10개)은 휴대폰·PC 모두 제목 줄만 보이고 제목을 누르면 펼친다(`<details class="fold">`, 라이브러리 없음). 수상·특허·활동은 제목 줄 하나.
+  - `#섹션` 주소·위 메뉴·첫 화면 수치 링크는 그 섹션을 펼치고 그 자리로 간다(`#patents`·`#activities`는 탭도 연다).
+  - 이력 검색 중에는 맞는 항목이 있는 섹션이 저절로 펼쳐지고, 없는 섹션은 지금처럼 숨긴다. 검색을 지우면 검색 전 펼침 상태로 돌아간다.
+  - 인쇄하면 모두 펼친다.
+  - 첫 화면 높이: 휴대폰(384×832) 2.18~2.56화면, PC(1536×864) 2.02~2.20화면(한국어·영어, 기본·가장 큰 글자). 3화면 이하.
 - 이력: v1.0.0 첫 공개 2026-03-29, v3.0–v3.2 (2026-03-31) 타임라인·페이지·필터·모달 ([_old/dev-history](../_old/dev-history/summary-2026-03.md)).
 - 섹션 배치는 [ui/sections.md](../ui/sections.md), 화면 계약은 [ui/screen-contracts.md](../ui/screen-contracts.md).
-- QA: [qa/user-scenarios.md](../qa/user-scenarios.md) UC-2 ~ UC-14가 통과한다.
+- QA: [qa/user-scenarios.md](../qa/user-scenarios.md) UC-2 ~ UC-14가 통과한다. `tests/fold.test.js`: 소개 아래 모든 섹션이 제목 있는 접기인지 검사.
 - Status: done
 
 <a id="site-02"></a>

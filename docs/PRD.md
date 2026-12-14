@@ -15,7 +15,7 @@
 
 | 묶음 (L4) | 상태 | 단계 (L5) | ID |
 |---|---|---|---|
-| 한 페이지 섹션 구성 | done | Hero · Impact Strip · Philosophy · Research Focus · Education · Experience · 프로젝트 · 논문 · 수상 · 특허 · 활동 · 기술 · 연락처 | [site-01](prd/site.md#site-01) |
+| 한 페이지 섹션 구성 | done | Hero · Impact Strip · Philosophy · Research Focus · Education · Experience · 프로젝트 · 논문 · 수상 · 특허 · 활동 · 기술 · 연락처 · 소개 아래 섹션은 제목 줄로 접힘 | [site-01](prd/site.md#site-01) |
 | 비기능 요구 | done | 빌드 단계 없음 · 프레임워크 없음 · 정적 호스팅 · 외부 의존은 Google Fonts만 · 오프라인 우아한 저하 · WCAG AA 대비 | [site-02](prd/site.md#site-02) |
 
 ## 데이터·파이프라인 (data)
