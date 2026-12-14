@@ -56,7 +56,15 @@ Dark navy anchors the brand; electric blue highlights interaction.
 ### Typography Rules
 
 - Display headings: `letter-spacing: -0.02em` to `-0.04em`
-- Line height: `1.15` headings, `1.7` body, `1.6` lead text
+- 줄 간격: 아래 표의 토큰만 쓴다(단위 없는 배수라 글자 크기 단계를 따라간다). `line-height: 1`은 아이콘·큰 숫자 한 글자에만 쓰고 그 줄에 `/* lh-exempt: 이유 */`를 단다.
+
+| 토큰 | 배수 | 쓰는 곳 |
+|------|------|---------|
+| `--lh-title` | 1.3 | 섹션 제목 · 카드 제목 · 상세 창 제목 |
+| `--lh-text` | 1.6 | 여러 줄 글(본문 · 설명 · 소개) |
+| `--lh-row` | 1.4 | 한 줄 항목(날짜 · 기간 · 소속 · 저자 · 게재처) |
+| `--lh-display` | 1.15 | 28px 이상 큰 글(이름 · 철학 큰 문장) |
+
 - Section labels: `text-transform: uppercase`, `letter-spacing: 0.1-0.15em`
 - Never use `font-size` below `0.70rem` (readability floor)
 - Korean text renders well at same sizes due to Pretendard optimization

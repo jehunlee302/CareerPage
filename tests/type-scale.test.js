@@ -17,3 +17,17 @@ test('type scale: every font-size is a token', () => {
     .filter(v => !/^var\(--fs-[\w-]+\)$/.test(v) && !ALLOWED.includes(v));
   assert.deepStrictEqual(bad, []);
 });
+
+/* [token, multiplier] */
+const LINE_HEIGHTS = [['title', 1.3], ['text', 1.6], ['row', 1.4], ['display', 1.15]];
+
+test('line spacing: tokens are exactly the role table', () => {
+  const tokens = [...CSS.matchAll(/--lh-([\w-]+):\s*([\d.]+);/g)].map(m => [m[1], +m[2]]);
+  assert.deepStrictEqual(tokens, LINE_HEIGHTS);
+});
+
+test('line spacing: every line-height is a token or a marked exemption', () => {
+  const bad = [...CSS.matchAll(/line-height:\s*([^\r\n]+)/g)].map(m => m[1].trim())
+    .filter(v => !/^var\(--lh-(title|text|row|display)\);?$/.test(v) && !/^1;? \/\* lh-exempt: [\w ]+ \*\/$/.test(v));
+  assert.deepStrictEqual(bad, []);
+});
