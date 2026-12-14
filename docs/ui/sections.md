@@ -8,7 +8,7 @@ Sections alternate light/dark for visual rhythm.
 |---|---------|----|-----------:|-------------|
 | 1 | Hero | `#hero` | Dark (navy + bg image) | Typewriter, photo orbit, CTA |
 | 2 | Impact Strip | `#impact` | Navy | Auto-counted stats |
-| 3 | Philosophy | `#philosophy` | Dark (navy) | Headline, lead, body, 3 pillars |
+| 3 | Philosophy | `#philosophy` | Light (bg-alt), dark theme navy | Headline, lead, body, 3 pillars |
 | 4 | Research Focus | `#research` | White | 6 research cards (3-col) |
 | 5 | Education | `#education` | Light (bg) | Timeline + thesis expand |
 | 6 | Experience | `#experience` | Alt (bg-alt) | Timeline + responsibilities |
@@ -24,7 +24,7 @@ Sections alternate light/dark for visual rhythm.
 
 ## 접기
 
-Hero · Impact Strip · 이력 검색(`#search`)만 늘 펼침. 3번(Philosophy)부터 14번(Contact)까지는 `<details class="fold">`로 제목 줄만 보인다(모든 폭). `#섹션` 링크는 해당 섹션을 펼치고 스크롤(`setupFolds`), 검색은 맞는 섹션을 펼친다. 상세는 [site-01](../prd/site.md#site-01).
+Hero · Impact Strip · Philosophy · Research Focus · 이력 검색(`#search`)은 늘 펼침(Philosophy는 기둥 설명만 접힘). 5번(Education)부터 14번(Contact)까지는 `<details class="fold">`로 제목 줄만 보인다(모든 폭). `#섹션` 링크는 해당 섹션을 펼치고 스크롤(`setupFolds`), 검색은 맞는 섹션을 펼친다. 상세는 [site-01](../prd/site.md#site-01).
 
 ## Navigation
 
