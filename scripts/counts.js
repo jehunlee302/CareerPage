@@ -1,5 +1,3 @@
-// Career counts computed from the YAML data, shared by the site build and check-data.
-
 const isFirstAuthor = p => /1st/i.test(p.role || '');
 
 function countCareer({ projects = [], pubs = [], patents = [] }) {
@@ -16,10 +14,10 @@ function countCareer({ projects = [], pubs = [], patents = [] }) {
   };
 }
 
-// Replace {name} with counts[name]; an unknown name throws so a typo never reaches the page.
+// {name} -> counts[name]
 function fillCounts(text, counts) {
   return String(text).replace(/\{(\w+)\}/g, (m, key) => {
-    if (!(key in counts)) throw new Error(`Unknown placeholder ${m}`);
+    if (!(key in counts)) throw new Error(`Unknown placeholder ${m}`); // typo never reaches page
     return String(counts[key]);
   });
 }

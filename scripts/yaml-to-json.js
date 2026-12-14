@@ -1,5 +1,3 @@
-// Builds data/portfolio.json (en, default) or data/portfolio.ko.json (--lang ko) from data/career/*.yaml.
-
 const fs   = require('fs');
 const path = require('path');
 const { countCareer, fillCounts } = require('./counts');
@@ -14,14 +12,14 @@ const extractLang = v => pick(v, LANG);
 function buildBasic(raw, counts) {
   if (!raw) return {};
   return {
-    name:       typeof raw.name === 'object' ? (raw.name[LANG] || raw.name.en) : raw.name,
+    name:       extractLang(raw.name),
     nameKr:     typeof raw.name === 'object' ? raw.name.ko : '',
-    titles:     (raw.titles || []).map(t => typeof t === 'object' ? (t[LANG] || t.en || '') : t),
+    titles:     extractLang(raw.titles || []),
     email:      raw.email || [],
     website:    raw.website || '',
-    location:   typeof raw.location === 'object' ? (raw.location[LANG] || raw.location.en) : (raw.location || ''),
+    location:   extractLang(raw.location),
     googleSite: raw.google_site || '',
-    resume:     typeof raw.resume === 'object' ? (raw.resume[LANG] || raw.resume.en || '') : (raw.resume || ''),
+    resume:     extractLang(raw.resume),
     summary:    fillCounts(extractLang(raw.summary), counts),
   };
 }
@@ -59,9 +57,7 @@ function buildEducation(raw) {
         methodology: extractLang(e.thesis.methodology),
         performance: extractLang(e.thesis.performance),
       };
-      if (e.thesis.prior_limitations) {
-        item.thesis.priorLimitations = extractLang(e.thesis.prior_limitations);
-      }
+      if (e.thesis.prior_limitations) item.thesis.priorLimitations = extractLang(e.thesis.prior_limitations);
     }
     return item;
   });
@@ -73,22 +69,14 @@ function buildWork(raw) {
     const item = {
       position:     extractLang(w.position),
       organization: extractLang(w.organization),
-      division:     extractLang(w.division) || '',
+      division:     extractLang(w.division),
       period:       w.period,
       roles:        extractLang(w.roles),
       performance:  w.performance || '',
       region:       w.region || '',
     };
-    if (w.responsibilities) {
-      item.responsibilities = w.responsibilities.map(r =>
-        typeof r === 'object' ? (r[LANG] || r.en || '') : r
-      );
-    }
-    if (w.highlights) {
-      item.highlights = w.highlights.map(h =>
-        typeof h === 'object' ? (h[LANG] || h.en || '') : h
-      );
-    }
+    if (w.responsibilities) item.responsibilities = extractLang(w.responsibilities);
+    if (w.highlights) item.highlights = extractLang(w.highlights);
     if (w.advisor) item.advisor = w.advisor;
     if (w.alt_service) item.alt_service = w.alt_service;
     return item;
@@ -119,17 +107,9 @@ function buildProjects(raw) {
         purpose:      extractLang(p.details.purpose),
         role:         extractLang(p.details.role),
       };
-      if (p.details.tasks) {
-        item.details.tasks = p.details.tasks.map(t =>
-          typeof t === 'object' ? (t[LANG] || t.en || '') : t
-        );
-      }
-      if (p.details.achievements) {
-        item.details.achievements = extractLang(p.details.achievements);
-      }
-      if (p.details.notes) {
-        item.details.notes = extractLang(p.details.notes);
-      }
+      if (p.details.tasks) item.details.tasks = extractLang(p.details.tasks);
+      if (p.details.achievements) item.details.achievements = extractLang(p.details.achievements);
+      if (p.details.notes) item.details.notes = extractLang(p.details.notes);
     }
     return item;
   });
@@ -183,7 +163,7 @@ function buildPatents(raw) {
     status:            p.status || '',
     applicant:         p.applicant || '',
     inventors:         p.inventors || '',
-    authority:         extractLang(p.authority) || '',
+    authority:         extractLang(p.authority),
   }));
 }
 
@@ -202,31 +182,24 @@ function buildActivities(raw) {
 function main() {
   console.log(`\n📦 Building portfolio.json (lang=${LANG}) from data/career/*.yaml\n`);
 
-  const basic      = load('basic.yaml');
-  const philosophy  = load('philosophy.yaml');
-  const education  = load('education.yaml');
-  const work       = load('work.yaml');
-  const projects   = loadMerged('projects-', 'index');
-  const pubs       = loadMerged('publications-', 'index');
-  const skills     = load('skills.yaml');
-  const honors     = load('honors.yaml');
-  const patents    = load('patents.yaml');
-  const activities = load('activities.yaml');
-  const counts     = countCareer({ projects, pubs, patents: patents || [] });
+  const projects = loadMerged('projects-');
+  const pubs     = loadMerged('publications-');
+  const patents  = load('patents.yaml');
+  const counts   = countCareer({ projects, pubs, patents: patents || [] });
 
   const portfolio = {
     lastUpdated:    new Date().toISOString().slice(0, 10),
     counts,
-    basic:          buildBasic(basic, counts),
-    philosophy:     buildPhilosophy(philosophy),
-    education:      buildEducation(education),
-    workExperience: buildWork(work),
+    basic:          buildBasic(load('basic.yaml'), counts),
+    philosophy:     buildPhilosophy(load('philosophy.yaml')),
+    education:      buildEducation(load('education.yaml')),
+    workExperience: buildWork(load('work.yaml')),
     projects:       buildProjects(projects),
     publications:   buildPublications(pubs),
-    skills:         buildSkills(skills),
-    honors:         buildHonors(honors),
+    skills:         buildSkills(load('skills.yaml')),
+    honors:         buildHonors(load('honors.yaml')),
     patents:        buildPatents(patents),
-    activities:     buildActivities(activities),
+    activities:     buildActivities(load('activities.yaml')),
   };
 
   fs.writeFileSync(OUT, JSON.stringify(portfolio, null, 2), 'utf8');
