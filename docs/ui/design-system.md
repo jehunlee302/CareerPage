@@ -11,7 +11,7 @@ Dark navy anchors the brand; electric blue highlights interaction.
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `--navy` | `#0A192F` | Hero, Impact Strip, Featured, Contact backgrounds |
+| `--navy` | `#0A192F` | Hero, Impact Strip, Featured, Contact backgrounds in dark theme (light theme: `--hl-band` `#EAF2FF`, blue text `--hl-blue` `#0055C4`) |
 | `--navy-mid` | `#112240` | Secondary dark surfaces |
 | `--navy-light` | `#1D3461` | Hover states on dark surfaces |
 | `--blue` | `#007AFF` | Primary accent: CTAs, active states, badges |

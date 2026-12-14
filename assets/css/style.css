@@ -2696,3 +2696,160 @@ details:not([open]) > summary::after {
       gap: .6rem
    }
 }
+
+/* ── Light theme: hero, impact, featured, contact as pale blue bands ── */
+html[data-theme="light"] {
+   --hl-ink: #0A192F;
+   --hl-mid: #334155;
+   --hl-muted: #475569;
+   --hl-blue: #0055C4;
+   --hl-band: #EAF2FF;
+   --hl-line: #C5D8F3;
+   --hl-card: #FFFFFF
+}
+
+/* Hero */
+html[data-theme="light"] #hero {
+   background: linear-gradient(rgba(234, 242, 255, .92), rgba(234, 242, 255, .96)), url('../img/background.jpg') center/cover no-repeat var(--hl-band)
+}
+
+html[data-theme="light"] .hero-name,
+html[data-theme="light"] .hero-summary-line:hover {
+   color: var(--hl-ink)
+}
+
+html[data-theme="light"] .hero-kr,
+html[data-theme="light"] .hero-location {
+   color: var(--hl-muted)
+}
+
+html[data-theme="light"] .hero-title-text,
+html[data-theme="light"] .hero-summary {
+   color: var(--hl-mid)
+}
+
+html[data-theme="light"] .hero-title-prefix,
+html[data-theme="light"] .hero-cursor,
+html[data-theme="light"] .hero-summary-line strong {
+   color: var(--hl-blue)
+}
+
+html[data-theme="light"] .hero-summary-line:hover .hero-summary-bullet {
+   background: var(--hl-blue)
+}
+
+html[data-theme="light"] .btn-outline-white,
+html[data-theme="light"] .btn-outline-white:hover {
+   border-color: rgba(10, 25, 47, .3);
+   color: var(--hl-ink)
+}
+
+html[data-theme="light"] .btn-outline-white:hover {
+   border-color: var(--hl-blue)
+}
+
+html[data-theme="light"] .photo-ring-mid {
+   background: var(--hl-band)
+}
+
+html[data-theme="light"] .scroll-mouse {
+   border-color: rgba(10, 25, 47, .35)
+}
+
+/* Impact strip */
+html[data-theme="light"] #impact {
+   background: var(--hl-band);
+   border-color: var(--hl-line)
+}
+
+html[data-theme="light"] .impact-item::after {
+   background: var(--hl-line)
+}
+
+html[data-theme="light"] .impact-num {
+   color: var(--hl-blue)
+}
+
+html[data-theme="light"] .impact-label {
+   color: var(--hl-muted)
+}
+
+html[data-theme="light"] a.impact-item:hover {
+   background: rgba(0, 85, 196, .08)
+}
+
+/* Featured · Contact */
+html[data-theme="light"] #featured {
+   --bg: #F8FAFC;
+   --bg-alt: #E5EBF4;
+   --white: #FFFFFF;
+   --card-bg: #FFFFFF;
+   --card-alt: #F0F5FC;
+   --text: #1E293B;
+   --text-mid: #334155;
+   --text-muted: #475569;
+   --border: var(--hl-line);
+   --blue-dim: rgba(0, 122, 255, .12);
+   --accent: #14B8A6;
+   --accent-dark: #0F766E;
+   --accent-dim: rgba(20, 184, 166, .12);
+   --institution: #3F5985
+}
+
+html[data-theme="light"] #featured,
+html[data-theme="light"] .section-dark {
+   background: var(--hl-band)
+}
+
+html[data-theme="light"] .section-title.light,
+html[data-theme="light"] .contact-value {
+   color: var(--hl-ink)
+}
+
+html[data-theme="light"] .section-subtitle.light,
+html[data-theme="light"] .contact-label,
+html[data-theme="light"] .section-dark details:not([open]) > summary::after,
+html[data-theme="light"] #featured .project-org dt {
+   color: var(--hl-muted)
+}
+
+html[data-theme="light"] .contact-intro,
+html[data-theme="light"] #featured .project-org dd {
+   color: var(--hl-mid)
+}
+
+html[data-theme="light"] #featured .project-card,
+html[data-theme="light"] .contact-card {
+   background: var(--hl-card);
+   border-color: var(--hl-line)
+}
+
+html[data-theme="light"] #featured .project-card:hover,
+html[data-theme="light"] .contact-card:hover {
+   border-color: var(--blue)
+}
+
+html[data-theme="light"] #featured .tag,
+html[data-theme="light"] #featured .project-num {
+   --blue: var(--hl-blue);
+   opacity: 1
+}
+
+html[data-theme="light"] #featured .detail-hint {
+   color: var(--hl-blue)
+}
+
+html[data-theme="light"] #featured .tag.method {
+   background: rgba(99, 102, 241, .12);
+   color: #4338CA
+}
+
+html[data-theme="light"] #featured .tag.domain {
+   background: rgba(15, 23, 42, .07);
+   color: #1E3A8A
+}
+
+html[data-theme="light"] #featured .tag.plan {
+   background: rgba(16, 185, 129, .1);
+   color: #047857
+}
