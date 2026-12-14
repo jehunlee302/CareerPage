@@ -246,14 +246,14 @@ function renderPhilosophy(p) {
     btn.onclick = () => openModal(`<div class="modal-title" id="modalTitle">${esc(p.headline)}</div>${p.body.split('\n\n').filter(Boolean).map(para => `<p class="modal-section-text">${esc(para)}</p>`).join('')}`);
   }
   const pl = document.getElementById('philosophyPillars');
-  if (pl && p.pillars) pl.innerHTML = p.pillars.map(x => `<details class="pillar reveal"${openWide()}><summary class="pillar-head"><span class="pillar-icon">${esc(x.icon)}</span><h3>${esc(x.title)}</h3></summary><p>${esc(x.desc)}</p></details>`).join(''); // sec-ok: fields via esc(), tested
+  if (pl && p.pillars) pl.innerHTML = p.pillars.map(x => `<details class="pillar reveal"><summary class="pillar-head"><span class="pillar-icon">${esc(x.icon)}</span><h3>${esc(x.title)}</h3></summary><p>${esc(x.desc)}</p></details>`).join(''); // sec-ok: fields via esc(), tested
 }
 
 /* ─── Research ─── */
 function renderResearchFocus() {
   const el = document.getElementById('researchGrid'); if (!el) return;
   const items = RESEARCH_INTERESTS[LANG] || RESEARCH_INTERESTS.en;
-  el.innerHTML = items.map((r, i) => `<details class="research-card reveal" data-sk="research:${i}"${openWide()}><summary class="rc-title">${esc(r.title)}</summary><div class="rc-desc">${esc(r.desc)}</div></details>`).join(''); // sec-ok: constant list via esc()
+  el.innerHTML = items.map((r, i) => `<details class="research-card reveal" data-sk="research:${i}" open><summary class="rc-title">${esc(r.title)}</summary><div class="rc-desc">${esc(r.desc)}</div></details>`).join(''); // sec-ok: constant list via esc()
 }
 
 /* ─── Education ─── */
@@ -755,8 +755,6 @@ function setupFolds() {
   addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => { d.open = true; }));
   show();
 }
-// Phones start folded; wide screens open
-function openWide() { return innerWidth >= 600 ? ' open' : ''; }
 
 /* ─── Scroll Reveal ─── */
 function setupScrollReveal() {

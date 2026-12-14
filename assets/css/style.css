@@ -42,6 +42,11 @@
    --fs-name-max: 2.75rem;
    --ease: cubic-bezier(.4, 0, .2, 1);
    --t: .3s;
+   --bar-bg: rgba(255, 255, 255, .96);
+   --bar-ink: #1E293B;
+   --bar-mid: #475569;
+   --bar-line: rgba(10, 25, 47, .14);
+   --bar-chip: rgba(10, 25, 47, .05);
 }
 
 /* Dark theme — overrides light theme variables (Featured is always dark) */
@@ -61,6 +66,11 @@ html[data-theme="dark"],
    --accent-dark: #5EEAD4;
    --accent-dim: rgba(45, 212, 191, .15);
    --institution: #A0B8DE;       /* dark mode: 밝은 연남색 */
+   --bar-bg: rgba(10, 25, 47, .96);
+   --bar-ink: #fff;
+   --bar-mid: rgba(255, 255, 255, .6);
+   --bar-line: rgba(255, 255, 255, .2);
+   --bar-chip: rgba(255, 255, 255, .1);
 }
 
 /* Apply --card-alt to cards in 4 alternate sections */
@@ -325,14 +335,14 @@ h4 {
    left: 0;
    right: 0;
    z-index: 1000;
-   background: rgba(10, 25, 47, .96);
+   background: var(--bar-bg);
    backdrop-filter: blur(14px);
-   border-bottom: 1px solid rgba(255, 255, 255, .06);
+   border-bottom: 1px solid var(--bar-line);
    transition: box-shadow var(--t)
 }
 
 #navbar.scrolled {
-   box-shadow: 0 4px 28px rgba(0, 0, 0, .35)
+   box-shadow: 0 4px 28px rgba(10, 25, 47, .18)
 }
 
 .nav-inner {
@@ -362,6 +372,7 @@ h4 {
    .nav-inner > nav {
       min-width: 0;
       overflow-x: auto;
+      overflow-y: hidden;
       scrollbar-width: thin
    }
 
@@ -371,7 +382,7 @@ h4 {
 }
 
 .nav-links a {
-   color: rgba(255, 255, 255, .6);
+   color: var(--bar-mid);
    font-size: var(--fs-body);
    font-weight: 500;
    padding: .38rem .7rem;
@@ -381,8 +392,8 @@ h4 {
 
 .nav-links a:hover,
 .nav-links a.active {
-   color: #fff;
-   background: rgba(255, 255, 255, .08)
+   color: var(--bar-ink);
+   background: var(--bar-chip)
 }
 
 /* Language Toggle */
@@ -390,8 +401,8 @@ h4 {
    display: flex;
    align-items: center;
    justify-content: center;
-   background: rgba(255, 255, 255, .1);
-   border: 1px solid rgba(255, 255, 255, .2);
+   background: var(--bar-chip);
+   border: 1px solid var(--bar-line);
    border-radius: 50%;
    width: 32px;
    height: 32px;
@@ -417,15 +428,15 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    display: flex;
    flex-shrink: 0;
    margin-right: .5rem;
-   border: 1px solid rgba(255, 255, 255, .2);
+   border: 1px solid var(--bar-line);
    border-radius: 20px;
    overflow: hidden
 }
 
 .text-size button {
-   background: rgba(255, 255, 255, .1);
+   background: var(--bar-chip);
    border: 0;
-   color: rgba(255, 255, 255, .6);
+   color: var(--bar-mid);
    font: inherit;
    font-size: var(--fs-sub);
    font-weight: 600;
@@ -441,15 +452,15 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    display: flex;
    align-items: center;
    gap: 2px;
-   background: rgba(255, 255, 255, .1);
-   border: 1px solid rgba(255, 255, 255, .2);
+   background: var(--bar-chip);
+   border: 1px solid var(--bar-line);
    border-radius: 20px;
    padding: .3rem .7rem;
    cursor: pointer;
    transition: all var(--t);
    font-size: var(--fs-sub);
    font-weight: 600;
-   color: rgba(255, 255, 255, .5)
+   color: var(--bar-mid)
 }
 
 .lang-toggle:hover {
@@ -458,16 +469,16 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 }
 
 .lang-current {
-   color: rgba(255, 255, 255, .4)
+   color: var(--bar-mid)
 }
 
 .lang-divider {
-   color: rgba(255, 255, 255, .25);
+   color: var(--bar-line);
    margin: 0 1px
 }
 
 .lang-label {
-   color: #fff;
+   color: var(--bar-ink);
    font-weight: 700
 }
 
@@ -482,7 +493,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    display: block;
    width: 22px;
    height: 2px;
-   background: rgba(255, 255, 255, .7);
+   background: var(--bar-mid);
    border-radius: 2px;
    transition: all var(--t)
 }
@@ -856,11 +867,11 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    PHILOSOPHY
    ════════════════════════════════════════ */
 #philosophy {
-   background: var(--navy)
+   background: var(--bg-alt)
 }
 
 .philosophy-headline {
-   font-size: var(--fs-head);
+   font-size: clamp(var(--fs-name), calc(3vw * var(--ts, 1)), var(--fs-name-max));
    font-weight: 800;
    line-height: 1;
    margin-bottom: 1.5rem;
@@ -871,10 +882,10 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 .philosophy-lead {
    position: relative;
    font-size: var(--fs-lead);
-   color: rgba(255, 255, 255, .88);
+   color: var(--text);
    max-width: 760px;
    line-height: 1.6;
-   margin-bottom: 2.25rem;
+   margin-bottom: .75rem;
    padding: .4rem 0 .4rem 1.6rem;
    border-left: 3px solid var(--blue);
    font-weight: 500;
@@ -903,8 +914,8 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .pillar {
    position: relative;
-   background: linear-gradient(145deg, rgba(255, 255, 255, .04) 0%, rgba(0, 122, 255, .025) 100%);
-   border: 1px solid rgba(255, 255, 255, .08);
+   background: var(--card-bg);
+   border: 1px solid var(--border);
    border-radius: var(--r-lg);
    padding: 2.1rem 1.75rem 1.85rem;
    transition: border-color var(--t), transform var(--t), box-shadow var(--t), background var(--t);
@@ -978,7 +989,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 .pillar h3 {
    font-size: var(--fs-card);
    font-weight: 700;
-   color: #fff;
+   color: var(--text);
    letter-spacing: -.01em;
    margin: 0;
    line-height: 1.25
@@ -986,7 +997,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
 
 .pillar p {
    font-size: var(--fs-body);
-   color: rgba(255, 255, 255, .62);
+   color: var(--text-mid);
    line-height: 1.65
 }
 
@@ -2165,8 +2176,8 @@ html[data-theme="dark"] .tag.plan,
    FOOTER
    ════════════════════════════════════════ */
 footer {
-   background: var(--navy);
-   border-top: 1px solid rgba(255, 255, 255, .06);
+   background: var(--bar-bg);
+   border-top: 1px solid var(--bar-line);
    padding: 1.5rem 0
 }
 
@@ -2177,12 +2188,12 @@ footer {
    flex-wrap: wrap;
    gap: .5rem;
    font-size: var(--fs-sub);
-   color: rgba(255, 255, 255, .4)
+   color: var(--bar-mid)
 }
 
 .footer-name {
    font-weight: 600;
-   color: rgba(255, 255, 255, .6)
+   color: var(--bar-ink)
 }
 
 /* ════════════════════════════════════════
@@ -2240,9 +2251,9 @@ footer {
       top: 62px;
       left: 0;
       right: 0;
-      background: rgba(10, 25, 47, .98);
+      background: var(--bar-bg);
       padding: 1rem;
-      border-bottom: 1px solid rgba(255, 255, 255, .08)
+      border-bottom: 1px solid var(--bar-line)
    }
 
    .nav-links.open {
@@ -2403,7 +2414,7 @@ footer {
 
 .philosophy-more {
    font-size: var(--fs-body);
-   margin: -.5rem 0 3rem
+   margin: 0 0 1.25rem
 }
 
 .timeline-item[data-detail] {
