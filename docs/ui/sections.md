@@ -20,7 +20,7 @@ Sections alternate light/dark for visual rhythm.
 | 12 | Activities | `#activities` | White | Paged 3-col grid |
 | 13 | Skills | `#skills` | Alt (bg-alt) | Category card cloud |
 | 14 | Contact | `#contact` | Dark (navy) | Email, social links |
-| 15 | Footer | `footer` | Dark (navy) | Name, copyright, updated |
+| 15 | Footer | `footer` | Light (white bar), dark theme navy | Name, copyright, updated |
 
 ## 접기
 
