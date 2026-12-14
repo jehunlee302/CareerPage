@@ -19,7 +19,7 @@ function snapshot(data, lang) {
   app.ctx.render(data);
   const out = Object.fromEntries(app.ids().filter(id => app.html(id)).sort().map(id => [id, app.html(id)]));
   const popups = {
-    philosophy: () => { app.get('philosophyMore').onclick(); return app.html('modalBody'); },
+    philosophy: () => app.html('philosophyMore'),
     education: () => app.popupOf('educationTimeline'),
     experience: () => app.popupOf('experienceTimeline'),
     featuredCard: () => clickCard(app, 'featuredGrid', data.projects[0].index),

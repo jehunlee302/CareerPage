@@ -1434,7 +1434,9 @@ html[data-theme="dark"] .tag.plan,
 
 /* ── Career search ── */
 #search {
-   padding: 1.5rem 0
+   padding: 1.5rem 0;
+   background: var(--card-bg);
+   border-block: 1px solid var(--border)
 }
 
 .search-label {
@@ -1459,7 +1461,7 @@ html[data-theme="dark"] .tag.plan,
    font: inherit;
    font-size: max(16px, var(--fs-lead));
    color: var(--text);
-   background: var(--card-bg);
+   background: var(--bg);
    border: 1.5px solid var(--border);
    border-radius: var(--r)
 }
@@ -2413,8 +2415,15 @@ footer {
 }
 
 .philosophy-more {
-   font-size: var(--fs-body);
+   max-width: 760px;
    margin: 0 0 1.25rem
+}
+
+.philosophy-more p {
+   margin-top: .6rem;
+   font-size: var(--fs-card);
+   line-height: 1.6;
+   color: var(--text-mid)
 }
 
 .timeline-item[data-detail] {
@@ -2616,6 +2625,7 @@ html[lang="en"] #heroResumeBtnKo {
 
 .research-card > summary,
 .pillar > summary,
+.philosophy-more > summary,
 .fold > summary {
    list-style: none;
    cursor: pointer
@@ -2623,6 +2633,7 @@ html[lang="en"] #heroResumeBtnKo {
 
 .research-card > summary::-webkit-details-marker,
 .pillar > summary::-webkit-details-marker,
+.philosophy-more > summary::-webkit-details-marker,
 .fold > summary::-webkit-details-marker {
    display: none
 }

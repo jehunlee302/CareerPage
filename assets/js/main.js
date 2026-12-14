@@ -239,11 +239,10 @@ function renderImpactStrip(data) {
 function renderPhilosophy(p) {
   if (!p) return;
   setText('philosophyHeadline', p.headline); setText('philosophyLead', p.lead);
-  const btn = document.getElementById('philosophyMore');
-  if (btn) {
-    btn.textContent = t('ui.detailsHint');
-    btn.hidden = !p.body;
-    btn.onclick = () => openModal(`<div class="modal-title" id="modalTitle">${esc(p.headline)}</div>${p.body.split('\n\n').filter(Boolean).map(para => `<p class="modal-section-text">${esc(para)}</p>`).join('')}`);
+  const more = document.getElementById('philosophyMore');
+  if (more) {
+    more.hidden = !p.body;
+    more.innerHTML = `<summary class="detail-hint">${esc(t('ui.detailsHint').replace(' ↗', ''))}</summary>${(p.body || '').split('\n\n').filter(Boolean).map(para => `<p>${esc(para)}</p>`).join('')}`; // sec-ok: fields via esc(), tested
   }
   const pl = document.getElementById('philosophyPillars');
   if (pl && p.pillars) pl.innerHTML = p.pillars.map(x => `<details class="pillar reveal"><summary class="pillar-head"><span class="pillar-icon">${esc(x.icon)}</span><h3>${esc(x.title)}</h3></summary><p>${esc(x.desc)}</p></details>`).join(''); // sec-ok: fields via esc(), tested
@@ -672,7 +671,7 @@ function openProjectModal(p) {
     ${!d.purpose && p.remarks ? `<div class="modal-field"><span class="modal-field-label">${t('ui.remarks')}</span><span class="modal-field-value">${esc(p.remarks)}</span></div>` : ''}`);
 }
 
-/* ─── Details popup (shared by philosophy, education, experience, projects) ─── */
+/* ─── Details popup (shared by education, experience, projects) ─── */
 let _modalReturnFocus = null;
 function openModal(html) {
   const body = document.getElementById('modalBody'), modal = document.getElementById('projectModal');

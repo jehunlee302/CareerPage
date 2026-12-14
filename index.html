@@ -18,7 +18,7 @@
   <script src="assets/js/text-size.js?v=20261208c"></script>
   <link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" onload="this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" /></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261214a" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214b" />
 </head>
 <body>
 
@@ -129,16 +129,8 @@
       <div class="container">
         <h2 class="philosophy-headline" id="philosophyHeadline"></h2>
         <p class="philosophy-lead" id="philosophyLead"></p>
-        <button type="button" class="detail-hint philosophy-more" id="philosophyMore" hidden></button>
+        <details class="philosophy-more" id="philosophyMore" hidden></details>
         <div class="philosophy-pillars" id="philosophyPillars"></div>
-      </div>
-    </section>
-
-    <!-- ═══ RESEARCH FOCUS ═══ -->
-    <section id="research">
-      <div class="container">
-        <h2 class="section-title" data-i18n="label.researchFocus">Research Focus</h2>
-        <div class="research-grid" id="researchGrid"></div>
       </div>
     </section>
 
@@ -151,6 +143,14 @@
           <button type="button" class="filter-btn search-clear" id="searchClear" data-i18n="ui.searchClear" hidden>Clear</button>
         </div>
         <p class="search-status" id="searchStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ═══ RESEARCH FOCUS ═══ -->
+    <section id="research">
+      <div class="container">
+        <h2 class="section-title" data-i18n="label.researchFocus">Research Focus</h2>
+        <div class="research-grid" id="researchGrid"></div>
       </div>
     </section>
 
@@ -272,7 +272,7 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261214a"></script>
+  <script src="assets/js/main.js?v=20261214b"></script>
   <script src="assets/js/search.js?v=20261211a"></script>
   <script src="assets/js/analytics.js?v=20260815" defer></script>
 </body>

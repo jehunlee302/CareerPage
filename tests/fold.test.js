@@ -1,4 +1,4 @@
-// site-01: below the search box, every section folds to its title row.
+// site-01: below the intro (hero to research), every section folds to its title row.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
