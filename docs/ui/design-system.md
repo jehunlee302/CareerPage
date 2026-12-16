@@ -62,7 +62,7 @@ Dark navy anchors the brand; electric blue highlights interaction.
 |------|------|---------|
 | `--lh-title` | 1.3 | 섹션 제목 · 카드 제목 · 상세 창 제목 |
 | `--lh-text` | 1.6 | 여러 줄 글(본문 · 설명 · 소개) |
-| `--lh-row` | 1.4 | 한 줄 항목(날짜 · 기간 · 소속 · 저자 · 게재처) |
+| `--lh-row` | 1.4 | 한 줄 항목(날짜 · 기간 · 소속 · 저자 · 게재처) · 버튼 · 입력칸 · 태그 · 배지 · 라벨 · 번호 (기본 규칙 하나: `style.css`의 `One-line items`) |
 | `--lh-display` | 1.15 | 28px 이상 큰 글(이름 · 철학 큰 문장) |
 
 - Section labels: `text-transform: uppercase`, `letter-spacing: 0.1-0.15em`
