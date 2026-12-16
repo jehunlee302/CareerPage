@@ -31,3 +31,16 @@ test('line spacing: every line-height is a token or a marked exemption', () => {
     .filter(v => !/^var\(--lh-(title|text|row|display)\);?$/.test(v) && !/^1;? \/\* lh-exempt: [\w ]+ \*\/$/.test(v));
   assert.deepStrictEqual(bad, []);
 });
+
+/* selectors of the base row rule */
+const ROW_ITEMS = ['button', 'input', '.btn', '.nav-logo', '.nav-links a', '.detail-hint',
+  '.tag', '.skill-tag', '.badge', '.alt-badge', '.modal-badge',
+  '.section-label', '.impact-label', '.search-label', '.skill-category', '.activity-role',
+  '.modal-field-label', '.modal-section-label', '.contact-label', '.contact-value',
+  '.tl-region-sm', '.activity-location', '.award-remarks', '.paged-info', '.project-period',
+  '.pub-num', '.project-num'];
+
+test('line spacing: one-line items share the base row rule', () => {
+  const rule = CSS.match(/\/\* One-line items \*\/\s*([^{]+)\{\s*line-height: var\(--lh-row\)\s*\}/);
+  assert.deepStrictEqual(rule[1].split(',').map(s => s.trim()), ROW_ITEMS);
+});
