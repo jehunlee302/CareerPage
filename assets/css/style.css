@@ -198,6 +198,16 @@ h4 {
    letter-spacing: -.02em
 }
 
+/* One-line items */
+button, input, .btn, .nav-logo, .nav-links a, .detail-hint,
+.tag, .skill-tag, .badge, .alt-badge, .modal-badge,
+.section-label, .impact-label, .search-label, .skill-category, .activity-role,
+.modal-field-label, .modal-section-label, .contact-label, .contact-value,
+.tl-region-sm, .activity-location, .award-remarks, .paged-info, .project-period,
+.pub-num, .project-num {
+   line-height: var(--lh-row)
+}
+
 .section-label {
    font-size: var(--fs-sub);
    font-weight: 700;
@@ -441,7 +451,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: inline }
    background: var(--bar-chip);
    border: 0;
    color: var(--bar-mid);
-   font: inherit;
+   font-family: inherit;
    font-size: var(--fs-sub);
    font-weight: 600;
    padding: .3rem .55rem;
@@ -1462,7 +1472,7 @@ html[data-theme="dark"] .tag.plan,
    min-width: 0;
    min-height: 2.75rem;
    padding: .5rem .9rem;
-   font: inherit;
+   font-family: inherit;
    font-size: max(16px, var(--fs-lead));
    color: var(--text);
    background: var(--bg);
@@ -2389,7 +2399,7 @@ footer {
    background: none;
    border: 0;
    padding: 0;
-   font: inherit;
+   font-family: inherit;
    font-size: var(--fs-sub);
    font-weight: 600;
    letter-spacing: .03em;
