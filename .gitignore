@@ -28,6 +28,9 @@ reference/
 # Node
 node_modules/
 
+# Rust
+target/
+
 # Logs
 *.log
 

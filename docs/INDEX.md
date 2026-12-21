@@ -74,7 +74,8 @@ CareerPage 프로젝트의 파일 지도. 먼저 [CLAUDE.md](../CLAUDE.md)와 [P
 - generated 파일 — 빌드가 만드는 파일 (`data/portfolio.json`, `latex/sections/*.tex`). 직접 고치지 않는다
 - esc() — 모든 사용자 문자열을 거치는 HTML 새니타이저 (XSS 방지)
 - CNAME — GoDaddy DNS 별칭. `jehun-lee.work` → GitHub Pages
-- CF — Cloudflare. Web Analytics, Worker, Analytics Engine 제공
+- CF — Cloudflare. 방문 수(Web Analytics) 제공
+- 수집 서버 — `server/`, 체류 비콘을 받아 Postgres에 쓰는 Rust 서버
 - 비콘 (beacon) — `navigator.sendBeacon`으로 체류시간·스크롤 깊이를 한 번 보내는 요청
 - UC / S-n.m — 사용자 시나리오 / 그 안의 원자 동작 (given → action → expect)
 - dev-loop — 페르소나 리뷰 → 시나리오 검증 → 갭 → 개발 → 재검증 반복 사이클

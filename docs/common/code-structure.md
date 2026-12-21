@@ -17,8 +17,8 @@
 | 글자 크기 단계·버튼 | `assets/js/text-size.js` (단계 표 `STEPS`) |
 | 전체 배포(빌드+커밋+Pages) | PR 병합 → `.github/workflows/deploy.yml` |
 | 방문자 체류·스크롤 계측(클라이언트) | `assets/js/analytics.js` |
-| 체류 계측 수집 서버(Cloudflare Worker) | `workers/analytics-collector/src/index.js` |
-| 수집 Worker 배포 설정 | `workers/analytics-collector/wrangler.toml` |
+| 체류 계측 수집 서버(Rust) | `server/src/main.rs` |
+| 수집 서버 설정·표·이미지 | `server/src/settings.rs` · `server/migrations/` · `server/Dockerfile` |
 | YAML 스키마 확인 | `docs/data/schema.md` |
 | GitHub Pages 자동배포 워크플로 수정 | `.github/workflows/deploy.yml` |
 | 프로필·히어로 이미지 교체 | `assets/img/jehun.jpg` / `assets/img/background.jpg` |
@@ -50,7 +50,7 @@
 | `assets/js/main.js` | 런타임 SSOT. 데이터 fetch·i18n·전 섹션 렌더·테마·언어 토글·네비·모달·페이저. 검색은 `search.js`. |
 | `assets/js/text-size.js` | 글자 크기 버튼(위 내비·아래 푸터). 단계는 `STEPS`, 고른 단계는 브라우저에 저장, `<head>`에서 첫 화면 전에 적용. |
 | `assets/js/search.js` | 이력 검색. 빌드된 두 언어 JSON에서 항목을 찾아 카드를 거른다(`?q=` 유지, 다른 언어 JSON은 첫 검색 때 한 번 받음). |
-| `assets/js/analytics.js` | 방문 체류시간(활성 시간만)·최대 스크롤 깊이 계측 → `navigator.sendBeacon`으로 `workers/analytics-collector`에 전송. PII 미수집, `WORKER_URL` 미설정 시 no-op. |
+| `assets/js/analytics.js` | 방문 체류시간(활성 시간만)·최대 스크롤 깊이 계측 → `navigator.sendBeacon`으로 `server/`에 전송. PII 미수집, `COLLECTOR_URL` 미설정 시 no-op. |
 
 내부 함수 맵 (main.js):
 
@@ -147,12 +147,16 @@
 
 ---
 
-### workers/analytics-collector (Cloudflare Worker — 체류 계측 수집)
+### server (체류 계측 수집 — Rust · Axum)
 
 | 경로 | 역할 |
 |------|------|
-| `workers/analytics-collector/src/index.js` | `assets/js/analytics.js`의 sendBeacon(POST) 수신 → Analytics Engine에 `path`·`dwell_ms`·`scroll_pct` 기록. PII·IP 미저장, CORS는 사이트 출처만 허용. |
-| `workers/analytics-collector/wrangler.toml` | Worker 배포 설정(Cloudflare). |
+| `server/src/main.rs` | 비콘(POST) 수신 → 검사·자르기 → Postgres `dwell`에 `path`·`dwell_ms`·`scroll_pct` 한 줄. 시험 표 포함. |
+| `server/src/settings.rs` | 환경 변수 읽는 유일한 곳(`PORT` · `DATABASE_URL` · `ALLOWED_ORIGIN`) |
+| `server/migrations/0001_dwell.sql` | 표 · 행 보안 · INSERT 전용 역할 `collector` |
+| `server/.sqlx/` | 쿼리 검사 파일(빌드에 DB 불필요) |
+| `server/Dockerfile` | 컨테이너 이미지 |
+| `.github/workflows/server.yml` | `server/` 검사(fmt · clippy · test) |
 
 ---
 
@@ -185,9 +189,8 @@
 
 ```mermaid
 flowchart LR
-  n0["assets/js<br/>2 files"]
-  n1["scripts<br/>6 files"]
-  n2["workers/analytics-collector/src<br/>1 files"]
+  n0["assets/js<br/>4 files"]
+  n1["scripts<br/>5 files"]
 ```
 <!-- /AUTO:deps -->
 
