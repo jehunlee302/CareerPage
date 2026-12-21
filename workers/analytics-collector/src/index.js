@@ -1,15 +1,8 @@
-/**
- * CareerPage 체류 분석 수집처 — Cloudflare Worker.
- * assets/js/analytics.js 의 sendBeacon(POST)를 받아 Analytics Engine에 데이터포인트 1개 기록.
- * 저장: path(index/blob) · dwell_ms · scroll_pct. PII·식별자·IP 저장 안 함(집계 전용).
- * 조회: CF 대시보드 GraphQL(Analytics Engine) 또는 wrangler.
- */
-
 const ALLOWED_ORIGIN = 'https://jehun-lee.work';
-const MAX_BODY = 512; // bytes — 체류 페이로드는 작다
+const MAX_BODY = 512; // bytes
 
 function cors(origin) {
-  // 사이트 출처만 허용(그 외는 CORS 헤더 없이 거부되도록)
+  // Pinned origin: other sites fail CORS
   const allow = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
   return {
     'Access-Control-Allow-Origin': allow,
@@ -45,10 +38,10 @@ export default {
     const dwellMs = clamp(body.dwell_ms, 0, 86400000);
     const scrollPct = clamp(body.scroll_pct, 0, 100);
 
-    // Analytics Engine 미바인딩(로컬 dev 등)이면 조용히 통과 — best-effort
+    // AE unbound in local dev: skip
     if (env && env.AE && typeof env.AE.writeDataPoint === 'function') {
       env.AE.writeDataPoint({
-        indexes: [path],            // 페이지별 집계 키
+        indexes: [path],
         blobs: [path],
         doubles: [dwellMs, scrollPct],
       });

@@ -1,4 +1,3 @@
-// Career-search matching table for assets/js/search.js findMatches(), over the real built JSON.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

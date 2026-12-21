@@ -1,4 +1,3 @@
-// Career-history search: one box filters every career entry on the page, matching text in both languages.
 const SEARCH_SECTIONS = ['research', 'education', 'workExperience', 'projects', 'publications', 'honors', 'patents', 'activities', 'skills'];
 /* Status lines; the label, placeholder and clear text are in main.js I18N */
 const SEARCH_STATUS = {
@@ -17,8 +16,7 @@ function flatText(v) {
   if (v == null || typeof v === 'boolean') return '';
   return typeof v === 'object' ? Object.values(v).map(flatText).join('\x01') : String(v);
 }
-/* Keys "section:i" of entries whose text in either language holds every query term, with or without spaces.
-   Both JSON files come from the same YAML, so entry i is the same entry in both (check-data.js asserts it). */
+/* en/ko entry i is the same entry; check-data.js asserts it */
 function findMatches(query, cur, other) {
   const terms = normText(query).split(' ').filter(Boolean);
   const keys = new Set();
@@ -39,7 +37,6 @@ function setupSearch() {
   const clear = () => { input.value = ''; onSearchInput(); };
   input.value = new URLSearchParams(location.search).get('q') || '';
   input.addEventListener('input', onSearchInput);
-  /* Enter jumps to the first match; typing alone does not scroll */
   input.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !normText(input.value)) return;
     e.preventDefault();
@@ -105,8 +102,6 @@ function applySearch(data) {
     document.getElementById('searchStatus').textContent = !active ? '' : shown ? tx.count(shown) : tx.none(q);
   }, 300);
 }
-/* The other language is fetched once, on the first search; until it arrives (or after a failure, retried on the
-   next input) only the current language is searched */
 function loadOtherLang(lang) {
   _searchData[lang] = null;
   fetch(DATA_URLS[lang])

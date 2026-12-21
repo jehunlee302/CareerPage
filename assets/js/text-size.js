@@ -1,4 +1,4 @@
-// Text size (ux-07): the navbar and footer button groups scale the root font; the step is kept in this browser.
+// ux-07
 {
   const STEPS = [[16.2, 12, 10.4], [17.5, 13, 11.3], [18.9, 14, 12.2], [20.2, 15, 13]]; // title / body / secondary px
   const DEFAULT = 1;
@@ -6,7 +6,7 @@
   let step = DEFAULT;
   try { const v = localStorage.getItem(KEY); if (/^[0-3]$/.test(v)) step = Number(v); } catch { /* storage blocked: default */ }
 
-  // The root font follows the body size; --ts scales the clamp(..vw..) headings; title and secondary are pinned.
+  // Root follows body size; title and secondary pinned
   const apply = () => {
     const root = document.documentElement;
     const [title, body, sub] = STEPS[step];

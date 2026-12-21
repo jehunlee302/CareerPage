@@ -1,4 +1,3 @@
-// Render golden for assets/js/main.js: every innerHTML (and the detail popups) for frozen en/ko data must match tests/golden/render.<lang>.json.
 // After an intended markup change: UPDATE_GOLDEN=1 npm test, then review the golden diff.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -8,7 +7,7 @@ const { loadMain } = require('./harness');
 
 const GOLDEN = path.join(__dirname, 'golden');
 
-// Card click on a grid: the stub card carries the project number the real card has in data-proj-index.
+// Stub mirrors data-proj-index on real cards
 const clickCard = (app, grid, index) => {
   app.get(grid).onclick({ target: { closest: sel => (sel === '.project-card' ? { dataset: { projIndex: String(index) } } : null) } });
   return app.html('modalBody');

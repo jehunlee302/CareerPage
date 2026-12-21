@@ -1,7 +1,3 @@
-/* ═══════════════════════════════════════════════
-   Jehun Lee Portfolio — style.css v2.2
-   #0A192F · #007AFF · #F8FAFC
-   ═══════════════════════════════════════════════ */
 /* Font loaded via <link> in index.html — no @import needed */
 
 /* ── Variables ── */
@@ -13,7 +9,7 @@
    --blue-light: #4DA3FF;
    --blue-dim: rgba(0, 122, 255, .12);
    --blue-glow: rgba(0, 122, 255, .25);
-   --institution: #3F5985;       /* 연한 남색 — 기관명 통일 색 */
+   --institution: #3F5985;
    --accent: #14B8A6;
    --accent-dark: #0F766E;
    --accent-dim: rgba(20, 184, 166, .12);
@@ -29,8 +25,7 @@
    --r-md: 12px;
    --r-lg: 16px;
    --card-bg: #FFFFFF;
-   --card-alt: #F0F5FC;          /* ← 4 section-alt 카드 배경 (Experience/Publications/Patents/Skills). 색 바꾸려면 여기만 수정. */
-   /* Type scale at 16px root: 11.3 13 14.5 16 17.5 20 28 32 44 */
+   --card-alt: #F0F5FC;
    --fs-sub: .70625rem;
    --fs-body: .8125rem;
    --fs-card: .90625rem;
@@ -53,14 +48,14 @@
    --bar-chip: rgba(10, 25, 47, .05);
 }
 
-/* Dark theme — overrides light theme variables (Featured is always dark) */
+/* Dark theme; Featured is always dark */
 html[data-theme="dark"],
 #featured {
    --bg: #0A192F;
    --bg-alt: #0E1F38;
    --white: #112240;
    --card-bg: #112240;
-   --card-alt: #143058;          /* ← G: 살짝 밝게 조정 */
+   --card-alt: #143058;
    --text: #E2E8F0;
    --text-mid: #B0BCCC;
    --text-muted: #A0B0C5;
@@ -69,7 +64,7 @@ html[data-theme="dark"],
    --accent: #2DD4BF;
    --accent-dark: #5EEAD4;
    --accent-dim: rgba(45, 212, 191, .15);
-   --institution: #A0B8DE;       /* dark mode: 밝은 연남색 */
+   --institution: #A0B8DE;
    --bar-bg: rgba(10, 25, 47, .96);
    --bar-ink: #fff;
    --bar-mid: rgba(255, 255, 255, .6);
@@ -77,7 +72,6 @@ html[data-theme="dark"],
    --bar-chip: rgba(255, 255, 255, .1);
 }
 
-/* Apply --card-alt to cards in 4 alternate sections */
 #experience .timeline-item,
 #publications .pub-item,
 #skills .skill-card,
@@ -85,7 +79,7 @@ html[data-theme="dark"],
    background: var(--card-alt)
 }
 
-/* Card elevation — subtle drop shadow (visible mainly in light mode) */
+/* Card elevation */
 .research-card,
 .pillar,
 .timeline-item,
@@ -1951,8 +1945,6 @@ html[data-theme="dark"] .tag.plan,
    font-size: var(--fs-sub);
    color: var(--text-muted)
 }
-
-/* activity-location: separator removed */
 
 /* ════════════════════════════════════════
    MODAL (Project Detail)

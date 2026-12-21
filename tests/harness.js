@@ -1,4 +1,3 @@
-// Loads assets/js/main.js in a vm with a minimal DOM stub; shared by the render tests.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -38,7 +37,6 @@ function loadMain(lang = null) {
   vm.createContext(ctx);
   vm.runInContext(SRC, ctx, { filename: 'main.js' });
   const html = id => get(id).innerHTML;
-  /* Popup HTML: click the first card with a detail body in a timeline grid */
   const popupOf = id => {
     get(id).onclick({ target: { closest: sel => (sel === 'a' ? null : { dataset: { detail: '0' } }) } });
     return html('modalBody');

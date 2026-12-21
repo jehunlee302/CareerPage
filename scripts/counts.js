@@ -14,7 +14,6 @@ function countCareer({ projects = [], pubs = [], patents = [] }) {
   };
 }
 
-// {name} -> counts[name]
 function fillCounts(text, counts) {
   return String(text).replace(/\{(\w+)\}/g, (m, key) => {
     if (!(key in counts)) throw new Error(`Unknown placeholder ${m}`); // typo never reaches page

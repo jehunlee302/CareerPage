@@ -1,6 +1,3 @@
-/**
- * Jehun Lee Portfolio — main.js v4.0 (i18n)
- */
 let LANG = localStorage.getItem('lang') || 'en';
 const DATA_VER = '20261115a';
 const DATA_URLS = { en: `data/portfolio.json?v=${DATA_VER}`, ko: `data/portfolio.ko.json?v=${DATA_VER}` };
@@ -163,20 +160,17 @@ function setupLangToggle() {
 }
 
 function applyLangUI() {
-  /* Toggle button label */
   const btn = document.getElementById('langToggle');
   if (btn) {
     btn.querySelector('.lang-current').textContent = LANG.toUpperCase();
     btn.querySelector('.lang-label').textContent = LANG === 'en' ? 'KO' : 'EN';
     btn.setAttribute('aria-label', LANG === 'en' ? 'Switch to Korean' : 'Switch to English');
   }
-  /* Nav links */
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     const val = t(key);
     if (val && val !== key) el.textContent = val;
   });
-  /* HTML lang attribute */
   document.documentElement.lang = LANG;
 }
 
@@ -394,7 +388,6 @@ function renderProjects(items) {
   const el = document.getElementById('projectsGrid'); if (!el || !items) return;
   const sorted = [...items].sort((a, b) => b.index - a.index);
 
-  /* Collect all method + domain tags */
   const methodSet = new Set(), domainSet = new Set();
   sorted.forEach(p => {
     const tg = getProjectTags(p);
@@ -418,7 +411,6 @@ function renderProjects(items) {
   _projPager = createCarousel(el, 'projectsPager', 3, 2);
   el.onclick = onProjectCardClick;
 
-  /* filter click */
   const handler = e => {
     const btn = e.target.closest('#projFilterBar .filter-btn'); if (!btn) return;
     document.querySelectorAll('#projFilterBar .filter-btn').forEach(b => b.classList.remove('active'));
@@ -647,7 +639,6 @@ function openProjectModal(p) {
   const tags = getProjectTags(p);
   const d = p.details || {};
 
-  /* Basic fields */
   const fields = [
     [t('ui.period'), `${locPeriod(p.period)}${p.duration ? ' · ' + durLabel(p.duration) : ''}`],
     d.role && [t('ui.role'), d.role],
@@ -700,10 +691,9 @@ function closeModal() {
 }
 function section(label, html) { return html ? `<div class="modal-section"><div class="modal-section-label">${label}</div>${html}</div>` : ''; }
 function para(v) { return v ? `<p class="modal-section-text">${esc(v)}</p>` : ''; }
-/* "Start of the oldest - end of the newest" over newest-first period strings */
+/* periods are newest first */
 function spanOf(periods) { return periods.length ? `${periods.at(-1).split(' - ')[0]} - ${periods[0].split(' - ').at(-1)}` : ''; }
 function detailHint(name) { return `<button type="button" class="detail-hint" aria-label="${t('ui.detailsHint')}: ${esc(name)}">${t('ui.detailsHint')}</button>`; }
-/* Card click (or its Details button) opens bodies[data-detail]; links inside the card keep working */
 function bindDetails(el, bodies) {
   el.onclick = e => {
     if (e.target.closest('a') || String(getSelection())) return;
@@ -766,8 +756,7 @@ function setupScrollReveal() {
 function setText(id, val) { const e = document.getElementById(id); if (e) e.textContent = val || ''; }
 /* The one HTML escape for innerHTML interpolation */
 function esc(s) { if (s == null) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-/* Escaped URL for href/src: http(s), mailto or same-site relative; any other scheme or a protocol-relative //host becomes ''.
-   Browsers drop tabs/newlines/controls inside a scheme ("java\tscript:"), so they are stripped before the check. */
+/* Browsers drop controls inside a scheme ("java\tscript:"), so strip first */
 function safeUrl(u) {
   const s = String(u ?? '').trim(), probe = s.replace(/[\x00-\x20]/g, '');
   if (!probe || /^[\\/]{2}/.test(probe) || (/^[a-z][a-z0-9+.-]*:/i.test(probe) && !/^(?:https?|mailto):/i.test(probe))) return '';
