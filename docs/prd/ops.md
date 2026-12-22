@@ -9,6 +9,7 @@
 - 2계층:
   1. Cloudflare Web Analytics (방문·페이지·referrer, 쿠키리스, 코드 0).
   2. 자체 체류 비콘 `assets/js/analytics.js` (같은 출처 로컬 스크립트 = 규칙 준수, 체류시간·스크롤깊이 → `sendBeacon` → Rust 수집 서버 `server/` → Postgres, [ops-07](#ops-07)).
+- 결정: 체류 수집 유지 — 2026-12-22 사용자 결정 (Rust 서버, [ops-07](#ops-07)).
 - 쿠키·PII 없음 → 동의 불필요. OFF 안전 (`COLLECTOR_URL` 미설정 = no-op; 현재 비어 있음).
 - 상세 [common/analytics.md](../common/analytics.md). 배포(도메인 CF 프론팅·Web Analytics 활성화·DB·서버 배포·`COLLECTOR_URL` 기입)는 사람 → [user-actions.md](../user-actions.md).
 - QA: 배포 후 CF 대시보드에 방문이 보이고, Postgres `dwell`에 줄이 쌓인다.

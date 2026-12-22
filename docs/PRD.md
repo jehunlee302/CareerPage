@@ -7,7 +7,7 @@
 ## 지금 진행 중
 
 - ops-06 — `feat/do-05-ko-prd`: 문서를 do-01/do-05 구조(PRD.md·prd/·INDEX.md, 한글)로 이전. 원본은 `docs/_old/`.
-- ops-07 — `feat/ops-07-worker-rust`: 체류 수집기를 Rust 서버로(병합 = 유지 결정, PR 닫기 = 체류 수집 빼기). 배포는 사람.
+- ops-07 — `feat/ops-07-worker-rust`: 체류 수집기를 Rust 서버로(체류 수집 유지 결정). 배포는 사람.
 - ux-01 — 브랜치 없음: 에셋 예산 일부 남음 (`portfolio.json` ~74 KB, `style.css` ~51 KB).
 - ops-03 — 브랜치 없음: 미머지 브랜치 6개 살릴지·폐기할지 결정 대기.
 
