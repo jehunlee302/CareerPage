@@ -1,5 +1,5 @@
 # ops — 운영·분석 (L2)
-목차: [ops-01](#ops-01) 방문 분석 · [ops-02](#ops-02) 레거시 스크립트 정리 · [ops-03](#ops-03) 미머지 브랜치 정리 · [ops-04](#ops-04) dev-history 카테고리 재편 · [ops-05](#ops-05) dev-loop 1회전 · [ops-06](#ops-06) 문서 구조 이전 (do-03/do-05) · [ops-08](#ops-08) 코드 위생 (설정·경로·비밀·주석)
+목차: [ops-01](#ops-01) 방문 분석 · [ops-07](#ops-07) 체류 수집 서버 Rust · [ops-02](#ops-02) 레거시 스크립트 정리 · [ops-03](#ops-03) 미머지 브랜치 정리 · [ops-04](#ops-04) dev-history 카테고리 재편 · [ops-05](#ops-05) dev-loop 1회전 · [ops-06](#ops-06) 문서 구조 이전 (do-03/do-05) · [ops-08](#ops-08) 코드 위생 (설정·경로·비밀·주석)
 
 예전 백로그·감사·병합 보고서 원문은 [_old/backlog.md](../_old/backlog.md), [_old/backlog/](../_old/backlog/merge-2026-10.md).
 
@@ -8,11 +8,31 @@
 이유 (2026-08-15, 사용자 요청 — 방문수 + 페이지별 체류): 어느 페이지를 유심히 봤는지 안다. 자생 생태계(feedback 루프·events·retention·로그인)는 해당 없음 (포트폴리오, 제품 아님).
 - 2계층:
   1. Cloudflare Web Analytics (방문·페이지·referrer, 쿠키리스, 코드 0).
-  2. 자체 체류 비콘 `assets/js/analytics.js` (같은 출처 로컬 스크립트 = 규칙 준수, 체류시간·스크롤깊이 → `sendBeacon` → CF Worker `workers/analytics-collector/` → Analytics Engine).
-- 쿠키·PII 없음 → 동의 불필요. OFF 안전 (`WORKER_URL` 미설정 = no-op; 현재 비어 있음).
-- 상세 [common/analytics.md](../common/analytics.md). 배포(도메인 CF 프론팅·Web Analytics 활성화·Worker deploy·`WORKER_URL` 기입)는 사람 → [user-actions.md](../user-actions.md).
-- **열린 질문 (2026-12-06, 사용자 결정 대기)**: 체류 수집기를 Rust로 바꿔 유지할지(남용 제한 추가, 사람이 Worker 배포), 체류 수집을 통째로 빼고 CF Web Analytics만 쓸지. 결정 전에는 이 행을 고치지 않는다.
-- QA: 배포 후 CF 대시보드에 방문이 보이고, Analytics Engine `careerpage_dwell`에 데이터포인트가 쌓인다.
+  2. 자체 체류 비콘 `assets/js/analytics.js` (같은 출처 로컬 스크립트 = 규칙 준수, 체류시간·스크롤깊이 → `sendBeacon` → Rust 수집 서버 `server/` → Postgres, [ops-07](#ops-07)).
+- 결정: 체류 수집 유지 — 2026-12-22 사용자 결정 (Rust 서버, [ops-07](#ops-07)).
+- 쿠키·PII 없음 → 동의 불필요. OFF 안전 (`COLLECTOR_URL` 미설정 = no-op; 현재 비어 있음).
+- 상세 [common/analytics.md](../common/analytics.md). 배포(도메인 CF 프론팅·Web Analytics 활성화·DB·서버 배포·`COLLECTOR_URL` 기입)는 사람 → [user-actions.md](../user-actions.md).
+- QA: 배포 후 CF 대시보드에 방문이 보이고, Postgres `dwell`에 줄이 쌓인다.
+
+<a id="ops-07"></a>
+## ops-07 · 체류 수집 서버 Rust
+이유: 서버는 Rust만(실행 때 Node·GC 없음), 호스트를 바꿔도 설정 값만 바뀌게.
+
+| 항목 | 정함 |
+|---|---|
+| 형태 | `server/` crate 하나 · Axum · 컨테이너 이미지(`Dockerfile`) · 호스트 SDK 없음 |
+| 저장 | Postgres `dwell`(`created_at` · `path` · `dwell_ms` · `scroll_pct`) · sqlx `query!` + `.sqlx/` |
+| DB 권한 | 역할 `collector` = INSERT만 · 행 보안 켬 · 표 변경은 관리 역할 |
+| 설정 | `PORT` · `DATABASE_URL` · `ALLOWED_ORIGIN` (`server/src/settings.rs`만 읽음) · 원격 DB는 TLS 필수 · 틀리면 시작 안 함 |
+| 동작 | [common/analytics.md](../common/analytics.md) 수집 규칙 표 |
+| 남용 제한 | 본문 512바이트 · path 200 · 프로세스당 분당 600줄(넘으면 429) |
+| 비콘 | `COLLECTOR_URL` · `text/plain` Blob(`application/json`은 CORS 사전 요청 → 일부 Chrome이 `sendBeacon` 거부) |
+
+- QA:
+  - `server/`에서 `cargo test` (로컬 Postgres): 요청 표 한 개 → 상태 · CORS 헤더 · 저장 줄, 분당 상한, 잘못된 설정 거부.
+  - `cargo clippy -- -D warnings` · `cargo fmt --check` · `npm test` 통과.
+  - IP · User-Agent · 쿠키 · `Origin` · `Referer`를 읽지 않는다(코드).
+  - 배포 뒤 실제 브라우저에서 비콘 한 번 → `dwell` 한 줄 ([ops-01](#ops-01) QA).
 
 <a id="ops-02"></a>
 ## ops-02 · 레거시 스크립트 정리
@@ -77,14 +97,14 @@
 7. 사람이 읽는 문서(`docs/`, `README.md`)는 되어야 할 모습과 이유만 적는다. 날짜·이력은 git과 `docs/_old/`에만.
 
 ### 차이
-- 1: LinkedIn·Scholar 주소가 `index.html`, `assets/js/main.js`, `scripts/yaml-to-latex.js` 세 곳에, 사이트 주소가 `index.html`, `scripts/yaml-to-latex.js`, `workers/analytics-collector/src/index.js`에 따로 있다.
-- 5: `assets/js/analytics.js`, `workers/analytics-collector/src/index.js`, `wrangler.toml`의 머리 주석이 여러 줄이고 한국어다 ([ops-01](#ops-01) 결정 뒤 정리).
+- 1: LinkedIn·Scholar 주소가 `index.html`, `assets/js/main.js`, `scripts/yaml-to-latex.js` 세 곳에, 사이트 주소가 `index.html`, `scripts/yaml-to-latex.js`에 따로 있다.
+- 5: `assets/js/analytics.js` 안쪽 주석이 한국어다.
 - 6: `assets/js/main.js`의 `createCarousel`이 입력 5개다.
 - 7: `docs/prd/ops.md`·`data.md`·`ux.md`에 날짜와 진행 이력이 있다.
 
 ### QA
 - `python agent-ops/scripts/sec-scan.py projects/CareerPage` · 표시 없는 걸림 0.
-- `git grep -nE "[A-Za-z]:\\\\|/Users/|/home/" -- scripts assets workers index.html` · 0줄.
+- `git grep -nE "[A-Za-z]:\\\\|/Users/|/home/" -- scripts assets server index.html` · 0줄.
 - `git check-ignore .env .env.local` 두 줄 출력, `git check-ignore .env.example` 출력 없음.
 - `npm test` · 통과.
 - 수동: 바뀐 파일에 이름을 되풀이하는 머리 주석 없음, 한국어 주석 없음.

@@ -14,7 +14,7 @@
 flowchart LR
   n0["<b>assets/js</b><br/><small>4 files</small>"]
   n1["<b>scripts</b><br/><small>5 files</small>"]
-  n2["<b>workers/analytics-collector/src</b><br/><small>1 files</small>"]
+  n2["<b>server/src</b><br/><small>2 files</small>"]
   classDef ext stroke-dasharray:4 3,fill:transparent
   classDef link stroke-width:3px
 ```

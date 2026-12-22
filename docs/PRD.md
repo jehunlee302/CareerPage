@@ -7,7 +7,7 @@
 ## 지금 진행 중
 
 - ops-06 — `feat/do-05-ko-prd`: 문서를 do-01/do-05 구조(PRD.md·prd/·INDEX.md, 한글)로 이전. 원본은 `docs/_old/`.
-- ops-01 — **열린 질문**: Rust 수집기로 바꿔 유지할지, 체류 수집을 통째로 뺄지 사용자 결정 대기. 결정 전에는 손대지 않는다.
+- ops-07 — `feat/ops-07-worker-rust`: 체류 수집기를 Rust 서버로(체류 수집 유지 결정). 배포는 사람.
 - ux-01 — 브랜치 없음: 에셋 예산 일부 남음 (`portfolio.json` ~74 KB, `style.css` ~51 KB).
 - ops-03 — 브랜치 없음: 미머지 브랜치 6개 살릴지·폐기할지 결정 대기.
 
@@ -42,7 +42,8 @@
 
 | 묶음 (L4) | 상태 | 단계 (L5) | ID |
 |---|---|---|---|
-| 방문 분석 (열린 질문: 유지·삭제) | dev | CF Web Analytics · 체류 비콘 `analytics.js` · Worker `analytics-collector` · 배포·`WORKER_URL` (사람) | [ops-01](prd/ops.md#ops-01) |
+| 방문 분석 | dev | CF Web Analytics · 체류 비콘 `analytics.js` · 수집 서버 `server/` · 배포·`COLLECTOR_URL` (사람) | [ops-01](prd/ops.md#ops-01) |
+| 체류 수집 서버 Rust | dev | JS Worker → Axum 컨테이너 · Postgres INSERT 전용 역할 · 남용 제한 · `cargo test` 요청 표 | [ops-07](prd/ops.md#ops-07) |
 | 레거시 스크립트 정리 | done | `sync-sheets.js` · `json-to-yaml.js` · `split-yaml.js` · `fill-ko.js` 제거 또는 legacy 브랜치 · `fix/scripts-cleanup` 병합 | [ops-02](prd/ops.md#ops-02) |
 | 미머지 브랜치 정리 | todo | 브랜치 6개 분류 · 살릴지·폐기 결정 · 14일 넘은 미커밋 변경 2개 결정 | [ops-03](prd/ops.md#ops-03) |
 | dev-history 카테고리 재편 | done | flat → `{ui}/` · 월별 summary 루트 유지 | [ops-04](prd/ops.md#ops-04) |

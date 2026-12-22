@@ -10,7 +10,7 @@
 | `data/portfolio*.json` · `data/resume-*.pdf` | 생성 파일. CI 봇이 커밋 |
 | `scripts/` | 빌드 · 검사 (Node) |
 | `latex/` | 이력서 클래스 · 글꼴. `resume.tex` · `sections/`는 생성, git 제외 |
-| `workers/analytics-collector/` | 체류 수집 Cloudflare Worker ([ops-01](ops.md#ops-01)) |
+| `server/` | 체류 수집 서버 (Rust · Axum · 컨테이너, [ops-07](ops.md#ops-07)) |
 | `tests/golden/` | 화면 렌더 기준 출력 |
 
 화살표 `A → B`: B가 A를 읽거나 불러온다. 점선: 전송(수집 주소가 비어 꺼짐).
@@ -35,7 +35,8 @@ flowchart LR
   search --> html
   textSize["assets/js/text-size.js"] --> html
   analytics["assets/js/analytics.js"] --> html
-  analytics -.-> worker["workers/analytics-collector"]
+  analytics -.-> collector["server/ (Rust)"]
+  collector --> pg[("Postgres dwell")]
 ```
 
 ## 결과물

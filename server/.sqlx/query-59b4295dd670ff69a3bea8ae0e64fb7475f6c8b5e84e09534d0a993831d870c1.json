@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO dwell (path, dwell_ms, scroll_pct) VALUES ($1, $2, $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Float8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "59b4295dd670ff69a3bea8ae0e64fb7475f6c8b5e84e09534d0a993831d870c1"
+}
