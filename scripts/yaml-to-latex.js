@@ -88,7 +88,6 @@ ${body}
 `;
 }
 
-// divider when the year changes
 function yearMarker() {
   let cur = null;
   return y => (y === cur ? '' : `% ${(cur = y)} ---------------------------------------------------------\n`);
@@ -454,7 +453,6 @@ function groupByInst(projects) {
   return groups.sort((a, b) => (b.start?.getTime() || 0) - (a.start?.getTime() || 0));
 }
 
-// work.yaml span, else project range
 function instHeader(g, span) {
   const PRESENT = LANG === 'ko' ? '현재' : 'present';
   let periodStr;

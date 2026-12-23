@@ -1,4 +1,4 @@
-// Text-size table for assets/js/text-size.js (ux-07): saved step, clicks, limits, blocked storage.
+// ux-07
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -7,7 +7,6 @@ const vm = require('vm');
 
 const SRC = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'text-size.js'), 'utf8');
 
-// Runs the script against a stub page with one 가−/가/가+ group; returns the root style and a click helper.
 function page(saved, { blocked = false, old } = {}) {
   const store = new Map([...(saved === undefined ? [] : [['textStep', saved]]), ...(old === undefined ? [] : [['textSize', old]])]);
   const vars = {}, rootStyle = { fontSize: '', setProperty: (k, v) => { vars[k] = String(v); } };
@@ -29,7 +28,6 @@ function page(saved, { blocked = false, old } = {}) {
 
 /* [case, saved value, options, actions(p), expected root font-size, check(p)] */
 const pct = n => `${(n / 13) * 100}%`;
-// title and secondary px the pinned tokens give at a body size
 const pinned = (p, body) => ['--fs-title', '--fs-sub'].map(k => Math.round(parseFloat(p.vars[k]) * 16 * (body / 13) * 1000) / 1000).join('/');
 const CASES = [
   ['no saved step = default 100%, reset disabled', undefined, {}, () => {}, '100%', p => p.reset.disabled && !p.smaller.disabled && !p.larger.disabled],

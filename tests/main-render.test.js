@@ -1,7 +1,3 @@
-/**
- * XSS regression test for assets/js/main.js: loads it in a vm with a minimal DOM stub, renders hostile data
- * through every render path (cards, timelines, popups) and checks the HTML written to innerHTML.
- */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

@@ -22,14 +22,14 @@ function loadMerged(prefix) {
   return fs.readdirSync(CAREER)
     .filter(f => f.startsWith(prefix) && f.endsWith('.yaml')).sort()
     .flatMap(f => { const d = load(f); return Array.isArray(d) ? d : []; })
-    .sort((a, b) => (b.index || 0) - (a.index || 0)); // newest first
+    .sort((a, b) => (b.index || 0) - (a.index || 0));
 }
 
 function extractLang(v, lang) {
   if (v === null || v === undefined) return '';
   if (typeof v !== 'object') return v;
   if (Array.isArray(v)) return v.map(x => extractLang(x, lang));
-  if ('en' in v || 'ko' in v) return v[lang] || v.en || ''; // en fallback
+  if ('en' in v || 'ko' in v) return v[lang] || v.en || '';
   return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, extractLang(x, lang)]));
 }
 
