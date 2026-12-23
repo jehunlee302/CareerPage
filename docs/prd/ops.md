@@ -78,7 +78,6 @@
 
 ### 차이
 - 1: LinkedIn·Scholar 주소가 `index.html`, `assets/js/main.js`, `scripts/yaml-to-latex.js` 세 곳에, 사이트 주소가 `index.html`, `scripts/yaml-to-latex.js`, `workers/analytics-collector/src/index.js`에 따로 있다.
-- 5: `assets/js/analytics.js`, `workers/analytics-collector/src/index.js`, `wrangler.toml`의 머리 주석이 여러 줄이고 한국어다 ([ops-01](#ops-01) 결정 뒤 정리).
 - 6: `assets/js/main.js`의 `createCarousel`이 입력 5개다.
 - 7: `docs/prd/ops.md`·`data.md`·`ux.md`에 날짜와 진행 이력이 있다.
 
